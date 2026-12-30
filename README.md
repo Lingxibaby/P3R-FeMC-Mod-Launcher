@@ -80,7 +80,6 @@ On 64-bit Windows, run `.\Build.ps1 -Online` from the repository root with Power
 
 ## Credits · 致谢
 
-- Launcher by **铃晰** · 启动器制作 **铃晰**。免费分享，禁止倒卖。
 - [Femc Reloaded Team](https://github.com/MadMax1960/Femc-Reloaded-Project) — FeMC mod, banner and artwork. The banner is cropped and the preview gallery uses resized artwork and stills. [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - [Reloaded-II](https://github.com/Reloaded-Project/Reloaded-II/tree/1.32.0) · [7-Zip](https://github.com/ip7z/7zip/tree/26.06) · [Dependencies](deps.json)
 - [Launcher code — GPL-3.0](License.txt) · [Third-party notices](Credits.txt) · [7-Zip license](7-Zip-License.txt)
