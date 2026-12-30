@@ -1,0 +1,22 @@
+{
+  "tag_name": "1.0.1",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "P3R.UEToolkit.ReleaseMetadata.json.br",
+      "digest": "sha256:1065f2793d539117e99e5983df10ab8b83c9792803a270a0289dc1cd6572e3b2",
+      "size": 168,
+      "browser_download_url": "https://github.com/RyoTune/P3R.UEToolkit/releases/download/1.0.1/P3R.UEToolkit.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/P3R.UEToolkit/releases/assets/467618043"
+    },
+    {
+      "name": "P3R.UEToolkit1.0.1.7z",
+      "digest": "sha256:911695a64635571f50eff3a9df4b956dee470d0c9bdba56799bc7933bb51f4bc",
+      "size": 616257,
+      "browser_download_url": "https://github.com/RyoTune/P3R.UEToolkit/releases/download/1.0.1/P3R.UEToolkit1.0.1.7z",
+      "url": "https://api.github.com/repos/RyoTune/P3R.UEToolkit/releases/assets/467618042"
+    }
+  ]
+}

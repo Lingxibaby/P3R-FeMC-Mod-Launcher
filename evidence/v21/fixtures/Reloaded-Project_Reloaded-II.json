@@ -1,0 +1,64 @@
+{
+  "tag_name": "1.32.0",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Release.zip",
+      "digest": "sha256:68a7018c142443a0ccbd925315742c09ea6f1ede709b333e96f5bffb3aab2da3",
+      "size": 25181273,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Release.zip",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/903178278"
+    },
+    {
+      "name": "Release1.30.2_to_1.32.0.zip",
+      "digest": "sha256:4f0f715117c8b926f8eb1108df8339be2cbfd52ebbcc4990018d42734265aa44",
+      "size": 7489682,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Release1.30.2_to_1.32.0.zip",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/903178284"
+    },
+    {
+      "name": "Release1.30.3_to_1.32.0.zip",
+      "digest": "sha256:83cd041d415746738fc7fbf058d4bc6f6519eeea64da022eef499400d8934848",
+      "size": 1154461,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Release1.30.3_to_1.32.0.zip",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/903178286"
+    },
+    {
+      "name": "Release1.31.0_to_1.32.0.zip",
+      "digest": "sha256:959a57d31777fb454aebf86d27d3949f8327d9e70379532b0079e1ad2081b40d",
+      "size": 1119293,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Release1.31.0_to_1.32.0.zip",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/903178280"
+    },
+    {
+      "name": "Setup-Linux.exe",
+      "digest": "sha256:c1c107f276994f159153071510c2d6fbb0b18cc6221d12cec975aaadf36dc24b",
+      "size": 8094720,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Setup-Linux.exe",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/903178281"
+    },
+    {
+      "name": "Setup.exe",
+      "digest": "sha256:fb5ede9f15686ba4a001082a75a77edb5f9f181ede6c31a80ff578257c5b7d4e",
+      "size": 1286144,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Setup.exe",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/905675528"
+    },
+    {
+      "name": "Sewer56.Update.ReleaseMetadata.json.br",
+      "digest": "sha256:dc0b5274672d8b18380df65c68bdace5996b2fef944d4a9880b1b441aba8fc4d",
+      "size": 1603,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Sewer56.Update.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/903178283"
+    },
+    {
+      "name": "Tools.zip",
+      "digest": "sha256:72fd393cb06cd401f498ba66eae478d92e001d798a51ab86fdcae6ace836c72a",
+      "size": 9738766,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Tools.zip",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded-II/releases/assets/905300847"
+    }
+  ]
+}

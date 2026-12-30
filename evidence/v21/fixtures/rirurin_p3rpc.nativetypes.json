@@ -1,0 +1,22 @@
+{
+  "tag_name": "1.8.1",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "p3rpc.nativetypes.ReleaseMetadata.json.br",
+      "digest": "sha256:b412c975429ea1bbe66d4c3cc8a0959f46e846c5f6f5116bd17fbdf51a18de73",
+      "size": 420,
+      "browser_download_url": "https://github.com/rirurin/p3rpc.nativetypes/releases/download/1.8.1/p3rpc.nativetypes.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/rirurin/p3rpc.nativetypes/releases/assets/398192154"
+    },
+    {
+      "name": "p3rpc.nativetypes1.8.1.7z",
+      "digest": "sha256:ede5d6bf20d3f35acf6f2732f1a3a90229c8eb707cd58648f4e5b2c9c3522461",
+      "size": 212494,
+      "browser_download_url": "https://github.com/rirurin/p3rpc.nativetypes/releases/download/1.8.1/p3rpc.nativetypes1.8.1.7z",
+      "url": "https://api.github.com/repos/rirurin/p3rpc.nativetypes/releases/assets/398192153"
+    }
+  ]
+}

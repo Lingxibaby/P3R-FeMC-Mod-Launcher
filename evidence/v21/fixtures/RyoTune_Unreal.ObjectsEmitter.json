@@ -1,0 +1,22 @@
+{
+  "tag_name": "1.3.0",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Unreal.ObjectsEmitter.Reloaded.ReleaseMetadata.json.br",
+      "digest": "sha256:3acb41c1ccefcdbb14dee0aaeab828a71d491746a6beb2dd4dedb66573b59859",
+      "size": 205,
+      "browser_download_url": "https://github.com/RyoTune/Unreal.ObjectsEmitter/releases/download/1.3.0/Unreal.ObjectsEmitter.Reloaded.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/Unreal.ObjectsEmitter/releases/assets/265778947"
+    },
+    {
+      "name": "Unreal.ObjectsEmitter.Reloaded1.3.0.7z",
+      "digest": "sha256:bd52447d70bed2e22255d948a8bc16c5de6fb7a3680572dca18f8e92e7fdee1d",
+      "size": 145500,
+      "browser_download_url": "https://github.com/RyoTune/Unreal.ObjectsEmitter/releases/download/1.3.0/Unreal.ObjectsEmitter.Reloaded1.3.0.7z",
+      "url": "https://api.github.com/repos/RyoTune/Unreal.ObjectsEmitter/releases/assets/265778948"
+    }
+  ]
+}

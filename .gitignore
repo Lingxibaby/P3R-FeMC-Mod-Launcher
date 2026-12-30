@@ -1,0 +1,14 @@
+/out/
+/core-build-*/
+/evidence/v250/
+/evidence/v23/codec/
+/evidence/v23/tiles/
+/evidence/v23/kyoto/*.png
+*.log
+*.tmp
+*.pdb
+*.user
+*.7z
+*.part
+.vs/
+__pycache__/

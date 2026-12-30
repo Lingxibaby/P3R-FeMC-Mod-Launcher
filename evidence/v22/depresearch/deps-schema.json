@@ -1,0 +1,1726 @@
+[
+  {
+    "id": "reloaded.sharedlib.hooks",
+    "version": "1.16.3",
+    "label": "Reloaded 共享库",
+    "description": "供其他 MOD 调用的基础库，没有独立设置。",
+    "file": "",
+    "fields": []
+  },
+  {
+    "id": "Reloaded.Memory.SigScan.ReloadedII",
+    "version": "1.2.14",
+    "label": "特征扫描共享库",
+    "description": "为其他 MOD 提供通用扫描服务，没有独立设置。",
+    "file": "",
+    "fields": []
+  },
+  {
+    "id": "RyoTune.Reloaded.Serialization.Yaml",
+    "version": "1.1.0",
+    "label": "YAML 共享库",
+    "description": "供其他 MOD 读取和保存 YAML 数据，没有独立设置。",
+    "file": "",
+    "fields": []
+  },
+  {
+    "id": "reloaded.universal.fileemulationframework",
+    "version": "2.3.0",
+    "label": "文件模拟框架",
+    "description": "为文件替换功能提供支持，可调整日志级别。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 0
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 1
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 2
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 3
+          },
+          {
+            "key": "Fatal",
+            "label": "致命错误",
+            "number": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "UTOC.Stream.Emulator",
+    "version": "2.0.3",
+    "label": "IO Store 模拟器",
+    "description": "支持替换虚幻引擎的资源包文件。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 0
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 1
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 2
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 3
+          },
+          {
+            "key": "Fatal",
+            "label": "致命错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "DumpFiles",
+        "label": "导出 IO Store 文件",
+        "description": "写入模拟资源包时保存 .utoc 和 .ucas 副本，会额外占用磁盘。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "UnrealEssentials",
+    "version": "2.0.3",
+    "label": "Unreal 基础组件",
+    "description": "让其他 MOD 替换 PAK 和 UTOC 中的文件。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "FileAccessLog",
+        "label": "记录文件访问",
+        "description": "在控制台记录游戏打开的 PAK 包内文件。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "DebugEnabled",
+        "label": "调试模式",
+        "description": "在控制台显示额外调试信息。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "UE.Toolkit.Reloaded",
+    "version": "1.11.1",
+    "label": "Unreal 工具箱",
+    "description": "虚幻引擎工具及调试选项。引擎配置通常保留自动选择即可。",
+    "file": "Config_p3r.exe.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "LogObjectsEnabled",
+        "label": "记录 UObject",
+        "description": "记录虚幻引擎对象。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "LogTablesEnabled",
+        "label": "记录数据表",
+        "description": "记录 UDataTable 数据表。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "LogScriptStructEnabled",
+        "label": "记录脚本结构",
+        "description": "记录 UScriptStruct 结构。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "LogFNames",
+        "label": "记录 FName 名称",
+        "description": "会明显影响性能，建议在日志文件中搜索名称。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "GameConfig",
+        "label": "游戏引擎配置",
+        "description": "选择 Unreal 工具箱使用的游戏配置。P3R 对应 UE 4.27.2。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Auto",
+        "choices": [
+          {
+            "key": "Auto",
+            "label": "自动",
+            "number": 0
+          },
+          {
+            "key": "UE5_4_4_ClairObscur",
+            "label": "UE 5.4.4 · Clair Obscur",
+            "number": 1
+          },
+          {
+            "key": "UE4_27_2_P3R",
+            "label": "UE 4.27.2 · P3R",
+            "number": 2
+          },
+          {
+            "key": "UE_5_0",
+            "label": "UE 5.0",
+            "number": 3
+          },
+          {
+            "key": "UE_5_1",
+            "label": "UE 5.1",
+            "number": 4
+          },
+          {
+            "key": "UE_5_2",
+            "label": "UE 5.2",
+            "number": 5
+          },
+          {
+            "key": "UE_5_3",
+            "label": "UE 5.3",
+            "number": 6
+          },
+          {
+            "key": "UE_5_5",
+            "label": "UE 5.5",
+            "number": 7
+          },
+          {
+            "key": "UE_5_6",
+            "label": "UE 5.6",
+            "number": 8
+          },
+          {
+            "key": "UE_5_7",
+            "label": "UE 5.7",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "key": "FNamesEnabled",
+        "label": "允许修改 FName",
+        "description": "部分 MOD 依赖此功能，启用后可能影响性能。",
+        "group": "高级设置",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "P3R.UEToolkit",
+    "version": "1.0.1",
+    "label": "P3R 工具箱扩展",
+    "description": "为《女神异闻录 3 Reload》扩展 Unreal 工具箱。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.essentials",
+    "version": "1.3.0",
+    "label": "P3R 基础设置",
+    "description": "调整开场跳过、后台运行和标题菜单响应。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "RenderInBackground",
+        "label": "后台继续运行",
+        "description": "游戏窗口失去焦点时仍继续运行。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "IntroSkip",
+        "label": "开场跳转位置",
+        "description": "启动后直接进入所选阶段。",
+        "group": "开场与菜单",
+        "type": "enum",
+        "value": "None",
+        "choices": [
+          {
+            "key": "None",
+            "label": "不跳过",
+            "number": 0
+          },
+          {
+            "key": "OpeningMovie",
+            "label": "片头动画",
+            "number": 1
+          },
+          {
+            "key": "MainMenu",
+            "label": "主菜单",
+            "number": 2
+          },
+          {
+            "key": "LoadMenu",
+            "label": "读取存档菜单",
+            "number": 3
+          }
+        ]
+      },
+      {
+        "key": "NetworkSkip",
+        "label": "跳过联网询问",
+        "description": "不再询问是否启用联网功能，同时关闭联网功能。",
+        "group": "开场与菜单",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "IntroSkipAstrea",
+        "label": "跳过埃癸斯篇开场",
+        "description": "进入 Episode Aigis 时直接到主菜单。",
+        "group": "开场与菜单",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "FastMenuNavigation",
+        "label": "标题菜单立即响应",
+        "description": "进入标题菜单即可操作，无需等待。",
+        "group": "开场与菜单",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "SharedScans.Reloaded",
+    "version": "1.3.2",
+    "label": "共享扫描服务",
+    "description": "供多个 MOD 共享扫描结果。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.eventframework",
+    "version": "1.3.0",
+    "label": "事件框架",
+    "description": "控制剧情事件的跳过方式和日志级别。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "调试",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "CanSkipAnyEvent",
+        "label": "允许跳过任意事件",
+        "description": "让原本不能跳过的剧情事件也可跳过。",
+        "group": "调试",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.nativetypes",
+    "version": "1.8.1",
+    "label": "P3R 原生类型",
+    "description": "为其他 MOD 提供游戏数据结构定义。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "日志",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BGME.Framework.API",
+    "version": "1.0.2",
+    "label": "BGME 共享接口",
+    "description": "为音乐相关 MOD 提供共享接口。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BGME.BattleThemes",
+    "version": "2.2.1",
+    "label": "BGME 战斗音乐",
+    "description": "管理各游戏的战斗音乐起始编号。本游戏只使用 P3R 项。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "BaseBgmId_P3R",
+        "label": "女神异闻录 3 Reload",
+        "description": "本游戏新增战斗音乐使用的起始编号。",
+        "group": "起始音乐编号",
+        "type": "int",
+        "value": 4000,
+        "choices": []
+      },
+      {
+        "key": "BaseBgmId_P5R",
+        "label": "女神异闻录 5 皇家版",
+        "description": "仅用于 P5R，不影响 P3R。",
+        "group": "起始音乐编号",
+        "type": "int",
+        "value": 4000,
+        "choices": []
+      },
+      {
+        "key": "BaseBgmId_P4G",
+        "label": "女神异闻录 4 黄金版",
+        "description": "仅用于 P4G，不影响 P3R。",
+        "group": "起始音乐编号",
+        "type": "int",
+        "value": 4000,
+        "choices": []
+      },
+      {
+        "key": "BaseBgmId_P3P",
+        "label": "女神异闻录 3 携带版",
+        "description": "仅用于 P3P，不影响 P3R。",
+        "group": "起始音乐编号",
+        "type": "int",
+        "value": 4000,
+        "choices": []
+      },
+      {
+        "key": "BaseBgmId_Meta",
+        "label": "暗喻幻想",
+        "description": "仅用于《暗喻幻想》，不影响 P3R。",
+        "group": "起始音乐编号",
+        "type": "int",
+        "value": 4000,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "Ryo.Reloaded",
+    "version": "2.11.5",
+    "label": "Ryo 音视频框架",
+    "description": "为游戏音频和影片替换提供支持。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "DevMode",
+        "label": "开发者模式",
+        "description": "显示供 MOD 开发调试使用的额外信息。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "UnencryptedHcaEnabled",
+        "label": "支持未加密的 HCA",
+        "description": "允许播放未加密 HCA 文件。此功能仍在实验阶段。",
+        "group": "常规",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "Unreal.ObjectsEmitter.Reloaded",
+    "version": "1.3.0",
+    "label": "Unreal 对象服务",
+    "description": "作者已将主要功能移至 Unreal 工具箱。这里保留旧版兼容选项。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "LogTables",
+        "label": "记录数据表",
+        "description": "记录虚幻引擎数据表。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "LogObjects",
+        "label": "记录 UObject",
+        "description": "记录虚幻引擎对象。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "BGME.Framework.P3R",
+    "version": "4.1.1",
+    "label": "BGME 音乐框架",
+    "description": "管理胜利音乐及其他游戏的专用兼容设置。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "DisableVictoryBgm",
+        "label": "关闭胜利音乐",
+        "description": "停用战斗胜利时的音乐。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "SMT5V_UseVolumeFix",
+        "label": "Ryo 背景音乐音量修正",
+        "description": "仅用于 SMT5V，不影响 P3R。",
+        "group": "真·女神转生 V Vengeance",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.asyncassetloader",
+    "version": "1.0.2",
+    "label": "异步资源加载器",
+    "description": "用于后台加载游戏资源。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "日志",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.skins.universalskeletonfix",
+    "version": "3.0.1",
+    "label": "骨架与菜单修复",
+    "description": "提供角色骨架修复、材质和蓝图辅助功能。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "Disable",
+        "label": "停用骨架修复组件",
+        "description": "停用此组件的所有功能，可能影响依赖它的其他 MOD。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "Menu",
+        "label": "停用菜单修正",
+        "description": "只停用此组件提供的菜单修正。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "Unreal.UE4SS.Reloaded",
+    "version": "4.4.0",
+    "label": "UE4SS",
+    "description": "脚本加载、调试窗口和高级引擎选项。更改底层设置可能影响游戏稳定性。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "EnableLogPrinter",
+        "label": "在控制台显示 UE4SS 日志",
+        "description": "将 UE4SS.log 的内容同步到加载器控制台。",
+        "group": "日志",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "ModsFolderPath",
+        "label": "MOD 文件夹",
+        "description": "留空时使用 UE4SS 默认的 Mods 目录。",
+        "group": "路径设置",
+        "type": "string",
+        "value": "",
+        "choices": []
+      },
+      {
+        "key": "ControllingModsTxt",
+        "label": "指定 mods.txt",
+        "description": "使用指定的列表文件。留空时扫描所有 MOD 目录。",
+        "group": "路径设置",
+        "type": "string",
+        "value": "",
+        "choices": []
+      },
+      {
+        "key": "EnableHotReloadSystem",
+        "label": "允许热重载",
+        "description": "允许通过快捷键重新载入脚本 MOD。",
+        "group": "常规",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HotReloadKey",
+        "label": "热重载按键",
+        "description": "搭配 Ctrl 使用，默认快捷键为 Ctrl + R。",
+        "group": "常规",
+        "type": "string",
+        "value": "R",
+        "choices": []
+      },
+      {
+        "key": "UseCache",
+        "label": "使用特征缓存",
+        "description": "复用先前的特征搜索结果。",
+        "group": "常规",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "InvalidateCacheIfDllDiffers",
+        "label": "组件变化时清除缓存",
+        "description": "当 UE4SS 的 DLL 文件变化时使旧缓存失效。",
+        "group": "常规",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "SecondsToScanBeforeGivingUp",
+        "label": "扫描超时（秒）",
+        "description": "达到指定秒数后停止扫描。",
+        "group": "常规",
+        "type": "int",
+        "value": 30,
+        "choices": []
+      },
+      {
+        "key": "UseUObjectArrayCache",
+        "label": "使用 UObject 数组缓存",
+        "description": "缓存对象列表，减少重复遍历。",
+        "group": "常规",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "DoEarlyScan",
+        "label": "启动时提前扫描",
+        "description": "游戏启动后尽早执行一次扫描。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "EnableSearchByMemoryAddress",
+        "label": "允许按地址搜索",
+        "description": "在实时视图中支持按十六进制地址搜索。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "EngineMajorVersion",
+        "label": "引擎主版本",
+        "description": "留空时自动检测。",
+        "group": "引擎版本",
+        "type": "string",
+        "value": "",
+        "choices": []
+      },
+      {
+        "key": "EngineMinorVersion",
+        "label": "引擎次版本",
+        "description": "留空时自动检测。",
+        "group": "引擎版本",
+        "type": "string",
+        "value": "",
+        "choices": []
+      },
+      {
+        "key": "DebugBuild",
+        "label": "调试构建",
+        "description": "仅适用于调试、开发或测试版游戏。",
+        "group": "引擎版本",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "LoadAllAssetsBeforeDumpingObjects",
+        "label": "导出前加载全部资源",
+        "description": "可能增加等待时间和内存占用。",
+        "group": "对象导出",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "DumpOffsetsAndSizes",
+        "label": "包含偏移和大小",
+        "description": "在生成的头文件中记录属性偏移和大小。",
+        "group": "C++ 头文件",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "KeepMemoryLayout",
+        "label": "保留内存布局",
+        "description": "生成头文件时保留类和结构体的内存布局。",
+        "group": "C++ 头文件",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "LoadAllAssetsBeforeGeneratingCxxHeaders",
+        "label": "生成前加载全部资源",
+        "description": "可能增加等待时间和内存占用。",
+        "group": "C++ 头文件",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "IgnoreAllCoreEngineModules",
+        "label": "忽略引擎模块",
+        "description": "跳过属于引擎的包。",
+        "group": "UHT 头文件",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "IgnoreEngineAndCoreUObject",
+        "label": "忽略 Engine 和 CoreUObject",
+        "description": "不为这两个包生成头文件。",
+        "group": "UHT 头文件",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "MakeAllFunctionsBlueprintCallable",
+        "label": "函数可在蓝图中调用",
+        "description": "为生成的 UFUNCTION 添加 BlueprintCallable。",
+        "group": "UHT 头文件",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "MakeAllPropertyBlueprintsReadWrite",
+        "label": "蓝图可读写属性",
+        "description": "为生成的 UPROPERTY 添加蓝图读写和私有访问标记。",
+        "group": "UHT 头文件",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "MakeEnumClassesBlueprintType",
+        "label": "枚举可作为蓝图类型",
+        "description": "为符合条件的 UENUM 添加 BlueprintType。",
+        "group": "UHT 头文件",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "MakeAllConfigsEngineConfig",
+        "label": "使用引擎配置",
+        "description": "为符合条件的 UCLASS 设置 Config = Engine。",
+        "group": "UHT 头文件",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "EnableDebugConsole",
+        "label": "显示调试控制台",
+        "description": "启用 UE4SS 的外部控制台和图形调试界面。",
+        "group": "调试",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "GuiConsoleFontScaling",
+        "label": "控制台字体缩放",
+        "description": "字体大小的倍率，1 为原始大小。",
+        "group": "调试",
+        "type": "float",
+        "value": 1.0,
+        "choices": []
+      },
+      {
+        "key": "GraphicsApi",
+        "label": "图形接口",
+        "description": "选择 UE4SS 调试窗口的渲染接口。",
+        "group": "调试",
+        "type": "enum",
+        "value": "Opengl",
+        "choices": [
+          {
+            "key": "Dx11",
+            "label": "DX11",
+            "number": 0
+          },
+          {
+            "key": "D3d11",
+            "label": "D3D11",
+            "number": 1
+          },
+          {
+            "key": "Opengl",
+            "label": "OpenGL",
+            "number": 2
+          }
+        ]
+      },
+      {
+        "key": "RenderMode",
+        "label": "界面渲染方式",
+        "description": "选择更新调试界面的线程或时机。",
+        "group": "调试",
+        "type": "enum",
+        "value": "ExternalThread",
+        "choices": [
+          {
+            "key": "ExternalThread",
+            "label": "独立线程",
+            "number": 0
+          },
+          {
+            "key": "EngineTick",
+            "label": "引擎逐帧更新",
+            "number": 1
+          },
+          {
+            "key": "GameViewportClientTick",
+            "label": "游戏视口逐帧更新",
+            "number": 2
+          }
+        ]
+      },
+      {
+        "key": "SigScannerNumThreads",
+        "label": "扫描线程数",
+        "description": "特征扫描使用的线程数量。",
+        "group": "线程",
+        "type": "uint",
+        "value": 8,
+        "choices": []
+      },
+      {
+        "key": "SigScannerMultithreadingModuleSizeThreshold",
+        "label": "多线程阈值（字节）",
+        "description": "模块达到此大小时才启用多线程扫描。",
+        "group": "线程",
+        "type": "uint",
+        "value": 16777216,
+        "choices": []
+      },
+      {
+        "key": "MaxMemoryUsageDuringAssetLoading",
+        "label": "资源加载内存上限（%）",
+        "description": "强制加载资源时，内存占用达到该百分比便暂停加载。",
+        "group": "内存",
+        "type": "int",
+        "value": 80,
+        "choices": []
+      },
+      {
+        "key": "HookProcessInternal",
+        "label": "内部处理",
+        "description": "UE4SS 的 ProcessInternal 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookProcessLocalScriptFunction",
+        "label": "本地脚本函数",
+        "description": "UE4SS 的 ProcessLocalScriptFunction 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookInitGameState",
+        "label": "初始化游戏状态",
+        "description": "UE4SS 的 InitGameState 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookLoadMap",
+        "label": "加载地图",
+        "description": "UE4SS 的 LoadMap 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookCallFunctionByNameWithArguments",
+        "label": "按名称调用函数",
+        "description": "UE4SS 的 CallFunctionByNameWithArguments 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookBeginPlay",
+        "label": "开始运行",
+        "description": "UE4SS 的 BeginPlay 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookEndPlay",
+        "label": "结束运行",
+        "description": "UE4SS 的 EndPlay 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookLocalPlayerExec",
+        "label": "本地玩家命令",
+        "description": "UE4SS 的 LocalPlayerExec 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookAActorTick",
+        "label": "Actor 逐帧更新",
+        "description": "UE4SS 的 AActorTick 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookEngineTick",
+        "label": "引擎逐帧更新",
+        "description": "UE4SS 的 EngineTick 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookGameViewportClientTick",
+        "label": "游戏视口逐帧更新",
+        "description": "UE4SS 的 GameViewportClientTick 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookUObjectProcessEvent",
+        "label": "UObject 事件处理",
+        "description": "UE4SS 的 UObjectProcessEvent 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookProcessConsoleExec",
+        "label": "控制台命令处理",
+        "description": "UE4SS 的 ProcessConsoleExec 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "HookUStructLink",
+        "label": "结构体链接",
+        "description": "UE4SS 的 UStructLink 钩子。关闭后可能影响相关脚本。",
+        "group": "引擎钩子",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "FExecVTableOffsetInLocalPlayer",
+        "label": "LocalPlayer 的 FExec 偏移",
+        "description": "高级兼容选项，默认值为 0x28。",
+        "group": "引擎钩子",
+        "type": "string",
+        "value": "0x28",
+        "choices": []
+      },
+      {
+        "key": "EnableDumping",
+        "label": "生成崩溃转储",
+        "description": "发生崩溃时生成诊断文件。",
+        "group": "崩溃记录",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "FullMemoryDump",
+        "label": "保存完整内存转储",
+        "description": "文件可能很大且含隐私信息。关闭时使用小型转储。",
+        "group": "崩溃记录",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  },
+  {
+    "id": "Unreal.AtlusScript.Reloaded",
+    "version": "1.2.0",
+    "label": "Atlus 脚本工具",
+    "description": "管理脚本资源语言和开发调试选项。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "Dump_BMD",
+        "label": "导出 BMD 对话",
+        "description": "将对话资源导出到 Unreal.AtlusScript/dump 目录。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Disabled",
+        "choices": [
+          {
+            "key": "Disabled",
+            "label": "不启用",
+            "number": 0
+          },
+          {
+            "key": "Binary_Data",
+            "label": "二进制数据",
+            "number": 1
+          },
+          {
+            "key": "Decompile",
+            "label": "反编译",
+            "number": 2
+          }
+        ]
+      },
+      {
+        "key": "Dump_BF",
+        "label": "导出 BF 脚本",
+        "description": "将流程脚本导出到 Unreal.AtlusScript/dump 目录。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Disabled",
+        "choices": [
+          {
+            "key": "Disabled",
+            "label": "不启用",
+            "number": 0
+          },
+          {
+            "key": "Binary_Data",
+            "label": "二进制数据",
+            "number": 1
+          },
+          {
+            "key": "Decompile",
+            "label": "反编译",
+            "number": 2
+          }
+        ]
+      },
+      {
+        "key": "Decomp_BF_Endian",
+        "label": "BF 字节序",
+        "description": "自动模式先尝试大端序，失败时再尝试小端序。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Both",
+        "choices": [
+          {
+            "key": "Both",
+            "label": "自动尝试两种",
+            "number": 0
+          },
+          {
+            "key": "BIG_ENDIAN",
+            "label": "大端序",
+            "number": 1
+          },
+          {
+            "key": "LITTLE_ENDIAN",
+            "label": "小端序",
+            "number": 2
+          }
+        ]
+      },
+      {
+        "key": "OverrideAssetLocale",
+        "label": "指定资源语言",
+        "description": "覆盖要加载的资源语言，不改变游戏语言设置。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Disabled",
+        "choices": [
+          {
+            "key": "JP",
+            "label": "日语",
+            "number": 0
+          },
+          {
+            "key": "EN",
+            "label": "英语",
+            "number": 1
+          },
+          {
+            "key": "FR",
+            "label": "法语",
+            "number": 2
+          },
+          {
+            "key": "IT",
+            "label": "意大利语",
+            "number": 3
+          },
+          {
+            "key": "DE",
+            "label": "德语",
+            "number": 4
+          },
+          {
+            "key": "ES",
+            "label": "西班牙语",
+            "number": 5
+          },
+          {
+            "key": "ZH_HANS",
+            "label": "简体中文",
+            "number": 6
+          },
+          {
+            "key": "ZH_HANT",
+            "label": "繁体中文",
+            "number": 7
+          },
+          {
+            "key": "KO",
+            "label": "韩语",
+            "number": 8
+          },
+          {
+            "key": "RU",
+            "label": "俄语",
+            "number": 9
+          },
+          {
+            "key": "PT",
+            "label": "葡萄牙语",
+            "number": 10
+          },
+          {
+            "key": "TR",
+            "label": "土耳其语",
+            "number": 11
+          },
+          {
+            "key": "PL",
+            "label": "波兰语",
+            "number": 12
+          },
+          {
+            "key": "Any",
+            "label": "任意语言",
+            "number": 13
+          },
+          {
+            "key": "Disabled",
+            "label": "不启用",
+            "number": 14
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "P3R.CostumeFramework",
+    "version": "1.12.1",
+    "label": "服装框架",
+    "description": "管理随机服装、日常场景服装和音乐联动。",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "日志级别",
+        "description": "只记录所选级别及更严重的消息。",
+        "group": "常规",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "详细",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "调试",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "信息",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "警告",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "错误",
+            "number": 4
+          }
+        ]
+      },
+      {
+        "key": "Integration_BGME",
+        "label": "联动 BGME 音乐框架",
+        "description": "启用服装框架与 BGME 的联动。",
+        "group": "音乐联动",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "Integration_BattleThemes",
+        "label": "联动战斗音乐",
+        "description": "启用服装框架与 BGME 战斗音乐的联动。",
+        "group": "音乐联动",
+        "type": "bool",
+        "value": true,
+        "choices": []
+      },
+      {
+        "key": "RandomizeCostumes",
+        "label": "随机服装",
+        "description": "全局随机选择服装，包括日常场景。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      },
+      {
+        "key": "CostumeFilter",
+        "label": "服装筛选",
+        "description": "影响游戏内可用的服装和随机服装范围。",
+        "group": "常规",
+        "type": "enum",
+        "value": "None",
+        "choices": [
+          {
+            "key": "None",
+            "label": "不筛选",
+            "number": 0
+          },
+          {
+            "key": "Non_Fanservice",
+            "label": "非福利服装（Non_Fanservice）",
+            "number": 1
+          }
+        ]
+      },
+      {
+        "key": "OverworldCostumes",
+        "label": "日常场景沿用装备服装",
+        "description": "在非战斗的日常场景中也显示已装备的服装。",
+        "group": "常规",
+        "type": "bool",
+        "value": false,
+        "choices": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "tag_name": "2.11.5",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Ryo.Reloaded.ReleaseMetadata.json.br",
+      "digest": "sha256:a39c52f52a30607c77567b7d070b62b794b006bd2c32272d260067649a803033",
+      "size": 173,
+      "browser_download_url": "https://github.com/RyoTune/Ryo/releases/download/2.11.5/Ryo.Reloaded.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/Ryo/releases/assets/418548971"
+    },
+    {
+      "name": "Ryo.Reloaded2.11.5.7z",
+      "digest": "sha256:41a333ee636362b6bb6735a567323e58743eda9a500858973da3adf93accdeb7",
+      "size": 821033,
+      "browser_download_url": "https://github.com/RyoTune/Ryo/releases/download/2.11.5/Ryo.Reloaded2.11.5.7z",
+      "url": "https://api.github.com/repos/RyoTune/Ryo/releases/assets/418548969"
+    }
+  ]
+}

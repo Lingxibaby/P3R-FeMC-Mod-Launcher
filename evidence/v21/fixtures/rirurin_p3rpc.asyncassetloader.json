@@ -1,0 +1,22 @@
+{
+  "tag_name": "1.0.2",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "p3rpc.asyncassetloader.ReleaseMetadata.json.br",
+      "digest": "sha256:206c8e2f131ae9805d40739dbc61596062c2b037d242e9e6fec95f116e6964dd",
+      "size": 183,
+      "browser_download_url": "https://github.com/rirurin/p3rpc.asyncassetloader/releases/download/1.0.2/p3rpc.asyncassetloader.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/rirurin/p3rpc.asyncassetloader/releases/assets/413200742"
+    },
+    {
+      "name": "p3rpc.asyncassetloader1.0.2.7z",
+      "digest": "sha256:890c90c3166941a123b37fe022d1c5e2f49fc041752331b8fd5ed55843eed49c",
+      "size": 592758,
+      "browser_download_url": "https://github.com/rirurin/p3rpc.asyncassetloader/releases/download/1.0.2/p3rpc.asyncassetloader1.0.2.7z",
+      "url": "https://api.github.com/repos/rirurin/p3rpc.asyncassetloader/releases/assets/413200743"
+    }
+  ]
+}

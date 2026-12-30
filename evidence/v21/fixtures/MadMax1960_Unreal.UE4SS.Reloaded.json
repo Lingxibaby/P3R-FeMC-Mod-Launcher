@@ -1,0 +1,22 @@
+{
+  "tag_name": "4.4.0",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Unreal.UE4SS.Reloaded.ReleaseMetadata.json.br",
+      "digest": "sha256:03e5b403c2c8127daca8d28d60199aa725e85f4410e2243f919e98c9b0e1bd7e",
+      "size": 383,
+      "browser_download_url": "https://github.com/MadMax1960/Unreal.UE4SS.Reloaded/releases/download/4.4.0/Unreal.UE4SS.Reloaded.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/MadMax1960/Unreal.UE4SS.Reloaded/releases/assets/353222108"
+    },
+    {
+      "name": "Unreal.UE4SS.Reloaded4.4.0.7z",
+      "digest": "sha256:f103d939d463bc717f1cd9649118144d5ebc29982a3ef00299497c45a034fb6d",
+      "size": 4895435,
+      "browser_download_url": "https://github.com/MadMax1960/Unreal.UE4SS.Reloaded/releases/download/4.4.0/Unreal.UE4SS.Reloaded4.4.0.7z",
+      "url": "https://api.github.com/repos/MadMax1960/Unreal.UE4SS.Reloaded/releases/assets/353222109"
+    }
+  ]
+}

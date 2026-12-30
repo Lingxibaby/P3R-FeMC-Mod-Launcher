@@ -1,0 +1,264 @@
+[
+  {
+    "id": "reloaded.sharedlib.hooks",
+    "version": "1.16.3",
+    "url": "https://github.com/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/download/1.16.3/Reloaded.Hooks.ReloadedII1.16.3.7z",
+    "sha256": "2b7c2e6118a3f1eb00a2e1e9105397b0d17a118a84596308c3a6a9ff3cb14b1b",
+    "size": 741775,
+    "dependencies": []
+  },
+  {
+    "id": "Reloaded.Memory.SigScan.ReloadedII",
+    "version": "1.2.14",
+    "url": "https://github.com/Reloaded-Project/Reloaded.Memory.SigScan/releases/download/3.1.16/Reloaded.Memory.SigScan.ReloadedII1.2.14.7z",
+    "sha256": "52d48abcef5c3aa8c8cdc19666936e7cced19c92c6e71e1896bf0dfc75c23a2a",
+    "size": 173264,
+    "dependencies": []
+  },
+  {
+    "id": "RyoTune.Reloaded.Serialization.Yaml",
+    "version": "1.1.0",
+    "url": "https://github.com/RyoTune/RyoTune.Reloaded.Serialization.Yaml/releases/download/1.1.0/RyoTune.Reloaded.Serialization.Yaml1.1.0.7z",
+    "sha256": "0e8ec605d8d56090527d317c195897d66cb641f9e333e70d1e9a59a7c386c7c7",
+    "size": 182782,
+    "dependencies": []
+  },
+  {
+    "id": "reloaded.universal.fileemulationframework",
+    "version": "2.3.0",
+    "url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/FileEmulationFramework2.3.0.7z",
+    "sha256": "547b9987741b4f75afd39cfba6e60c67db7461a10edd475d095e2f46e5f28345",
+    "size": 118553,
+    "dependencies": [
+      "reloaded.sharedlib.hooks"
+    ]
+  },
+  {
+    "id": "UTOC.Stream.Emulator",
+    "version": "2.0.3",
+    "url": "https://github.com/AnimatedSwine37/UnrealEssentials/releases/download/2.0.3/UTOC.Stream.Emulator2.0.3.7z",
+    "sha256": "1efc6423782c680da4bada3dc6b938d40f872c82c676009530d30ec857946ff7",
+    "size": 270644,
+    "dependencies": [
+      "reloaded.universal.fileemulationframework"
+    ]
+  },
+  {
+    "id": "UnrealEssentials",
+    "version": "2.0.3",
+    "url": "https://github.com/AnimatedSwine37/UnrealEssentials/releases/download/2.0.3/UnrealEssentials2.0.3.7z",
+    "sha256": "f831358ec3aac4baa0702ff179808445a8708e2432aa4c3be8bcfbd0a0c9219b",
+    "size": 575791,
+    "dependencies": [
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "UTOC.Stream.Emulator"
+    ]
+  },
+  {
+    "id": "UE.Toolkit.Reloaded",
+    "version": "1.11.1",
+    "url": "https://github.com/RyoTune/UE.Toolkit/releases/download/1.11.1/UE.Toolkit.Reloaded1.11.1.7z",
+    "sha256": "c7602dd24f28e70e95fd3c95d780d884caee7465b8f742ecb977e7ba7b782878",
+    "size": 1070947,
+    "dependencies": [
+      "reloaded.sharedlib.hooks",
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "RyoTune.Reloaded.Serialization.Yaml",
+      "UnrealEssentials"
+    ]
+  },
+  {
+    "id": "P3R.UEToolkit",
+    "version": "1.0.1",
+    "url": "https://github.com/RyoTune/P3R.UEToolkit/releases/download/1.0.1/P3R.UEToolkit1.0.1.7z",
+    "sha256": "911695a64635571f50eff3a9df4b956dee470d0c9bdba56799bc7933bb51f4bc",
+    "size": 616257,
+    "dependencies": [
+      "reloaded.sharedlib.hooks",
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "UE.Toolkit.Reloaded"
+    ]
+  },
+  {
+    "id": "p3rpc.essentials",
+    "version": "1.3.0",
+    "url": "https://github.com/AnimatedSwine37/p3rpc.essentials/releases/download/1.3.0/p3rpc.essentials1.3.0.7z",
+    "sha256": "4109aec7350c0fa803dc05680ddd96c1cc627a80b6a178cdfc44629f0cea1f34",
+    "size": 1016015,
+    "dependencies": [
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "UnrealEssentials"
+    ]
+  },
+  {
+    "id": "SharedScans.Reloaded",
+    "version": "1.3.2",
+    "url": "https://github.com/RyoTune/SharedScans/releases/download/1.3.2/SharedScans.Reloaded1.3.2.7z",
+    "sha256": "5a477d716fd2a5a436a6ac4b7da271a26721f3f4f44fd72ae9e56065562c5f0b",
+    "size": 724784,
+    "dependencies": [
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks"
+    ]
+  },
+  {
+    "id": "p3rpc.eventframework",
+    "version": "1.3.0",
+    "url": "https://github.com/rirurin/riri.eventframework/releases/download/1.3.0/p3rpc.eventframework1.3.0.7z",
+    "sha256": "5c6b008306de9b1cac2a284c2dd682cfd109d3108e7f6d98887704e985c2f24c",
+    "size": 2340923,
+    "dependencies": [
+      "P3R.UEToolkit",
+      "p3rpc.essentials",
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "SharedScans.Reloaded",
+      "UE.Toolkit.Reloaded"
+    ]
+  },
+  {
+    "id": "p3rpc.nativetypes",
+    "version": "1.8.1",
+    "url": "https://github.com/rirurin/p3rpc.nativetypes/releases/download/1.8.1/p3rpc.nativetypes1.8.1.7z",
+    "sha256": "ede5d6bf20d3f35acf6f2732f1a3a90229c8eb707cd58648f4e5b2c9c3522461",
+    "size": 212494,
+    "dependencies": [
+      "reloaded.sharedlib.hooks",
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "SharedScans.Reloaded"
+    ]
+  },
+  {
+    "id": "BGME.Framework.API",
+    "version": "1.0.2",
+    "url": "https://github.com/RyoTune/BGME/releases/download/4.1.3/BGME.Framework.API1.0.2.7z",
+    "sha256": "134f45b003ba844ef6a6652e8fe632318a6133736593b81e0307361fbcd56b1c",
+    "size": 105222,
+    "dependencies": [
+      "reloaded.sharedlib.hooks"
+    ]
+  },
+  {
+    "id": "BGME.BattleThemes",
+    "version": "2.2.1",
+    "url": "https://github.com/RyoTune/BGME.BattleThemes/releases/download/2.2.1/BGME.BattleThemes2.2.1.7z",
+    "sha256": "9d009cd2fcde3d0199d19e2b9e4da4cfb9b30a5d803d1f0029d892d1c904a53b",
+    "size": 399489,
+    "dependencies": [
+      "BGME.Framework.API",
+      "reloaded.sharedlib.hooks"
+    ]
+  },
+  {
+    "id": "Ryo.Reloaded",
+    "version": "2.11.5",
+    "url": "https://github.com/RyoTune/Ryo/releases/download/2.11.5/Ryo.Reloaded2.11.5.7z",
+    "sha256": "41a333ee636362b6bb6735a567323e58743eda9a500858973da3adf93accdeb7",
+    "size": 821033,
+    "dependencies": [
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "SharedScans.Reloaded"
+    ]
+  },
+  {
+    "id": "Unreal.ObjectsEmitter.Reloaded",
+    "version": "1.3.0",
+    "url": "https://github.com/RyoTune/Unreal.ObjectsEmitter/releases/download/1.3.0/Unreal.ObjectsEmitter.Reloaded1.3.0.7z",
+    "sha256": "bd52447d70bed2e22255d948a8bc16c5de6fb7a3680572dca18f8e92e7fdee1d",
+    "size": 145500,
+    "dependencies": [
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "UE.Toolkit.Reloaded"
+    ]
+  },
+  {
+    "id": "BGME.Framework.P3R",
+    "version": "4.1.1",
+    "url": "https://github.com/RyoTune/BGME/releases/download/4.1.3/BGME.Framework.P3R4.1.1.7z",
+    "sha256": "55d12a0ce6417088e451b857ed92d540a196daa256f5a2a654ffa066bb353429",
+    "size": 1869126,
+    "dependencies": [
+      "BGME.Framework.API",
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "Ryo.Reloaded",
+      "Unreal.ObjectsEmitter.Reloaded"
+    ]
+  },
+  {
+    "id": "p3rpc.asyncassetloader",
+    "version": "1.0.2",
+    "url": "https://github.com/rirurin/p3rpc.asyncassetloader/releases/download/1.0.2/p3rpc.asyncassetloader1.0.2.7z",
+    "sha256": "890c90c3166941a123b37fe022d1c5e2f49fc041752331b8fd5ed55843eed49c",
+    "size": 592758,
+    "dependencies": [
+      "P3R.UEToolkit",
+      "p3rpc.essentials",
+      "p3rpc.nativetypes",
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "SharedScans.Reloaded",
+      "UE.Toolkit.Reloaded"
+    ]
+  },
+  {
+    "id": "p3rpc.skins.universalskeletonfix",
+    "version": "3.0.1",
+    "url": "https://gamebanana.com/dl/1727123",
+    "sha256": "6a7f749a9afbaaf8f5626968e21746b0e975371e0cca3c9fceddd1befaaf4559",
+    "size": 4606410,
+    "dependencies": [
+      "reloaded.sharedlib.hooks",
+      "UnrealEssentials"
+    ]
+  },
+  {
+    "id": "Unreal.UE4SS.Reloaded",
+    "version": "4.4.0",
+    "url": "https://github.com/MadMax1960/Unreal.UE4SS.Reloaded/releases/download/4.4.0/Unreal.UE4SS.Reloaded4.4.0.7z",
+    "sha256": "f103d939d463bc717f1cd9649118144d5ebc29982a3ef00299497c45a034fb6d",
+    "size": 4895435,
+    "dependencies": [
+      "p3rpc.skins.universalskeletonfix",
+      "reloaded.sharedlib.hooks"
+    ]
+  },
+  {
+    "id": "Unreal.AtlusScript.Reloaded",
+    "version": "1.2.0",
+    "url": "https://github.com/RyoTune/Unreal.AtlusScript/releases/download/1.2.0/Unreal.AtlusScript.Reloaded1.2.0.7z",
+    "sha256": "141e195bfb3d4fba063c8076da53617b862636fffa2d182551fe230063fd94f7",
+    "size": 959707,
+    "dependencies": [
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "Unreal.ObjectsEmitter.Reloaded"
+    ]
+  },
+  {
+    "id": "P3R.CostumeFramework",
+    "version": "1.12.1",
+    "url": "https://github.com/RyoTune/P3R.CostumeFramework/releases/download/1.12.1/P3R.CostumeFramework1.12.1.7z",
+    "sha256": "628c40f9eaebc4382d0c028a548010d8f671d1aeaf4f18b1d5f06791ca3c285e",
+    "size": 1175757,
+    "dependencies": [
+      "BGME.BattleThemes",
+      "BGME.Framework.API",
+      "BGME.Framework.P3R",
+      "p3rpc.asyncassetloader",
+      "p3rpc.essentials",
+      "p3rpc.nativetypes",
+      "Reloaded.Memory.SigScan.ReloadedII",
+      "reloaded.sharedlib.hooks",
+      "Ryo.Reloaded",
+      "Unreal.UE4SS.Reloaded",
+      "Unreal.AtlusScript.Reloaded",
+      "Unreal.ObjectsEmitter.Reloaded",
+      "UE.Toolkit.Reloaded"
+    ]
+  }
+]

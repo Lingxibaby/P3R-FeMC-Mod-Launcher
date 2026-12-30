@@ -1,0 +1,534 @@
+{
+  "哈姆子mod启动器": [
+    "P3R-FeMC Mod Launcher",
+    "P3R ハム子 MOD ランチャー"
+  ],
+  "语言": [
+    "Language",
+    "言語"
+  ],
+  "切换启动器语言": [
+    "Change launcher language",
+    "ランチャーの言語を変更"
+  ],
+  "语言设置未保存": [
+    "Language preference not saved",
+    "言語設定を保存できませんでした"
+  ],
+  "请检查数据目录的写入权限。": [
+    "Check that you can write to the data folder.",
+    "データフォルダーへの書き込み権限を確認してください。"
+  ],
+  "自定义 MOD 外观、语音、音乐和其他功能": [
+    "Customize portraits, voices, music and other mod settings",
+    "立ち絵、ボイス、BGM などをカスタマイズ"
+  ],
+  "MOD 选项": [
+    "Mod settings",
+    "MOD 設定"
+  ],
+  "关于哈姆子mod启动器与问题反馈": [
+    "About the launcher and bug reports",
+    "ランチャー情報・不具合報告"
+  ],
+  "关于": [
+    "About",
+    "概要"
+  ],
+  "设置与工具": [
+    "Settings & tools",
+    "設定とツール"
+  ],
+  "最小化": [
+    "Minimize",
+    "最小化"
+  ],
+  "关闭": [
+    "Close",
+    "閉じる"
+  ],
+  "哈姆子": [
+    "FeMC",
+    "ハム子"
+  ],
+  "女神异闻录 3 Reload   /   女主角 MOD": [
+    "Persona 3 Reload   /   Female lead mod",
+    "ペルソナ３ リロード   /   女性主人公 MOD"
+  ],
+  "游戏位置": [
+    "Game path",
+    "ゲームの場所"
+  ],
+  "重新查找本机 Steam 游戏库中的女神异闻录 3 Reload": [
+    "Search Steam libraries for Persona 3 Reload again",
+    "Steam ライブラリでペルソナ３ リロードを再検索"
+  ],
+  "自动检测游戏位置": [
+    "Find the game automatically",
+    "ゲームの場所を自動検出"
+  ],
+  "自动检测": [
+    "Detect",
+    "自動検出"
+  ],
+  "手动选择游戏目录中的 P3R.exe": [
+    "Select P3R.exe in the game folder",
+    "ゲームフォルダーの P3R.exe を選択"
+  ],
+  "手动选择": [
+    "Browse",
+    "手動選択"
+  ],
+  "MOD 版本": [
+    "Mod version",
+    "MOD 版"
+  ],
+  "检查更新": [
+    "Updates",
+    "更新確認"
+  ],
+  "通过 Steam 启动游戏，跳过 FeMC。自行安装的其他 MOD 仍可能生效。": [
+    "Launch via Steam without FeMC. Other mods you installed may still load.",
+    "FeMC を使わず Steam から起動します。別途導入した MOD が有効になる場合があります。"
+  ],
+  "启动 Steam 原版": [
+    "Start the Steam game without FeMC",
+    "Steam 版を通常起動"
+  ],
+  "启动原版": [
+    "Base game",
+    "通常起動"
+  ],
+  "启动 FeMC": [
+    "Launch FeMC",
+    "FeMC を起動"
+  ],
+  "返回启动器": [
+    "Back to launcher",
+    "ランチャーに戻る"
+  ],
+  "搜索 MOD、选项或作者": [
+    "Search mods, settings or artists",
+    "MOD・設定・作者を検索"
+  ],
+  "搜索 MOD 选项": [
+    "Search mod settings",
+    "MOD 設定を検索"
+  ],
+  "清空搜索": [
+    "Clear search",
+    "検索をクリア"
+  ],
+  "退出启动器": [
+    "Exit launcher",
+    "ランチャーを終了"
+  ],
+  "选项分类": [
+    "Category",
+    "カテゴリー"
+  ],
+  "上一页": [
+    "Previous",
+    "前へ"
+  ],
+  "下一页": [
+    "Next",
+    "次へ"
+  ],
+  "恢复本组默认": [
+    "Reset group",
+    "グループを初期化"
+  ],
+  "仅重置当前分类中的选项，点击保存后生效": [
+    "Reset only this category. Save to apply.",
+    "このカテゴリーだけを初期化します。保存すると反映されます。"
+  ],
+  "撤销更改": [
+    "Undo changes",
+    "変更を取り消す"
+  ],
+  "保存设置": [
+    "Save",
+    "保存"
+  ],
+  "取消预览": [
+    "Close preview",
+    "プレビューを閉じる"
+  ],
+  "搜索作者或名称": [
+    "Search artist or name",
+    "作者・名前を検索"
+  ],
+  "搜索画廊": [
+    "Search gallery",
+    "ギャラリーを検索"
+  ],
+  "清空": [
+    "Clear",
+    "クリア"
+  ],
+  "点击查看大图": [
+    "Click to enlarge",
+    "クリックで拡大"
+  ],
+  "查看大图": [
+    "Enlarge",
+    "拡大表示"
+  ],
+  "暂时没有这款的预览图": [
+    "No preview available",
+    "プレビューはありません"
+  ],
+  "启用后，望月绫时的正面对话会使用这张立绘。原版立绘未随 MOD 提供。": [
+    "Use this portrait when Ryoji Mochizuki faces you in dialogue. The mod does not include the original portrait.",
+    "望月綾時が正面を向いて話すときにこの立ち絵を使います。元の立ち絵は MOD に含まれていません。"
+  ],
+  "可在人物外观列表中随时关闭此选项。": [
+    "You can turn this off in Appearance at any time.",
+    "「キャラクター外観」からいつでもオフにできます。"
+  ],
+  "没有匹配的款式，换个关键词试试。": [
+    "No matches. Try another search.",
+    "見つかりません。別の語句をお試しください。"
+  ],
+  "上一款": [
+    "Previous style",
+    "前のスタイル"
+  ],
+  "下一款": [
+    "Next style",
+    "次のスタイル"
+  ],
+  "上一款（←）": [
+    "Previous (←)",
+    "前へ（←）"
+  ],
+  "下一款（→）": [
+    "Next (→)",
+    "次へ（→）"
+  ],
+  "选用后，点击「保存设置」生效。": [
+    "Choose a style, then select Save to apply.",
+    "選んだあとに「保存」で反映されます。"
+  ],
+  "选用这款": [
+    "Use style",
+    "これを使う"
+  ],
+  "点击返回画廊": [
+    "Click to return to the gallery",
+    "クリックでギャラリーに戻る"
+  ],
+  "返回画廊": [
+    "Back to gallery",
+    "ギャラリーに戻る"
+  ],
+  "免费资源": [
+    "Free",
+    "無料"
+  ],
+  "禁止倒卖！禁止倒卖！禁止倒卖！": [
+    "No resale!  No resale!  No resale!",
+    "転売禁止！転売禁止！転売禁止！"
+  ],
+  "启动器制作：铃晰": [
+    "Launcher by 铃晰",
+    "ランチャー制作：铃晰"
+  ],
+  "复制邮箱": [
+    "Copy email",
+    "アドレスをコピー"
+  ],
+  "复制反馈邮箱地址": [
+    "Copy the contact email address",
+    "連絡先のメールアドレスをコピー"
+  ],
+  "组件名称": [
+    "Component",
+    "コンポーネント"
+  ],
+  "本机 / 内置": [
+    "Local / built-in",
+    "ローカル / 同梱"
+  ],
+  "发布版本": [
+    "Latest",
+    "公開版"
+  ],
+  "状态": [
+    "Status",
+    "状態"
+  ],
+  "详情": [
+    "Details",
+    "詳細"
+  ],
+  "重新安装当前版本": [
+    "Reinstall this version",
+    "現在の版を再インストール"
+  ],
+  "回到上一版": [
+    "Restore previous",
+    "前の版に戻す"
+  ],
+  "打开数据目录": [
+    "Open data folder",
+    "データフォルダーを開く"
+  ],
+  "查看启动日志": [
+    "Launcher log",
+    "起動ログ"
+  ],
+  "更新中心": [
+    "Update center",
+    "更新センター"
+  ],
+  "查看游戏日志": [
+    "Game log",
+    "ゲームログ"
+  ],
+  "哈姆子mod启动器 2.5.0  ·  非官方作品\nMOD 与横幅来自 Femc Reloaded Team\n© ATLUS  © SEGA     /     CC BY-NC-SA 4.0": [
+    "P3R-FeMC Mod Launcher 2.5.0  ·  Unofficial\nMod & banner by the Femc Reloaded Team\n© ATLUS  © SEGA     /     CC BY-NC-SA 4.0",
+    "P3R ハム子 MOD ランチャー 2.5.0  ·  非公式\nMOD・バナー制作：Femc Reloaded Team\n© ATLUS  © SEGA     /     CC BY-NC-SA 4.0"
+  ],
+  "启动时自动检查更新": [
+    "Check for updates at startup",
+    "起動時に更新を確認"
+  ],
+  "启动时在后台检查，组件结果缓存 1 小时。可随时重新检查。": [
+    "Check in the background at startup. Results are cached for an hour. You can recheck at any time.",
+    "起動時にバックグラウンドで確認します。結果は 1 時間保存され、いつでも再確認できます。"
+  ],
+  "项目发布页 ↗": [
+    "FeMC releases ↗",
+    "FeMC 配布ページ ↗"
+  ],
+  "哈姆子mod启动器已在运行，请从任务栏打开。": [
+    "The launcher is already running. Open it from the taskbar.",
+    "ランチャーはすでに起動しています。タスクバーから開いてください。"
+  ],
+  "游戏日志": [
+    "Game log",
+    "ゲームログ"
+  ],
+  "暂无 P3R 加载日志。": [
+    "No P3R loader log yet.",
+    "P3R の読み込みログはまだありません。"
+  ],
+  "首次通过 FeMC 加载游戏后，日志会保存在系统的应用数据目录。": [
+    "The first FeMC launch creates a log in your Windows application data folder.",
+    "初めて FeMC でゲームを起動すると、Windows のアプリデータフォルダーにログが保存されます。"
+  ],
+  "返回设置": [
+    "Back to settings",
+    "設定に戻る"
+  ],
+  "重新安装": [
+    "Reinstall",
+    "再インストール"
+  ],
+  "FeMC {0}   /   加载核心和 {1} 个依赖": [
+    "FeMC {0}   /   Loader and {1} dependencies",
+    "FeMC {0}   /   ローダーと依存 MOD {1} 件"
+  ],
+  "将重新解压启动器管理的文件，保留独立的用户设置。手动放入这些组件目录的文件会被覆盖。请先退出游戏。": [
+    "Close the game first. Reinstalling replaces files in the managed component folders, including files you added manually. Your separate settings are kept.",
+    "先にゲームを終了してください。手動で追加したファイルを含め、管理対象のフォルダーが上書きされます。個人設定は保持されます。"
+  ],
+  "确认重装": [
+    "Reinstall",
+    "再インストール"
+  ],
+  "切换版本": [
+    "Switch version",
+    "バージョン切替"
+  ],
+  "将从本地备份切换版本。当前版本会成为新的备份，之后可以再切换回来。": [
+    "Restore the local backup. Your current version will be backed up so you can switch back later.",
+    "ローカルのバックアップに切り替えます。現在の版も保存されるので、あとで戻せます。"
+  ],
+  "正在取消": [
+    "Canceling…",
+    "キャンセル中…"
+  ],
+  "可更新至 {0}": [
+    "Update to {0}",
+    "{0} に更新可能"
+  ],
+  "已安装": [
+    "Installed",
+    "導入済み"
+  ],
+  "内置版": [
+    "Bundled",
+    "同梱版"
+  ],
+  "待下载": [
+    "Download needed",
+    "未ダウンロード"
+  ],
+  "选择游戏": [
+    "Select game",
+    "ゲームを選択"
+  ],
+  "暂未找到游戏": [
+    "Game not found",
+    "ゲームが見つかりません"
+  ],
+  "确认已安装 Steam 版游戏后重试，或手动选择 P3R.exe。": [
+    "Install the Steam version or browse to P3R.exe.",
+    "Steam 版のインストールを確認するか、P3R.exe を選択してください。"
+  ],
+  "检测到游戏正在运行": [
+    "Game already running",
+    "ゲームは起動中です"
+  ],
+  "请先退出游戏，再选择启动方式。": [
+    "Close the game before choosing a launch mode.",
+    "ゲーム終了後に起動方法を選んでください。"
+  ],
+  "准备就绪": [
+    "Ready to play",
+    "起動準備完了"
+  ],
+  "Steam 版   ·   启动游戏时自动补齐缺失组件": [
+    "Steam   ·   Missing components install at launch",
+    "Steam 版   ·   不足分は起動時に自動で導入"
+  ],
+  "已找到 Steam 版游戏": [
+    "Steam installation found",
+    "Steam 版を検出しました"
+  ],
+  "启动 FeMC 时会自动准备 MOD 和缺少的组件。": [
+    "Launch FeMC to install the mod and its dependencies.",
+    "FeMC 起動時に MOD と不足分を自動で導入します。"
+  ],
+  "完成": [
+    "Done",
+    "完了"
+  ],
+  "bug反馈：": [
+    "Bug reports: ",
+    "不具合報告："
+  ],
+  "已复制": [
+    "Copied",
+    "コピー済み"
+  ],
+  "复制失败，重试": [
+    "Retry copy",
+    "再試行"
+  ],
+  "FeMC {0}   /   {1} 个依赖   /   {2}": [
+    "FeMC {0}  /  {1} dependencies  /  {2}",
+    "FeMC {0}  /  依存 MOD {1} 件  /  {2}"
+  ],
+  "运行库齐全": [
+    "Runtimes ready",
+    "ランタイム導入済み"
+  ],
+  "缺少 ": [
+    "Missing: ",
+    "不足："
+  ],
+  "内置 Reloaded-II {0} 加载核心，无需安装或打开管理器。": [
+    "Includes the Reloaded-II {0} loader. No separate manager is required.",
+    "Reloaded-II {0} ローダーを内蔵。管理アプリのインストールや起動は不要です。"
+  ],
+  "暂无上一版": [
+    "No previous version",
+    "前の版なし"
+  ],
+  "切换到 ": [
+    "Switch to ",
+    "切替先："
+  ],
+  "已是最新版本": [
+    "Up to date",
+    "最新版です"
+  ],
+  "GitHub 正式版   ·   FeMC ": [
+    "GitHub release   ·   FeMC ",
+    "GitHub 正式版   ·   FeMC "
+  ],
+  "修复了总攻击插画、特写动画的 T 字姿势及部分文本问题。": [
+    "Fixes to All-Out Attack art, cut-in animation T-poses and text.",
+    "総攻撃のイラスト、カットイン時の T ポーズ、一部のテキストを修正しました。"
+  ],
+  "发现新版本": [
+    "Update available",
+    "新しいバージョンがあります"
+  ],
+  "下载后自动校验 SHA-256。": [
+    "SHA-256 is checked after download. ",
+    "ダウンロード後に SHA-256 を自動照合します。"
+  ],
+  "可在设置中回退。": [
+    "Roll back in Settings.",
+    "設定から前の版に戻せます。"
+  ],
+  "内置版本仍保留在启动器中。": [
+    "The bundled version stays available.",
+    "同梱版は保持されます。"
+  ],
+  "下载并安装": [
+    "Download & install",
+    "ダウンロードして導入"
+  ],
+  "操作未完成": [
+    "Action failed",
+    "操作を完了できませんでした"
+  ],
+  "可在设置中查看启动日志": [
+    "Open Settings to view the launcher log.",
+    "設定で起動ログを確認できます。"
+  ],
+  "可从「设置与工具」打开日志。已有的游戏文件不需要重新选择。": [
+    "Open the log in Settings & tools. Your game path is saved.",
+    "「設定とツール」からログを確認できます。ゲームの選択は不要です。"
+  ],
+  "知道了": [
+    "OK",
+    "OK"
+  ],
+  "游戏中": [
+    "In game",
+    "プレイ中"
+  ],
+  "正在启动": [
+    "Launching…",
+    "起動中…"
+  ],
+  "请保持启动器运行": [
+    "Keep the launcher open.",
+    "ランチャーを閉じないでください。"
+  ],
+  "取消": [
+    "Cancel",
+    "キャンセル"
+  ],
+  "操作已取消": [
+    "Canceled",
+    "キャンセルしました"
+  ],
+  "可以随时重试": [
+    "Try again at any time.",
+    "いつでも再試行できます。"
+  ],
+  "更新完成": [
+    "Updated",
+    "更新しました"
+  ],
+  "已切换版本": [
+    "Version changed",
+    "切替完了"
+  ],
+  "重新安装完成": [
+    "Reinstalled",
+    "再インストール完了"
+  ],
+  "   ·   下次启动即生效": [
+    "   ·   Applies on next launch",
+    "   ·   次回起動時に反映"
+  ]
+}

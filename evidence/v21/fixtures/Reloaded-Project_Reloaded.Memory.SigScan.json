@@ -1,0 +1,36 @@
+{
+  "tag_name": "3.1.16",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Changelog.md",
+      "digest": null,
+      "size": 801,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded.Memory.SigScan/releases/download/3.1.16/Changelog.md",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded.Memory.SigScan/releases/assets/183362895"
+    },
+    {
+      "name": "Reloaded.Memory.Sigscan.3.1.9.nupkg",
+      "digest": null,
+      "size": 59435,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded.Memory.SigScan/releases/download/3.1.16/Reloaded.Memory.Sigscan.3.1.9.nupkg",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded.Memory.SigScan/releases/assets/183362894"
+    },
+    {
+      "name": "Reloaded.Memory.SigScan.ReloadedII.ReleaseMetadata.json.br",
+      "digest": null,
+      "size": 1160,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded.Memory.SigScan/releases/download/3.1.16/Reloaded.Memory.SigScan.ReloadedII.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded.Memory.SigScan/releases/assets/183360558"
+    },
+    {
+      "name": "Reloaded.Memory.SigScan.ReloadedII1.2.14.7z",
+      "digest": null,
+      "size": 173264,
+      "browser_download_url": "https://github.com/Reloaded-Project/Reloaded.Memory.SigScan/releases/download/3.1.16/Reloaded.Memory.SigScan.ReloadedII1.2.14.7z",
+      "url": "https://api.github.com/repos/Reloaded-Project/Reloaded.Memory.SigScan/releases/assets/183360557"
+    }
+  ]
+}

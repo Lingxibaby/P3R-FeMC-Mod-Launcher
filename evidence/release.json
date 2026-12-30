@@ -1,0 +1,22 @@
+{
+  "tag_name": "2.8.1",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Femc_Project2.8.1.7z",
+      "digest": "sha256:c90f1d941e22782978feee3f5e6e3e6c9fa9760c2c500f21df413b6481a39e20",
+      "size": 907336687,
+      "browser_download_url": "https://github.com/MadMax1960/Femc-Reloaded-Project/releases/download/2.8.1/Femc_Project2.8.1.7z",
+      "url": "https://api.github.com/repos/MadMax1960/Femc-Reloaded-Project/releases/assets/912659581"
+    },
+    {
+      "name": "p3rpc.femc.ReleaseMetadata.json.br",
+      "digest": "sha256:61994fe9b388697d8036aacffd588eecafcd50eb73ec1f92da7bd04f2aa721c8",
+      "size": 208,
+      "browser_download_url": "https://github.com/MadMax1960/Femc-Reloaded-Project/releases/download/2.8.1/p3rpc.femc.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/MadMax1960/Femc-Reloaded-Project/releases/assets/912671558"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "tag_name": "1.16.3",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Reloaded.Hooks.ReloadedII1.16.1_to_1.16.3.7z",
+      "digest": null,
+      "size": 25139,
+      "browser_download_url": "https://github.com/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/download/1.16.3/Reloaded.Hooks.ReloadedII1.16.1_to_1.16.3.7z",
+      "url": "https://api.github.com/repos/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/assets/209964532"
+    },
+    {
+      "name": "Reloaded.Hooks.ReloadedII1.16.3.7z",
+      "digest": null,
+      "size": 741775,
+      "browser_download_url": "https://github.com/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/download/1.16.3/Reloaded.Hooks.ReloadedII1.16.3.7z",
+      "url": "https://api.github.com/repos/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/assets/209964534"
+    },
+    {
+      "name": "Sewer56.Update.ReleaseMetadata.json.br",
+      "digest": null,
+      "size": 883,
+      "browser_download_url": "https://github.com/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/download/1.16.3/Sewer56.Update.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/assets/209964533"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "tag_name": "2.0.3",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "UnrealEssentials.ReleaseMetadata.json.br",
+      "digest": "sha256:bbf0a174ad1dbe8bd1f1a9d844ea85426a122dcf2f2cf2549eb672a8aa3b9fcc",
+      "size": 1724,
+      "browser_download_url": "https://github.com/AnimatedSwine37/UnrealEssentials/releases/download/2.0.3/UnrealEssentials.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/AnimatedSwine37/UnrealEssentials/releases/assets/540222229"
+    },
+    {
+      "name": "UnrealEssentials2.0.3.7z",
+      "digest": "sha256:f831358ec3aac4baa0702ff179808445a8708e2432aa4c3be8bcfbd0a0c9219b",
+      "size": 575791,
+      "browser_download_url": "https://github.com/AnimatedSwine37/UnrealEssentials/releases/download/2.0.3/UnrealEssentials2.0.3.7z",
+      "url": "https://api.github.com/repos/AnimatedSwine37/UnrealEssentials/releases/assets/540222232"
+    },
+    {
+      "name": "utoc-extractor.zip",
+      "digest": "sha256:471389b2922002a328cd1c6a5c96d7405d53a495a4a20a22beaa6a043e0d7b13",
+      "size": 5665551,
+      "browser_download_url": "https://github.com/AnimatedSwine37/UnrealEssentials/releases/download/2.0.3/utoc-extractor.zip",
+      "url": "https://api.github.com/repos/AnimatedSwine37/UnrealEssentials/releases/assets/540222230"
+    },
+    {
+      "name": "UTOC.Stream.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:7f3adf9fd8d1facc64747ee60de726fd478391c3cb8f619e36e7cb228964df7a",
+      "size": 956,
+      "browser_download_url": "https://github.com/AnimatedSwine37/UnrealEssentials/releases/download/2.0.3/UTOC.Stream.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/AnimatedSwine37/UnrealEssentials/releases/assets/540222231"
+    },
+    {
+      "name": "UTOC.Stream.Emulator2.0.3.7z",
+      "digest": "sha256:1efc6423782c680da4bada3dc6b938d40f872c82c676009530d30ec857946ff7",
+      "size": 270644,
+      "browser_download_url": "https://github.com/AnimatedSwine37/UnrealEssentials/releases/download/2.0.3/UTOC.Stream.Emulator2.0.3.7z",
+      "url": "https://api.github.com/repos/AnimatedSwine37/UnrealEssentials/releases/assets/540222233"
+    }
+  ]
+}

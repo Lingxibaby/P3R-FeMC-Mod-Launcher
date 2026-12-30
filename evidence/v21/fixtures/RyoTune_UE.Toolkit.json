@@ -1,0 +1,36 @@
+{
+  "tag_name": "1.11.1",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "UE.Toolkit.DumperMod.ReleaseMetadata.json.br",
+      "digest": "sha256:f7796de6e3f7ff0e7ff1df076fa3fa07d123a30c6f709984c25e457f9eda54bd",
+      "size": 177,
+      "browser_download_url": "https://github.com/RyoTune/UE.Toolkit/releases/download/1.11.1/UE.Toolkit.DumperMod.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/UE.Toolkit/releases/assets/925292095"
+    },
+    {
+      "name": "UE.Toolkit.DumperMod1.11.1.7z",
+      "digest": "sha256:96bb489aa569c35c31a8a59f3baab36615fd5fbcaf0ff789c828c54f0649f743",
+      "size": 202066,
+      "browser_download_url": "https://github.com/RyoTune/UE.Toolkit/releases/download/1.11.1/UE.Toolkit.DumperMod1.11.1.7z",
+      "url": "https://api.github.com/repos/RyoTune/UE.Toolkit/releases/assets/925292098"
+    },
+    {
+      "name": "UE.Toolkit.Reloaded.ReleaseMetadata.json.br",
+      "digest": "sha256:e5f304782906e3c52a21e60975400747dadc90ca019baeaa3771dcf949bf714d",
+      "size": 187,
+      "browser_download_url": "https://github.com/RyoTune/UE.Toolkit/releases/download/1.11.1/UE.Toolkit.Reloaded.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/UE.Toolkit/releases/assets/925292099"
+    },
+    {
+      "name": "UE.Toolkit.Reloaded1.11.1.7z",
+      "digest": "sha256:c7602dd24f28e70e95fd3c95d780d884caee7465b8f742ecb977e7ba7b782878",
+      "size": 1070947,
+      "browser_download_url": "https://github.com/RyoTune/UE.Toolkit/releases/download/1.11.1/UE.Toolkit.Reloaded1.11.1.7z",
+      "url": "https://api.github.com/repos/RyoTune/UE.Toolkit/releases/assets/925292093"
+    }
+  ]
+}

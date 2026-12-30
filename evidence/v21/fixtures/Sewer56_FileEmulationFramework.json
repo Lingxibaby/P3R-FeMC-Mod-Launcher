@@ -1,0 +1,155 @@
+{
+  "tag_name": "2.9.4",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "AFS.Stream.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:e1037eca64c0e4950f1565166d2ffadae811555132ce6a523361d57006cab56f",
+      "size": 1040,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/AFS.Stream.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295305"
+    },
+    {
+      "name": "AFS.Stream.Emulator2.0.3.7z",
+      "digest": "sha256:07843b4f68186464a4bfcc186f9fdcd186db64fc704c986ea4dd1f3b48ec08ea",
+      "size": 105307,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/AFS.Stream.Emulator2.0.3.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295291"
+    },
+    {
+      "name": "ARC.Stream.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:147ab6989effb91baa049a2b41e54110710046da24db9bad8d047333798b0363",
+      "size": 802,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/ARC.Stream.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295282"
+    },
+    {
+      "name": "ARC.Stream.Emulator1.0.1.7z",
+      "digest": "sha256:fcf999893865896e8b67c326053a1f4f9f31d870de82aba62e3e56a212369c54",
+      "size": 104575,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/ARC.Stream.Emulator1.0.1.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295289"
+    },
+    {
+      "name": "AWB.Stream.Emulator.Interfaces.1.0.0.nupkg",
+      "digest": "sha256:94d56d02124532e9007d3c352b5ef367d651fcfd435d26d2a3ea7f7e92bffb66",
+      "size": 5371,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/AWB.Stream.Emulator.Interfaces.1.0.0.nupkg",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626285145"
+    },
+    {
+      "name": "AWB.Stream.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:36b13587f1d41c492ba73af828cb3414de9ba11db7063fb6e8dcee5b314af7c4",
+      "size": 1339,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/AWB.Stream.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295276"
+    },
+    {
+      "name": "AWB.Stream.Emulator2.1.4.7z",
+      "digest": "sha256:28dfb31c295550015452f6453f478a343bf8264c3bd2fec36e39f6866e4ef7ee",
+      "size": 124624,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/AWB.Stream.Emulator2.1.4.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295290"
+    },
+    {
+      "name": "BF.File.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:d910c5b12278a7cb7d8aef6f42c49b808fb6c67467daa654e5e4622cd4c946e9",
+      "size": 2600,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/BF.File.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295278"
+    },
+    {
+      "name": "BF.File.Emulator1.3.2.7z",
+      "digest": "sha256:97944690a8325b9b0c568ba22c937a0658a170107682580c0fe95ebb2f43d9db",
+      "size": 948647,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/BF.File.Emulator1.3.2.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295294"
+    },
+    {
+      "name": "BMD.File.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:8416be48d33e043d210db058fea73bd02e1d8b15f374f6dfa05df8a0b7cf3005",
+      "size": 1370,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/BMD.File.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295279"
+    },
+    {
+      "name": "BMD.File.Emulator1.1.2.7z",
+      "digest": "sha256:4b545934754f5d5d057a6e21030315a17096efb38121cadc223563ee6aff33a1",
+      "size": 946814,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/BMD.File.Emulator1.1.2.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295296"
+    },
+    {
+      "name": "FileEmulationFramework.Interfaces.2.0.0.nupkg",
+      "digest": "sha256:307d9f3d0ad8778111972b6f30fa0db564d6ae411e29584639a09b2d2d4e7eba",
+      "size": 7315,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/FileEmulationFramework.Interfaces.2.0.0.nupkg",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626285142"
+    },
+    {
+      "name": "FileEmulationFramework.Lib.1.1.2.nupkg",
+      "digest": "sha256:3c9614437fae1111a5c76a817db67bcc364584c7f9f3f5afa7468640f00b374e",
+      "size": 39405,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/FileEmulationFramework.Lib.1.1.2.nupkg",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626285144"
+    },
+    {
+      "name": "FileEmulationFramework2.3.0.7z",
+      "digest": "sha256:547b9987741b4f75afd39cfba6e60c67db7461a10edd475d095e2f46e5f28345",
+      "size": 118553,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/FileEmulationFramework2.3.0.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295297"
+    },
+    {
+      "name": "ONE.Heroes.Stream.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:061d588ead1edcf48c1a9b591f84a8758c9a3ec8c4e28e85ef6e2342ff9944aa",
+      "size": 1184,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/ONE.Heroes.Stream.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295283"
+    },
+    {
+      "name": "ONE.Heroes.Stream.Emulator2.0.2.7z",
+      "digest": "sha256:22e7aa106d93fdf147ad77e2b7e889c7e5167f8f7fb8de0a0ecf466329da3d2c",
+      "size": 116057,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/ONE.Heroes.Stream.Emulator2.0.2.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295286"
+    },
+    {
+      "name": "PAK.Stream.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:cd3354e7b0a48eee4b99938776c2c27eece7b75b2cd79f4c83b82f51e3390b16",
+      "size": 1057,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/PAK.Stream.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295287"
+    },
+    {
+      "name": "PAK.Stream.Emulator1.2.2.7z",
+      "digest": "sha256:2b4633e81703d2ce5acbbb94c34f268225a1af57e5a0e40f23897268d5819c0b",
+      "size": 111417,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/PAK.Stream.Emulator1.2.2.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295299"
+    },
+    {
+      "name": "Reloaded.Universal.FileEmulationFramework.ReleaseMetadata.json.br",
+      "digest": "sha256:e294a14b1f7a48f8497121eb31314c476d791a357015c71259ddefdee590820b",
+      "size": 1514,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/Reloaded.Universal.FileEmulationFramework.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295298"
+    },
+    {
+      "name": "SPD.File.Emulator.ReleaseMetadata.json.br",
+      "digest": "sha256:53d4cbcd87b5f3affc7e5b85a30ffd76cc5ad97bff04170768a456e25c7fbf97",
+      "size": 2283,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/SPD.File.Emulator.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295280"
+    },
+    {
+      "name": "SPD.File.Emulator1.0.3.7z",
+      "digest": "sha256:ec4e59ce1f49dbc7ea32a5bc888426fd3e5a009d508195dcd6efff2796d74153",
+      "size": 116967,
+      "browser_download_url": "https://github.com/Sewer56/FileEmulationFramework/releases/download/2.9.4/SPD.File.Emulator1.0.3.7z",
+      "url": "https://api.github.com/repos/Sewer56/FileEmulationFramework/releases/assets/626295293"
+    }
+  ]
+}

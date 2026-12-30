@@ -1,0 +1,22 @@
+{
+  "tag_name": "1.3.2",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "SharedScans.Reloaded.ReleaseMetadata.json.br",
+      "digest": "sha256:953d5d51eb6d1ea4e83df8eb50ead1b9ceadc637f27994373e9262e60faef632",
+      "size": 167,
+      "browser_download_url": "https://github.com/RyoTune/SharedScans/releases/download/1.3.2/SharedScans.Reloaded.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/SharedScans/releases/assets/268550199"
+    },
+    {
+      "name": "SharedScans.Reloaded1.3.2.7z",
+      "digest": "sha256:5a477d716fd2a5a436a6ac4b7da271a26721f3f4f44fd72ae9e56065562c5f0b",
+      "size": 724784,
+      "browser_download_url": "https://github.com/RyoTune/SharedScans/releases/download/1.3.2/SharedScans.Reloaded1.3.2.7z",
+      "url": "https://api.github.com/repos/RyoTune/SharedScans/releases/assets/268550200"
+    }
+  ]
+}

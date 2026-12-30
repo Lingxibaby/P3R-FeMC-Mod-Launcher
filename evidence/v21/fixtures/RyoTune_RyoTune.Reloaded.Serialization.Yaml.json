@@ -1,0 +1,22 @@
+{
+  "tag_name": "1.1.0",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "RyoTune.Reloaded.Serialization.Yaml.ReleaseMetadata.json.br",
+      "digest": "sha256:8d7b7d578f0e319239e8282e7d36d7507bb7ab2f0240bc3b3975c6dcae5c37ce",
+      "size": 192,
+      "browser_download_url": "https://github.com/RyoTune/RyoTune.Reloaded.Serialization.Yaml/releases/download/1.1.0/RyoTune.Reloaded.Serialization.Yaml.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/RyoTune.Reloaded.Serialization.Yaml/releases/assets/906753339"
+    },
+    {
+      "name": "RyoTune.Reloaded.Serialization.Yaml1.1.0.7z",
+      "digest": "sha256:0e8ec605d8d56090527d317c195897d66cb641f9e333e70d1e9a59a7c386c7c7",
+      "size": 182782,
+      "browser_download_url": "https://github.com/RyoTune/RyoTune.Reloaded.Serialization.Yaml/releases/download/1.1.0/RyoTune.Reloaded.Serialization.Yaml1.1.0.7z",
+      "url": "https://api.github.com/repos/RyoTune/RyoTune.Reloaded.Serialization.Yaml/releases/assets/906753342"
+    }
+  ]
+}

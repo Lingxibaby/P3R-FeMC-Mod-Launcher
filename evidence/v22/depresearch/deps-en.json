@@ -1,0 +1,1826 @@
+[
+  {
+    "id": "reloaded.sharedlib.hooks",
+    "version": "1.16.3",
+    "label": "Reloaded II Shared Lib: Reloaded.Hooks",
+    "description": "Lite Implementation of the Reloaded.Hooks library as a mod loader mod. Created in hopes of reducing load times at startup and reducing size of other mods.",
+    "file": "",
+    "fields": []
+  },
+  {
+    "id": "Reloaded.Memory.SigScan.ReloadedII",
+    "version": "1.2.14",
+    "label": "Library: Reloaded.Memory.Sigscan for Reloaded II",
+    "description": "Shared implementation of Reloaded.Memory.Sigscan",
+    "file": "",
+    "fields": []
+  },
+  {
+    "id": "RyoTune.Reloaded.Serialization.Yaml",
+    "version": "1.1.0",
+    "label": "YAML Serialization",
+    "description": "YAML serialization as a shared library with YamlDotNet.",
+    "file": "",
+    "fields": []
+  },
+  {
+    "id": "reloaded.universal.fileemulationframework",
+    "version": "2.3.0",
+    "label": "File Emulation Framework: Base Mod",
+    "description": "Base mod for the file emulation framework; a framework for modifying applications' perceptions of files loaded by hooking the Windows API.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "Declares which elements should be logged to the console.\nMessages less important than this level will not be logged.",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 0
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 1
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 2
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 3
+          },
+          {
+            "key": "Fatal",
+            "label": "Fatal",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      }
+    ]
+  },
+  {
+    "id": "UTOC.Stream.Emulator",
+    "version": "2.0.3",
+    "label": "IO Store Emulator",
+    "description": "Simulates Unreal Engine IO Store files (.utoc + .ucas). Allows mods to add or replace existing files using files on disk",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "Declares which elements should be logged to the console.\nMessages less important than this level will not be logged.",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 0
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 1
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 2
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 3
+          },
+          {
+            "key": "Fatal",
+            "label": "Fatal",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "DumpFiles",
+        "label": "Dump Emulated IO Store Files",
+        "description": "Creates a dump of emulated IO Store files (.utoc + .ucas) as they are written.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  },
+  {
+    "id": "UnrealEssentials",
+    "version": "2.0.3",
+    "label": "Unreal Essentials",
+    "description": "Allows other mods to easily replace files inside of paks and utocs in Unreal Engine games",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "FileAccessLog",
+        "label": "Log File Access",
+        "description": "Logs to the console whenever the game opens a file (currently only ones in PAKs)",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "DebugEnabled",
+        "label": "Debug Mode",
+        "description": "Logs additional information to the console that is useful for debugging.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  },
+  {
+    "id": "UE.Toolkit.Reloaded",
+    "version": "1.11.1",
+    "label": "Unreal Toolkit",
+    "description": "Modding toolkit for Unreal Engine games.\r\nSupports games between UE 4.27 and UE 5.7",
+    "file": "Config_p3r.exe.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "LogObjectsEnabled",
+        "label": "Log UObjects",
+        "description": "",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "LogTablesEnabled",
+        "label": "Log UDataTables",
+        "description": "",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "LogScriptStructEnabled",
+        "label": "Log UScriptStruct",
+        "description": "",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "LogFNames",
+        "label": "Log FNames (SLOW)",
+        "description": "Logs FNames.\nThis has a significant performance hit and names should be searched in the log file, not the console.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "GameConfig",
+        "label": "Game Config",
+        "description": "Use a specific game configuration in UE Toolkit.",
+        "group": "General",
+        "type": "enum",
+        "value": "Auto",
+        "choices": [
+          {
+            "key": "Auto",
+            "label": "Auto",
+            "number": 0
+          },
+          {
+            "key": "UE5_4_4_ClairObscur",
+            "label": "UE5_4_4_ClairObscur",
+            "number": 1
+          },
+          {
+            "key": "UE4_27_2_P3R",
+            "label": "UE4_27_2_P3R",
+            "number": 2
+          },
+          {
+            "key": "UE_5_0",
+            "label": "UE_5_0",
+            "number": 3
+          },
+          {
+            "key": "UE_5_1",
+            "label": "UE_5_1",
+            "number": 4
+          },
+          {
+            "key": "UE_5_2",
+            "label": "UE_5_2",
+            "number": 5
+          },
+          {
+            "key": "UE_5_3",
+            "label": "UE_5_3",
+            "number": 6
+          },
+          {
+            "key": "UE_5_5",
+            "label": "UE_5_5",
+            "number": 7
+          },
+          {
+            "key": "UE_5_6",
+            "label": "UE_5_6",
+            "number": 8
+          },
+          {
+            "key": "UE_5_7",
+            "label": "UE_5_7",
+            "number": 9
+          }
+        ],
+        "meta": 0
+      },
+      {
+        "key": "FNamesEnabled",
+        "label": "FName Modding",
+        "description": "Enables FName mod functionality.\nMay decrease game performance but could be required for some mods to work properly.",
+        "group": "Advanced Settings",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": null
+      }
+    ]
+  },
+  {
+    "id": "P3R.UEToolkit",
+    "version": "1.0.1",
+    "label": "UE Toolkit (Persona 3 Reload)",
+    "description": "UE Toolkit extension mod for Persona 3 Reload.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.essentials",
+    "version": "1.3.0",
+    "label": "Persona 3 Reload Essentials",
+    "description": "Provides base modding support for P3R and miscellaneous fixes.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "RenderInBackground",
+        "label": "Render In Background",
+        "description": "Makes the game continue running when not in focus.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "IntroSkip",
+        "label": "Intro Skip",
+        "description": "Skip to the specified part of the intro.",
+        "group": "Intro Skip",
+        "type": "enum",
+        "value": "None",
+        "choices": [
+          {
+            "key": "None",
+            "label": "None",
+            "number": 0
+          },
+          {
+            "key": "OpeningMovie",
+            "label": "OpeningMovie",
+            "number": 1
+          },
+          {
+            "key": "MainMenu",
+            "label": "MainMenu",
+            "number": 2
+          },
+          {
+            "key": "LoadMenu",
+            "label": "LoadMenu",
+            "number": 3
+          }
+        ],
+        "meta": 0
+      },
+      {
+        "key": "NetworkSkip",
+        "label": "Skip Network",
+        "description": "Skips the section asking you whether you want network features.\nDoing this will cause network features to be off.",
+        "group": "Intro Skip",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "IntroSkipAstrea",
+        "label": "Intro Skip (Episode Aigis)",
+        "description": "Skip to the main menu for Episode Aigis.",
+        "group": "Intro Skip",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "FastMenuNavigation",
+        "label": "Fast Menu Navigation",
+        "description": "Let the user make inputs in the title menu immediately.",
+        "group": "Intro Skip",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  },
+  {
+    "id": "SharedScans.Reloaded",
+    "version": "1.3.2",
+    "label": "Shared Scans",
+    "description": "Utility library for streamlining sharing scans between mods.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.eventframework",
+    "version": "1.3.0",
+    "label": "P3RE Event Framework",
+    "description": "Allow for customization of existing events and addition of new events in Persona 3 Reload",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "Debug",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "CanSkipAnyEvent",
+        "label": "Can Skip any Event",
+        "description": "",
+        "group": "Debug",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.nativetypes",
+    "version": "1.8.1",
+    "label": "P3RE Native Types",
+    "description": "Struct defintions for Persona 3 Reload code mods",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "Logging",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      }
+    ]
+  },
+  {
+    "id": "BGME.Framework.API",
+    "version": "1.0.2",
+    "label": "BGME Framework API",
+    "description": "BGME Framework API.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      }
+    ]
+  },
+  {
+    "id": "BGME.BattleThemes",
+    "version": "2.2.1",
+    "label": "BGME Battle Themes",
+    "description": "Allows multiple mods to add battle themes which will randomly play. Battle themes automatically support Metaphor, P5R, P4G, P3R, and P3P.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "BaseBgmId_P5R",
+        "label": "Persona 5 Royal",
+        "description": "",
+        "group": "Base BGM ID",
+        "type": "int",
+        "value": 4000,
+        "choices": [],
+        "meta": 4000
+      },
+      {
+        "key": "BaseBgmId_P4G",
+        "label": "Persona 4 Golden",
+        "description": "",
+        "group": "Base BGM ID",
+        "type": "int",
+        "value": 4000,
+        "choices": [],
+        "meta": 4000
+      },
+      {
+        "key": "BaseBgmId_P3P",
+        "label": "Persona 3 Portable",
+        "description": "",
+        "group": "Base BGM ID",
+        "type": "int",
+        "value": 4000,
+        "choices": [],
+        "meta": 4000
+      },
+      {
+        "key": "BaseBgmId_P3R",
+        "label": "Persona 3 Reload",
+        "description": "",
+        "group": "Base BGM ID",
+        "type": "int",
+        "value": 4000,
+        "choices": [],
+        "meta": 4000
+      },
+      {
+        "key": "BaseBgmId_Meta",
+        "label": "Metaphor: ReFantazio",
+        "description": "",
+        "group": "Base BGM ID",
+        "type": "int",
+        "value": 4000,
+        "choices": [],
+        "meta": 4000
+      }
+    ]
+  },
+  {
+    "id": "Ryo.Reloaded",
+    "version": "2.11.5",
+    "label": "Ryo Framework",
+    "description": "Ryo Framework adds the ability to add or replace game audio and movies with zero file editing.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "DevMode",
+        "label": "Developer Mode",
+        "description": "Display extra information useful for mod development.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "UnencryptedHcaEnabled",
+        "label": "Unencrypted HCA Support",
+        "description": "Enables support for playing unencrypted HCA in games with audio encryption. (Experimental)",
+        "group": "General",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      }
+    ]
+  },
+  {
+    "id": "Unreal.ObjectsEmitter.Reloaded",
+    "version": "1.3.0",
+    "label": "Unreal Objects Emitter",
+    "description": "!!DEPRECATED!! Use Unreal Toolkit, which this mod is now just a shell for.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "LogTables",
+        "label": "Log DataTables",
+        "description": "",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "LogObjects",
+        "label": "Log UObjects",
+        "description": "",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  },
+  {
+    "id": "BGME.Framework.P3R",
+    "version": "4.1.1",
+    "label": "BGME Framework for Unreal",
+    "description": "Extends BGM functionality in Persona games.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "DisableVictoryBgm",
+        "label": "Disable Victory Theme",
+        "description": "",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "SMT5V_UseVolumeFix",
+        "label": "BGM Volume Fix for Ryo Framework",
+        "description": "",
+        "group": "SMT5V",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.asyncassetloader",
+    "version": "1.0.2",
+    "label": "Async Asset Loader",
+    "description": "Exposes UAssetLoader methods to asynchronously loading assets in Persona 3 Reload",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "Logging",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      }
+    ]
+  },
+  {
+    "id": "p3rpc.skins.universalskeletonfix",
+    "version": "3.0.1",
+    "label": "Universal Skeleton Fix + Modder's Little Helpers",
+    "description": "Fixes Skeleton, adds custom p3r material recreations, adds useful blueprint functions for modders.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "Disable",
+        "label": "Disable Mod",
+        "description": "Force disables the mod.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "Menu",
+        "label": "Disable Menu 'Fix'",
+        "description": "Disables the Menu 'Fixes' I've done.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  },
+  {
+    "id": "Unreal.UE4SS.Reloaded",
+    "version": "4.4.0",
+    "label": "UE4SS",
+    "description": "UE4SS as a Reloaded mod",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "EnableLogPrinter",
+        "label": "Print UE4SS Log to Console",
+        "description": "When enabled, the contents of UE4SS.log are mirrored to the Reloaded-II console.",
+        "group": "Logging",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "ModsFolderPath",
+        "label": "Mods Folder Path Override",
+        "description": "Path to the 'Mods' folder. Leave empty to use the default: <dll_directory>/Mods.",
+        "group": "Overrides",
+        "type": "string",
+        "value": "",
+        "choices": [],
+        "meta": ""
+      },
+      {
+        "key": "ControllingModsTxt",
+        "label": "Controlling Mods.txt Path Override",
+        "description": "Path to a specific mods.txt file to use as the controlling mod list. Leave empty to scan all mod directories.",
+        "group": "Overrides",
+        "type": "string",
+        "value": "",
+        "choices": [],
+        "meta": ""
+      },
+      {
+        "key": "EnableHotReloadSystem",
+        "label": "Enable Hot Reload System",
+        "description": "Whether the hot reload system should be enabled.",
+        "group": "General",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HotReloadKey",
+        "label": "Hot Reload Key",
+        "description": "The key that will trigger a reload of all mods. CTRL is always required.",
+        "group": "General",
+        "type": "string",
+        "value": "R",
+        "choices": [],
+        "meta": "R"
+      },
+      {
+        "key": "UseCache",
+        "label": "Use Cache",
+        "description": "Whether the cache system for AOBs will be used.",
+        "group": "General",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "InvalidateCacheIfDllDiffers",
+        "label": "Invalidate Cache If DLL Differs",
+        "description": "Invalidate caches if the UE4SS DLL has changed.",
+        "group": "General",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "SecondsToScanBeforeGivingUp",
+        "label": "Seconds To Scan Before Giving Up",
+        "description": "The number of seconds the scanner will scan for before giving up.",
+        "group": "General",
+        "type": "int",
+        "value": 30,
+        "choices": [],
+        "meta": 30
+      },
+      {
+        "key": "UseUObjectArrayCache",
+        "label": "Use UObject Array Cache",
+        "description": "Create UObject listeners in GUObjectArray to create a fast cache instead of iterating GUObjectArray.",
+        "group": "General",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "DoEarlyScan",
+        "label": "Do Early Scan",
+        "description": "Perform a single AOB scan as soon as possible after the game starts.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "EnableSearchByMemoryAddress",
+        "label": "Enable Search By Memory Address",
+        "description": "When the Live View search query is a hex number, try to find the UObject that contains that memory address.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "EngineMajorVersion",
+        "label": "Major Version Override",
+        "description": "Override the detected engine major version. Leave blank to auto-detect.",
+        "group": "Engine Version Override",
+        "type": "string",
+        "value": "",
+        "choices": [],
+        "meta": ""
+      },
+      {
+        "key": "EngineMinorVersion",
+        "label": "Minor Version Override",
+        "description": "Override the detected engine minor version. Leave blank to auto-detect.",
+        "group": "Engine Version Override",
+        "type": "string",
+        "value": "",
+        "choices": [],
+        "meta": ""
+      },
+      {
+        "key": "DebugBuild",
+        "label": "Debug Build",
+        "description": "True if the game is built as Debug, Development, or Test.",
+        "group": "Engine Version Override",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "LoadAllAssetsBeforeDumpingObjects",
+        "label": "Load All Assets Before Dumping Objects",
+        "description": "Whether to force all assets to be loaded before dumping objects.",
+        "group": "Object Dumper",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "DumpOffsetsAndSizes",
+        "label": "Dump Offsets And Sizes",
+        "description": "Whether to dump property offsets and sizes.",
+        "group": "CXX Header Generator",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "KeepMemoryLayout",
+        "label": "Keep Memory Layout",
+        "description": "Whether memory layouts of classes and structs should be accurate.",
+        "group": "CXX Header Generator",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "LoadAllAssetsBeforeGeneratingCxxHeaders",
+        "label": "Load All Assets Before Generating CXX Headers",
+        "description": "Whether to force all assets to be loaded before generating headers.",
+        "group": "CXX Header Generator",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "IgnoreAllCoreEngineModules",
+        "label": "Ignore All Core Engine Modules",
+        "description": "Whether to skip generating packages that belong to the engine.",
+        "group": "UHT Header Generator",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "IgnoreEngineAndCoreUObject",
+        "label": "Ignore Engine And CoreUObject",
+        "description": "Whether to skip generating the 'Engine' and 'CoreUObject' packages.",
+        "group": "UHT Header Generator",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "MakeAllFunctionsBlueprintCallable",
+        "label": "Make All Functions Blueprint Callable",
+        "description": "Force all UFUNCTION macros to have 'BlueprintCallable'.",
+        "group": "UHT Header Generator",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "MakeAllPropertyBlueprintsReadWrite",
+        "label": "Make All Property Blueprints Read/Write",
+        "description": "Force all UPROPERTY macros to have 'BlueprintReadWrite' and 'meta=(AllowPrivateAccess=true)'.",
+        "group": "UHT Header Generator",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "MakeEnumClassesBlueprintType",
+        "label": "Make Enum Classes Blueprint Type",
+        "description": "Force UENUM macros on enums to have 'BlueprintType' when the underlying type is implicit or uint8.",
+        "group": "UHT Header Generator",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "MakeAllConfigsEngineConfig",
+        "label": "Make All Configs Engine Config",
+        "description": "Force 'Config = Engine' on applicable UCLASS macros that use certain config specifiers.",
+        "group": "UHT Header Generator",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "EnableDebugConsole",
+        "label": "Enable Debug Console",
+        "description": "Enable the UE4SS debug console (external and GUI overlay).",
+        "group": "Debug",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "GuiConsoleFontScaling",
+        "label": "GUI Console Font Scaling",
+        "description": "Multiplier for font size within the debug GUI.",
+        "group": "Debug",
+        "type": "float",
+        "value": 1.0,
+        "choices": [],
+        "meta": 1.0
+      },
+      {
+        "key": "GraphicsApi",
+        "label": "Graphics API",
+        "description": "The API used to render the GUI debug window (dx11, d3d11, opengl).",
+        "group": "Debug",
+        "type": "enum",
+        "value": "Opengl",
+        "choices": [
+          {
+            "key": "Dx11",
+            "label": "Dx11",
+            "number": 0
+          },
+          {
+            "key": "D3d11",
+            "label": "D3d11",
+            "number": 1
+          },
+          {
+            "key": "Opengl",
+            "label": "Opengl",
+            "number": 2
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "RenderMode",
+        "label": "Render Mode",
+        "description": "Method used to render the GUI (ExternalThread, EngineTick, GameViewportClientTick).",
+        "group": "Debug",
+        "type": "enum",
+        "value": "ExternalThread",
+        "choices": [
+          {
+            "key": "ExternalThread",
+            "label": "ExternalThread",
+            "number": 0
+          },
+          {
+            "key": "EngineTick",
+            "label": "EngineTick",
+            "number": 1
+          },
+          {
+            "key": "GameViewportClientTick",
+            "label": "GameViewportClientTick",
+            "number": 2
+          }
+        ],
+        "meta": 0
+      },
+      {
+        "key": "SigScannerNumThreads",
+        "label": "Sig Scanner Number Of Threads",
+        "description": "Number of threads the signature scanner will use.",
+        "group": "Threads",
+        "type": "uint",
+        "value": 8,
+        "choices": [],
+        "meta": 8
+      },
+      {
+        "key": "SigScannerMultithreadingModuleSizeThreshold",
+        "label": "Sig Scanner Multithreading Module Size Threshold",
+        "description": "Minimum module size for multithreading to be enabled.",
+        "group": "Threads",
+        "type": "uint",
+        "value": 16777216,
+        "choices": [],
+        "meta": 16777216
+      },
+      {
+        "key": "MaxMemoryUsageDuringAssetLoading",
+        "label": "Max Memory Usage During Asset Loading",
+        "description": "Maximum memory usage percentage allowed before asset loading is paused when forced loading is enabled.",
+        "group": "Memory",
+        "type": "int",
+        "value": 80,
+        "choices": [],
+        "meta": 80
+      },
+      {
+        "key": "HookProcessInternal",
+        "label": "Hook ProcessInternal",
+        "description": "Enable the ProcessInternal hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookProcessLocalScriptFunction",
+        "label": "Hook ProcessLocalScriptFunction",
+        "description": "Enable the ProcessLocalScriptFunction hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookInitGameState",
+        "label": "Hook InitGameState",
+        "description": "Enable the InitGameState hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookLoadMap",
+        "label": "Hook LoadMap",
+        "description": "Enable the LoadMap hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookCallFunctionByNameWithArguments",
+        "label": "Hook CallFunctionByNameWithArguments",
+        "description": "Enable the CallFunctionByNameWithArguments hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookBeginPlay",
+        "label": "Hook BeginPlay",
+        "description": "Enable the BeginPlay hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookEndPlay",
+        "label": "Hook EndPlay",
+        "description": "Enable the EndPlay hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookLocalPlayerExec",
+        "label": "Hook LocalPlayer Exec",
+        "description": "Enable the LocalPlayer Exec hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookAActorTick",
+        "label": "Hook AActor Tick",
+        "description": "Enable the AActor Tick hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookEngineTick",
+        "label": "Hook Engine Tick",
+        "description": "Enable the Engine Tick hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookGameViewportClientTick",
+        "label": "Hook GameViewportClient Tick",
+        "description": "Enable the GameViewportClient Tick hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookUObjectProcessEvent",
+        "label": "Hook UObject ProcessEvent",
+        "description": "Enable the UObject ProcessEvent hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookProcessConsoleExec",
+        "label": "Hook Process Console Exec",
+        "description": "Enable the ProcessConsoleExec hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "HookUStructLink",
+        "label": "Hook UStruct Link",
+        "description": "Enable the UStruct::Link hook.",
+        "group": "Hooks",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "FExecVTableOffsetInLocalPlayer",
+        "label": "FExec VTable Offset In LocalPlayer",
+        "description": "Overrides the FExec vtable offset in LocalPlayer. Hex values supported (e.g. 0x28).",
+        "group": "Hooks",
+        "type": "string",
+        "value": "0x28",
+        "choices": [],
+        "meta": "0x28"
+      },
+      {
+        "key": "EnableDumping",
+        "label": "Enable Dumping",
+        "description": "Enable crash dump generation.",
+        "group": "Crash Dump",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "FullMemoryDump",
+        "label": "Full Memory Dump",
+        "description": "Generate full memory dumps instead of minidumps.",
+        "group": "Crash Dump",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  },
+  {
+    "id": "Unreal.AtlusScript.Reloaded",
+    "version": "1.2.0",
+    "label": "Unreal Atlus Script",
+    "description": "Edit Atlus Script objects from source files.",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "Dump_BMD",
+        "label": "Dump BMDs",
+        "description": "Dumps BMD objects to mod folder: Unreal.AtlusScript/dump/*",
+        "group": "General",
+        "type": "enum",
+        "value": "Disabled",
+        "choices": [
+          {
+            "key": "Disabled",
+            "label": "Disabled",
+            "number": 0
+          },
+          {
+            "key": "Binary_Data",
+            "label": "Binary_Data",
+            "number": 1
+          },
+          {
+            "key": "Decompile",
+            "label": "Decompile",
+            "number": 2
+          }
+        ],
+        "meta": 0
+      },
+      {
+        "key": "Dump_BF",
+        "label": "Dump BFs",
+        "description": "Dumps BF objects to mod folder: Unreal.AtlusScript/dump/*",
+        "group": "General",
+        "type": "enum",
+        "value": "Disabled",
+        "choices": [
+          {
+            "key": "Disabled",
+            "label": "Disabled",
+            "number": 0
+          },
+          {
+            "key": "Binary_Data",
+            "label": "Binary_Data",
+            "number": 1
+          },
+          {
+            "key": "Decompile",
+            "label": "Decompile",
+            "number": 2
+          }
+        ],
+        "meta": 0
+      },
+      {
+        "key": "Decomp_BF_Endian",
+        "label": "Decompile BF Endianess",
+        "description": "Set what endianess to use when decompiling BFs. Default is to try both if one fails, with BE first.",
+        "group": "General",
+        "type": "enum",
+        "value": "Both",
+        "choices": [
+          {
+            "key": "Both",
+            "label": "Both",
+            "number": 0
+          },
+          {
+            "key": "BIG_ENDIAN",
+            "label": "BIG_ENDIAN",
+            "number": 1
+          },
+          {
+            "key": "LITTLE_ENDIAN",
+            "label": "LITTLE_ENDIAN",
+            "number": 2
+          }
+        ],
+        "meta": 0
+      },
+      {
+        "key": "OverrideAssetLocale",
+        "label": "Override Asset Locale",
+        "description": "Override the locale of assets to load.",
+        "group": "General",
+        "type": "enum",
+        "value": "Disabled",
+        "choices": [
+          {
+            "key": "JP",
+            "label": "JP",
+            "number": 0
+          },
+          {
+            "key": "EN",
+            "label": "EN",
+            "number": 1
+          },
+          {
+            "key": "FR",
+            "label": "FR",
+            "number": 2
+          },
+          {
+            "key": "IT",
+            "label": "IT",
+            "number": 3
+          },
+          {
+            "key": "DE",
+            "label": "DE",
+            "number": 4
+          },
+          {
+            "key": "ES",
+            "label": "ES",
+            "number": 5
+          },
+          {
+            "key": "ZH_HANS",
+            "label": "ZH_HANS",
+            "number": 6
+          },
+          {
+            "key": "ZH_HANT",
+            "label": "ZH_HANT",
+            "number": 7
+          },
+          {
+            "key": "KO",
+            "label": "KO",
+            "number": 8
+          },
+          {
+            "key": "RU",
+            "label": "RU",
+            "number": 9
+          },
+          {
+            "key": "PT",
+            "label": "PT",
+            "number": 10
+          },
+          {
+            "key": "TR",
+            "label": "TR",
+            "number": 11
+          },
+          {
+            "key": "PL",
+            "label": "PL",
+            "number": 12
+          },
+          {
+            "key": "Any",
+            "label": "Any",
+            "number": 13
+          },
+          {
+            "key": "Disabled",
+            "label": "Disabled",
+            "number": 14
+          }
+        ],
+        "meta": 14
+      }
+    ]
+  },
+  {
+    "id": "P3R.CostumeFramework",
+    "version": "1.12.1",
+    "label": "Costume Framework for P3R",
+    "description": "Streamlines and enhances outfit mods!",
+    "file": "Config.json",
+    "fields": [
+      {
+        "key": "LogLevel",
+        "label": "Log Level",
+        "description": "",
+        "group": "General",
+        "type": "enum",
+        "value": "Information",
+        "choices": [
+          {
+            "key": "Verbose",
+            "label": "Verbose",
+            "number": 0
+          },
+          {
+            "key": "Debug",
+            "label": "Debug",
+            "number": 1
+          },
+          {
+            "key": "Information",
+            "label": "Information",
+            "number": 2
+          },
+          {
+            "key": "Warning",
+            "label": "Warning",
+            "number": 3
+          },
+          {
+            "key": "Error",
+            "label": "Error",
+            "number": 4
+          }
+        ],
+        "meta": 2
+      },
+      {
+        "key": "Integration_BGME",
+        "label": "BGME Framework",
+        "description": "",
+        "group": "Integrations",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "Integration_BattleThemes",
+        "label": "BGME Battle Themes",
+        "description": "",
+        "group": "Integrations",
+        "type": "bool",
+        "value": true,
+        "choices": [],
+        "meta": true
+      },
+      {
+        "key": "RandomizeCostumes",
+        "label": "Randomize Costumes",
+        "description": "This enables randomization globally, including the overworld.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      },
+      {
+        "key": "CostumeFilter",
+        "label": "Costume Filter",
+        "description": "Filter out costumes in the game/randomization.",
+        "group": "General",
+        "type": "enum",
+        "value": "None",
+        "choices": [
+          {
+            "key": "None",
+            "label": "None",
+            "number": 0
+          },
+          {
+            "key": "Non_Fanservice",
+            "label": "Non_Fanservice",
+            "number": 1
+          }
+        ],
+        "meta": 0
+      },
+      {
+        "key": "OverworldCostumes",
+        "label": "Overworld Costumes",
+        "description": "Equipped costumes will also apply in the overworld.",
+        "group": "General",
+        "type": "bool",
+        "value": false,
+        "choices": [],
+        "meta": false
+      }
+    ]
+  }
+]

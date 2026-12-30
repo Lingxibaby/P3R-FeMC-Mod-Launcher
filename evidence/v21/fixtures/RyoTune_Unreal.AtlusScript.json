@@ -1,0 +1,22 @@
+{
+  "tag_name": "1.2.0",
+  "body": "",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Unreal.AtlusScript.Reloaded.ReleaseMetadata.json.br",
+      "digest": "sha256:ae249864570f2ce62b3ad41a7ea9b9d8d4b81d357d7064541295994be5e25f8b",
+      "size": 165,
+      "browser_download_url": "https://github.com/RyoTune/Unreal.AtlusScript/releases/download/1.2.0/Unreal.AtlusScript.Reloaded.ReleaseMetadata.json.br",
+      "url": "https://api.github.com/repos/RyoTune/Unreal.AtlusScript/releases/assets/311498057"
+    },
+    {
+      "name": "Unreal.AtlusScript.Reloaded1.2.0.7z",
+      "digest": "sha256:141e195bfb3d4fba063c8076da53617b862636fffa2d182551fe230063fd94f7",
+      "size": 959707,
+      "browser_download_url": "https://github.com/RyoTune/Unreal.AtlusScript/releases/download/1.2.0/Unreal.AtlusScript.Reloaded1.2.0.7z",
+      "url": "https://api.github.com/repos/RyoTune/Unreal.AtlusScript/releases/assets/311498058"
+    }
+  ]
+}
