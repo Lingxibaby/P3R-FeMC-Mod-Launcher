@@ -93,7 +93,7 @@ namespace Femc {
             Uri uri=new Uri(url);
             if(uri.Scheme!=Uri.UriSchemeHttps)throw new InvalidDataException(I18n.T("下载地址必须使用 HTTPS。"));
             var req=(HttpWebRequest)WebRequest.Create(uri);
-            req.AllowAutoRedirect=false; req.UserAgent="P3R-FeMC-Mod-Launcher/2.5";
+            req.AllowAutoRedirect=false; req.UserAgent="P3R-FeMC-Mod-Launcher/2.6";
             req.Timeout=small?10500:24000; req.ReadWriteTimeout=small?12000:38000;
             req.KeepAlive=false;
             if(small)req.ServicePoint.ConnectionLimit=6;

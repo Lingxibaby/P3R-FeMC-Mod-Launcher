@@ -82,7 +82,7 @@ namespace Femc {
         }
         void NotifyOptions(string message,bool error){
             var hint=Txt("ModHint");hint.Text=message;hint.ToolTip=message;
-            hint.Foreground=Paint(error?"#BF164D":"#72677E");
+            hint.Foreground=Paint(error?"#B81650":"#72677E");
         }
         void SaveMods(){
             try{
@@ -123,7 +123,7 @@ namespace Femc {
                 if(count==0&&q!=""&&!Match(p.Def.label,q)&&!Match(p.Def.id,q))continue;
                 var row=new DockPanel();
                 var chip=new TextBlock{Text=count>0?count.ToString():p.Problem==null?"—":"!",FontSize=12,
-                    VerticalAlignment=VerticalAlignment.Center,Foreground=Paint("#8D7C94"),Margin=new Thickness(4,1,0,0)};
+                    VerticalAlignment=VerticalAlignment.Center,Foreground=Paint("#8A5A6C"),Margin=new Thickness(4,1,0,0)};
                 DockPanel.SetDock(chip,Dock.Right);row.Children.Add(chip);pageCounts[p]=chip;
                 row.Children.Add(new TextBlock{Text=p.Def.label,TextTrimming=TextTrimming.CharacterEllipsis,FontSize=13.5,VerticalAlignment=VerticalAlignment.Center});
                 var tab=new ListBoxItem{Tag=p,Content=row,ToolTip=p.Def.id+"   ·   "+(p.Version??I18n.T("未知"))+"\n"+p.Def.description};
@@ -179,7 +179,7 @@ namespace Femc {
         }
         void Changed(){
             int n=modBook.Changes;
-            foreach(var pair in pageCounts)pair.Value.Foreground=Paint(pair.Key.Changes>0?"#D8235B":"#8D7C94");
+            foreach(var pair in pageCounts)pair.Value.Foreground=Paint(pair.Key.Changes>0?"#B81650":"#8A5A6C");
             Btn("UndoAll").IsEnabled=n>0;
             Btn("ResetGroup").Content=Query==""?I18n.T("恢复本组默认"):I18n.T("重置匹配项");
             Btn("ResetGroup").ToolTip=I18n.F("恢复当前分类内 {0} 项的默认值，包含其他分页。点击保存后生效。",matching.Length);
@@ -195,7 +195,7 @@ namespace Femc {
             var d=f.Def;
             string tooltip=I18n.F("{0}    /    默认值  {1}",d.key,f.DefaultLabel)+
                 (String.IsNullOrWhiteSpace(d.original)?"":"\n"+d.original)+(String.IsNullOrWhiteSpace(d.help)?"":"\n"+d.help);
-            var border=new Border{BorderBrush=Paint("#F1EDF3"),BorderThickness=new Thickness(0,0,0,1),Padding=new Thickness(1,10,1,10),MinHeight=52,Tag=f};
+            var border=new Border{BorderBrush=Paint("#FADDE6"),BorderThickness=new Thickness(0,0,0,1),Padding=new Thickness(1,10,1,10),MinHeight=52,Tag=f};
             var g=new Grid();border.Child=g;
             g.ColumnDefinitions.Add(new ColumnDefinition());
             g.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(d.type=="bool"?53:205)});
@@ -205,7 +205,7 @@ namespace Femc {
                 ToolTip=new TextBlock{Text=tooltip,MaxWidth=420,TextWrapping=TextWrapping.Wrap}};
             desc.Children.Add(title);
             if(!String.IsNullOrWhiteSpace(d.description))desc.Children.Add(new TextBlock{Text=d.description,TextWrapping=TextWrapping.Wrap,
-                Margin=new Thickness(0,4,0,0),FontSize=12,Foreground=Paint("#766E81"),LineHeight=18});
+                Margin=new Thickness(0,4,0,0),FontSize=12,Foreground=Paint("#8A5A6C"),LineHeight=18});
             var art=HasArt(f)?ArtChoices(f):null;
             Button showArt=null;
             if(art!=null){
@@ -218,7 +218,7 @@ namespace Femc {
                 g.Children.Add(holder);
             }else g.Children.Add(desc);
             var reset=new Button{Content="\uE7A7",Style=(Style)Win.FindResource("Small"),Width=31,Height=30,FontSize=13,HorizontalAlignment=HorizontalAlignment.Right,
-                VerticalAlignment=VerticalAlignment.Center,ToolTip=I18n.F("恢复默认值 · {0}",f.DefaultLabel),Foreground=Paint("#897A94")};
+                VerticalAlignment=VerticalAlignment.Center,ToolTip=I18n.F("恢复默认值 · {0}",f.DefaultLabel),Foreground=Paint("#8A5A6C")};
             reset.Click+=(s,e)=>{
                 f.Text=f.Default;
                 var panel=UI<StackPanel>("Editors");
@@ -230,7 +230,7 @@ namespace Femc {
             Action changed=()=>{
                 if(showArt!=null)RowPreview(showArt,f,art);
                 reset.IsEnabled=f.Text!=f.Default;
-                title.Foreground=Paint(f.Changed?"#C72056":"#30283D");
+                title.Foreground=Paint(f.Changed?"#C81F5B":"#3A1224");
             };
             Action refresh=()=>{changed();Changed();};
             FrameworkElement input;
@@ -262,11 +262,11 @@ namespace Femc {
                 var text=new TextBox{Text=f.Text,Background=Brushes.Transparent,BorderThickness=new Thickness(0),VerticalContentAlignment=VerticalAlignment.Center,
                     Padding=new Thickness(7,0,5,0),FontSize=13.5,MaxLength=d.type=="color"?9:4096};
                 AutomationProperties.SetName(text,d.label);
-                var frame=new Border{BorderBrush=Paint("#E3DDE7"),Background=Paint("#FBFAFC"),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(6),Height=34,Child=text};
+                var frame=new Border{BorderBrush=Paint("#F4CBD8"),Background=Paint("#FFF4F7"),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(6),Height=34,Child=text};
                 Button swatch=null;
                 if(d.type=="color"){
                     text.FontFamily=new FontFamily("Consolas");text.FontSize=14;
-                    swatch=new Button{Padding=new Thickness(0),Width=52,Height=33,Margin=new Thickness(0,0,9,0),BorderBrush=Paint("#E1DCE5"),ToolTip=I18n.T("选择颜色，保留不透明度")};
+                    swatch=new Button{Padding=new Thickness(0),Width=52,Height=33,Margin=new Thickness(0,0,9,0),BorderBrush=Paint("#F4CBD8"),ToolTip=I18n.T("选择颜色，保留不透明度")};
                     var sample=new Border{CornerRadius=new CornerRadius(5),Width=48,Height=29};
                     swatch.Content=sample;
                     Action showColor=()=>{
@@ -286,7 +286,7 @@ namespace Femc {
                 }
                 wrap.Children.Add(frame);
                 text.TextChanged+=(s,e)=>{
-                    f.Text=text.Text;frame.BorderBrush=Paint(f.Validate()==null?"#E3DDE7":"#D52158");refresh();
+                    f.Text=text.Text;frame.BorderBrush=Paint(f.Validate()==null?"#F4CBD8":"#B81650");refresh();
                 };
                 input=wrap;
             }

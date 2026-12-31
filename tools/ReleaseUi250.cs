@@ -139,6 +139,8 @@ class CheckUI {
             Check(File.Exists(Path.Combine(paks,"global.utoc"))&&Directory.EnumerateFiles(paks,"*.pak").Any(),"game content present");
             Check(String.Equals(path,File.ReadAllText(cache).Trim(),StringComparison.OrdinalIgnoreCase),"invalid game.txt replaced automatically");
             Check(btn("Browse").IsEnabled&&btn("Play").IsEnabled&&text("PlayLabel")=="启动 FeMC"&&text("DetectLabel")=="自动检测","manual selection and launch controls available");
+            // Let the banner and controls finish their entrance before capturing the home page.
+            await Task.Delay(900);
             save("home");
             bool rescanning=false;
             DependencyPropertyChangedEventHandler watcher=(sender,change)=>{if(!(bool)change.NewValue)rescanning=true;};
@@ -169,23 +171,28 @@ class CheckUI {
                 Check(text("PathText")==path,"location unchanged "+code);
                 if(lang==1)Check(!System.Text.RegularExpressions.Regex.IsMatch(text("PathHint"),@"[\u4E00-\u9FFF]"),"cached hint translated");
                 save(code);
-                click("Options");save(code+"-tools");
+                click("Options");await Task.Delay(400);save(code+"-tools");
+                var version=ass.GetName().Version.ToString(3);
+                var credits=((StackPanel)w.FindName("Tools")).Children.OfType<DockPanel>()
+                    .SelectMany(d=>d.Children.OfType<TextBlock>()).Single().Text;
+                Check(credits.Contains(version)&&credits.Contains(w.Title),"localized launcher version "+code);
                 Check(text("Heading")==new[]{"设置与工具","Settings & tools","設定とツール"}[lang],"tools language "+code);
-                click("ToolsAbout");save(code+"-about");
+                click("ToolsAbout");await Task.Delay(400);save(code+"-about");
                 Check(text("Heading")==new[]{"关于","About","概要"}[lang]&&text("Contact").Contains("yz225568@qq.com"),"about language "+code);
                 click("Dismiss");
                 // Exercise the offline view without initiating a real web check.
                 t.GetField("lastScan",fields).SetValue(shell,DateTime.UtcNow);
-                click("Check");save(code+"-updates");
+                click("Check");await Task.Delay(400);save(code+"-updates");
                 Check(((ItemsControl)w.FindName("UpdateList")).Items.Count==24&&text("Heading")==new[]{"更新中心","Update center","更新センター"}[lang],"24 update rows "+code);
                 click("Dismiss");
-                click("ModOptions");await Task.Delay(85);save(code+"-mods");
+                // The diagonal wipe takes 550 ms and the gallery fades in over 200 ms.
+                click("ModOptions");await Task.Delay(700);save(code+"-mods");
                 Check(list.Items.Count==23&&text("ModCount").Contains("865"),"all settings "+code);
                 var category=new[]{"人物外观","Appearance","キャラクター外観"}[lang];
                 Check(groups.Items[0].ToString().Contains(category),"appearance group "+code);
                 var tile=(Button)((DockPanel)((Grid)((Border)panel.Children[0]).Child).Children[0]).Children[0];
                 tile.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await Task.Delay(70);save(code+"-gallery");
+                await Task.Delay(350);save(code+"-gallery");
                 Check(text("GalleryTitle")==new[]{"总攻击终结插画","All-Out Attack finisher","総攻撃フィニッシュイラスト"}[lang],"translated field label "+code);
                 Check(((Image)w.FindName("ArtFull")).Source!=null&&btn("GalleryChoose").Content.ToString()==new[]{"保留当前","Keep current","変更しない"}[lang],"gallery localization "+code);
                 click("GalleryNext");

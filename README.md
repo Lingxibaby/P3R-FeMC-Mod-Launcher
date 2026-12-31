@@ -10,6 +10,8 @@ A free, unofficial launcher for the [FeMC Reloaded Project](https://github.com/M
 
 ## English
 
+**[New in v2.6.0](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.0)** · The launcher now pairs a burgundy header with rose-pink accents. The title slides in, a highlight sweeps across **Launch FeMC** on hover, and the gallery fades into view.
+
 ### First launch
 
 1. Install *Persona 3 Reload* on Steam and sign in. Close the game and any previous launcher before switching versions.
@@ -41,6 +43,8 @@ Settings, downloads and logs live in `%LOCALAPPDATA%\FeMCLauncher`. While playin
 </details>
 
 ## 简体中文
+
+**[v2.6.0 更新](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.0)** · 启动器换上酒红色顶栏和玫粉色按钮。首页标题滑入，鼠标悬停在「启动 FeMC」上时会有一道亮光扫过，打开立绘画廊时画面渐显。
 
 ### 开始使用
 

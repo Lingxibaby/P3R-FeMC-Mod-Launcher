@@ -93,9 +93,9 @@ namespace Femc {
                 Hint=c.Id+"    /    "+(c.Repo==Component.Banana?"GameBanana":"GitHub · "+c.Repo),
                 Rank=c.Id==Catalog.Mod?0:c.Id==Component.Loader?1:newer?2:failed?3:4,
                 Action=newer&&c.Id==Catalog.Mod&&f.Mod!=null?I18n.T("查看更新"):I18n.T("发布页 ↗"),
-                Ink=pending?"#81738F":failed?"#A35A10":newer?"#BC1E52":"#13775E",
-                Tint=pending?"#F5F2F8":failed?"#FFF3DF":newer?"#FCE6EE":"#E4F6EF",
-                Link=newer?"#C62255":"#625471"
+                Ink=pending?"#8A5A6C":failed?"#A35A10":newer?"#B81650":"#13775E",
+                Tint=pending?"#FFF4F7":failed?"#FFF3DF":newer?"#FFE3EC":"#E4F6EF",
+                Link=newer?"#C81F5B":"#8A5A6C"
             };
             if(f!=null){
                 if(f.PageOnly)row.Hint+="\n"+I18n.T("已从项目发布页确认版本。")+(c.Id==Catalog.Mod&&f.Mod==null?I18n.T("下载校验信息暂不可用，请稍后重新检查。"):"");

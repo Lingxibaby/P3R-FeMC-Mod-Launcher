@@ -18,9 +18,9 @@ using Path=System.IO.Path;
 using Button=System.Windows.Controls.Button;
 
 [assembly:AssemblyTitle("哈姆子mod启动器")]
-[assembly:AssemblyVersion("2.5.0.0")]
-[assembly:AssemblyFileVersion("2.5.0.0")]
-[assembly:AssemblyInformationalVersion("2.5.0")]
+[assembly:AssemblyVersion("2.6.0.0")]
+[assembly:AssemblyFileVersion("2.6.0.0")]
+[assembly:AssemblyInformationalVersion("2.6.0")]
 [assembly:AssemblyProduct("哈姆子mod启动器")]
 [assembly:AssemblyDescription("哈姆子mod启动器 · 女神异闻录 3 Reload")]
 namespace Femc {
@@ -107,7 +107,7 @@ namespace Femc {
             Bind("Dismiss",Hide);
             Bind("Confirm",()=>{if(centerOpen){StartScan(false);return;}var then=confirm;Hide();if(then!=null)then();});
             Bind("OpenDir",()=>Open(app.Root));
-            Bind("Logs",()=>{var log=Path.Combine(app.Root,"launcher.log");if(!File.Exists(log))app.Log("哈姆子mod启动器 2.5.0");Open(log);});
+            Bind("Logs",()=>{var log=Path.Combine(app.Root,"launcher.log");if(!File.Exists(log))app.Log("哈姆子mod启动器 2.6.0");Open(log);});
             Bind("GameLogs",()=>{
                 string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),@"Reloaded-Mod-Loader-II\Logs");
                 string latest=Directory.Exists(folder)?Directory.GetFiles(folder,"*~ P3R.txt").OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault():null;
@@ -220,7 +220,7 @@ namespace Femc {
                 if(cancel==null)return;
                 active=value<=-2;
                 if(active){Btn("Play").IsEnabled=false;Txt("PlayLabel").Text=value==-3?I18n.T("游戏中"):I18n.T("正在启动");}
-                Info(label,active?I18n.T("请保持启动器运行"):"",active?"#1CAD83":"#E82E65");
+                Info(label,active?I18n.T("请保持启动器运行"):"",active?"#1CAD83":"#F0447A");
                 Visible("Progress",!active);Visible("Sub",active);
                 var bar=UI<ProgressBar>("Progress");bar.IsIndeterminate=value<0;
                 if(value>=0)bar.Value=100*Math.Min(value,1);

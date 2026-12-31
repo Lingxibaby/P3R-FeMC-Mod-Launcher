@@ -1,4 +1,4 @@
-# P3R-FeMC Mod Launcher 2.5.0 · 编译与测试
+# P3R-FeMC Mod Launcher 2.6.0 · 编译与测试
 
 语言选择位于首页顶栏，偏好保存在 %LOCALAPPDATA%\FeMCLauncher\language.txt。首次启动时根据 Windows 显示语言选择简体中文、日文或英文。其余语言默认使用英文。只翻译显示名称、分类和帮助文字，配置键和枚举值保留原文。
 
@@ -45,7 +45,7 @@ Windows x64，Steam 版 Persona 3 Reload（2161700）。启动器用 .NET Framew
 
 候选项必须指向 P3R\Binaries\Win64\P3R.exe，并且该文件、Content\Paks\global.utoc 和至少一个 .pak 均非空。这些检查用于判断目录结构，无法证明游戏文件完整性。检测成功后记入独立数据目录中的 game.txt。主动点击「自动检测」会跳过有效缓存重新查询。若当前选择也有效且新路径不同，需确认后再切换。位置变更不改动游戏目录或 MOD 选项。启动配置由原有 Prepare 步骤写入。
 
-编译测试版后可用 `out\LauncherTest.exe location <独立测试目录>` 验证定位策略。请先在空目录内新建名为 fixtures-only 的空文件。测试使用模拟目录，不调用真实 Steam。实际界面测试通过 PowerShell 7 运行 `./tools/TestUi250.ps1 -Exe './out/哈姆子mod启动器.exe'`，需要本机已安装可检测的 Steam 游戏。该脚本在 evidence\v250 下创建隔离配置及截图，验证旧路径修复、手动重扫与确认切换、两版画廊和 MOD 选项，不启动游戏。发布版主程序文件名可自行修改，交付版采用「哈姆子mod启动器.exe」。
+编译测试版后可用 `out\LauncherTest.exe location <独立测试目录>` 验证定位策略。请先在空目录内新建名为 fixtures-only 的空文件。测试使用模拟目录，不调用真实 Steam。实际界面测试通过 PowerShell 7 运行 `./tools/TestUi250.ps1 -Exe './out/哈姆子mod启动器.exe'`，需要本机已安装可检测的 Steam 游戏。该脚本在 evidence\v250 下创建隔离配置及截图，验证旧路径修复、手动重扫与确认切换、两版画廊和 MOD 选项，不启动游戏。发布版主程序文件名可自行修改，GitHub 发行版使用 `P3R-FeMC-Mod-Launcher.exe`。
 
 ## 更新中心
 

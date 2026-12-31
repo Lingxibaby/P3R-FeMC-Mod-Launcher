@@ -2,28 +2,36 @@
  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="哈姆子mod启动器" Width="860" Height="576" WindowStartupLocation="CenterScreen"
  WindowStyle="None" ResizeMode="CanMinimize" AllowsTransparency="True" Background="Transparent"
- FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Foreground="#231E32" UseLayoutRounding="True"
+ FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Foreground="#3A1224" UseLayoutRounding="True"
  TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="Auto">
  <Window.Resources>
-  <SolidColorBrush x:Key="Pink" Color="#E82E65"/>
-  <SolidColorBrush x:Key="Muted" Color="#777284"/>
+  <SolidColorBrush x:Key="Pink" Color="#F0447A"/>
+  <SolidColorBrush x:Key="Muted" Color="#8A5A6C"/>
   <Style TargetType="Button">
    <Setter Property="Cursor" Value="Hand"/>
    <Setter Property="FontFamily" Value="Microsoft YaHei UI"/>
    <Setter Property="FontSize" Value="14"/>
-   <Setter Property="Foreground" Value="#30283C"/>
+   <Setter Property="Foreground" Value="#3A1224"/>
    <Setter Property="Background" Value="Transparent"/>
    <Setter Property="BorderBrush" Value="Transparent"/>
    <Setter Property="BorderThickness" Value="1"/>
    <Setter Property="Padding" Value="12,6"/>
    <Setter Property="Template">
     <Setter.Value><ControlTemplate TargetType="Button">
-     <Border x:Name="Frame" CornerRadius="7" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
-      <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
-     </Border>
+     <Grid>
+      <Border x:Name="Frame" CornerRadius="4" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+      </Border>
+      <Rectangle x:Name="Slide" Height="3" Margin="5,0" VerticalAlignment="Bottom" Fill="#F0447A" IsHitTestVisible="False" RenderTransformOrigin="0,0.5">
+       <Rectangle.RenderTransform><ScaleTransform ScaleX="0"/></Rectangle.RenderTransform>
+      </Rectangle>
+     </Grid>
      <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#F9EAF0"/><Setter Property="Foreground" Value="#D81E57"/></Trigger>
-      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Background" Value="#F9D2DF"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#FFE3EC"/><Setter Property="Foreground" Value="#B81650"/>
+       <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Slide" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.18"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+       <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Slide" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.14"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Background" Value="#FFC9D8"/></Trigger>
       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".48"/></Trigger>
      </ControlTemplate.Triggers>
     </ControlTemplate></Setter.Value>
@@ -34,32 +42,44 @@
    <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="14"/>
   </Style>
   <Style x:Key="Line" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-   <Setter Property="BorderBrush" Value="#E4DFE7"/><Setter Property="Height" Value="36"/><Setter Property="Width" Value="113"/>
+   <Setter Property="BorderBrush" Value="#F4CBD8"/><Setter Property="Height" Value="36"/><Setter Property="Width" Value="113"/>
   </Style>
   <Style x:Key="Hot" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
    <Setter Property="Background" Value="{StaticResource Pink}"/><Setter Property="Foreground" Value="White"/>
    <Setter Property="FontWeight" Value="Bold"/><Setter Property="Padding" Value="18,8"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-     <Border x:Name="Bg" CornerRadius="10" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
-       <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-     </Border>
+     <Grid x:Name="Root" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+      <Grid.RenderTransform><ScaleTransform/></Grid.RenderTransform>
+      <Border Margin="9,5,1,-4" Background="#5A0F2F" CornerRadius="3"><Border.RenderTransform><SkewTransform AngleX="-10"/></Border.RenderTransform></Border>
+      <Grid Margin="5,0" ClipToBounds="True" RenderTransformOrigin="0.5,0.5">
+       <Grid.RenderTransform><SkewTransform AngleX="-10"/></Grid.RenderTransform>
+       <Border x:Name="Bg" CornerRadius="3" Background="{TemplateBinding Background}"/>
+       <Rectangle x:Name="Shine" Width="46" HorizontalAlignment="Left" Fill="#70FFFFFF" IsHitTestVisible="False">
+        <Rectangle.RenderTransform><TranslateTransform X="-70"/></Rectangle.RenderTransform>
+       </Rectangle>
+      </Grid>
+      <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Grid>
      <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="#FC4377"/></Trigger>
-      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bg" Property="Background" Value="#CC164B"/></Trigger>
-      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bg" Property="Background" Value="#B5AEBD"/></Trigger>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="#FF6696"/>
+       <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Shine" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="-70" To="320" Duration="0:0:0.55"/><DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1.035" Duration="0:0:0.12"/><DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1.035" Duration="0:0:0.12"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+       <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.15"/><DoubleAnimation Storyboard.TargetName="Root" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.15"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bg" Property="Background" Value="#C91F58"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bg" Property="Background" Value="#CDA9B6"/></Trigger>
      </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <DrawingBrush x:Key="Dots" Viewport="0,0,8,8" ViewportUnits="Absolute" TileMode="Tile">
     <DrawingBrush.Drawing><DrawingGroup>
      <GeometryDrawing Brush="Transparent" Geometry="M0,0 L8,0 8,8 0,8 Z"/>
-     <GeometryDrawing Brush="#51F77EA0"><GeometryDrawing.Geometry><EllipseGeometry Center="4,4" RadiusX="1.25" RadiusY="1.25"/></GeometryDrawing.Geometry></GeometryDrawing>
+     <GeometryDrawing Brush="#55FF9DBB"><GeometryDrawing.Geometry><EllipseGeometry Center="4,4" RadiusX="1.25" RadiusY="1.25"/></GeometryDrawing.Geometry></GeometryDrawing>
     </DrawingGroup></DrawingBrush.Drawing>
   </DrawingBrush>
     <Style x:Key="OptionChoice" TargetType="ComboBox">
      <Setter Property="MinHeight" Value="34"/>
      <Setter Property="FontSize" Value="13"/>
-     <Setter Property="Foreground" Value="#382E43"/>
+     <Setter Property="Foreground" Value="#3A1224"/>
      <Setter Property="MaxDropDownHeight" Value="265"/>
      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
      <Setter Property="ItemContainerStyle">
@@ -71,8 +91,8 @@
           <ControlTemplate TargetType="ComboBoxItem">
            <Border Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
            <ControlTemplate.Triggers>
-            <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#BE2050"/><Setter Property="Background" Value="#FCE7EF"/></Trigger>
-            <Trigger Property="IsHighlighted" Value="True"><Setter Property="Background" Value="#F8EFF5"/><Setter Property="Foreground" Value="#BD1B50"/></Trigger>
+            <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#B81650"/><Setter Property="Background" Value="#FFE3EC"/></Trigger>
+            <Trigger Property="IsHighlighted" Value="True"><Setter Property="Background" Value="#FFE6EE"/><Setter Property="Foreground" Value="#B81650"/></Trigger>
            </ControlTemplate.Triggers>
           </ControlTemplate>
          </Setter.Value>
@@ -87,19 +107,19 @@
          <ToggleButton IsChecked="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press" Focusable="False" Cursor="Hand">
           <ToggleButton.Template>
            <ControlTemplate TargetType="ToggleButton">
-            <Border x:Name="Panel" BorderBrush="#E5DFE9" BorderThickness="1" CornerRadius="7" Background="#FBFAFC">
-             <Path Data="M0,0 L4,4 8,0" Stroke="#7B7185" StrokeThickness="1.4" StrokeLineJoin="Round" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,1,12,0"/>
+            <Border x:Name="Panel" BorderBrush="#F4CBD8" BorderThickness="1" CornerRadius="7" Background="#FFF4F7">
+             <Path Data="M0,0 L4,4 8,0" Stroke="#8A5A6C" StrokeThickness="1.4" StrokeLineJoin="Round" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,1,12,0"/>
             </Border>
             <ControlTemplate.Triggers>
              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="#EC83A1"/></Trigger>
-             <Trigger Property="IsChecked" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="#E82E65"/></Trigger>
+             <Trigger Property="IsChecked" Value="True"><Setter TargetName="Panel" Property="BorderBrush" Value="#F0447A"/></Trigger>
             </ControlTemplate.Triggers>
            </ControlTemplate>
           </ToggleButton.Template>
          </ToggleButton>
          <TextBlock IsHitTestVisible="False" Text="{Binding SelectionBoxItem,RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" Margin="11,0,28,0" VerticalAlignment="Center"/>
          <Popup Name="PART_Popup" AllowsTransparency="True" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" Focusable="False">
-          <Border MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="White" Padding="4" Margin="0,3" BorderBrush="#DDD4E1" BorderThickness="1" CornerRadius="7">
+          <Border MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="White" Padding="4" Margin="0,3" BorderBrush="#F4CBD8" BorderThickness="1" CornerRadius="7">
            <ScrollViewer CanContentScroll="True" VerticalScrollBarVisibility="Auto"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer>
           </Border>
          </Popup>
@@ -108,89 +128,145 @@
       </Setter.Value>
      </Setter>
     </Style>
+  <Style x:Key="BarButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Foreground" Value="White"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+     <Border x:Name="Frame" CornerRadius="4" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+     <ControlTemplate.Triggers>
+      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="Background" Value="#7A1642"/></Trigger>
+      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Background" Value="#C91F58"/></Trigger>
+      <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Frame" Property="Opacity" Value=".48"/></Trigger>
+     </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="BarSmall" TargetType="Button" BasedOn="{StaticResource BarButton}">
+   <Setter Property="Width" Value="36"/><Setter Property="Height" Value="32"/><Setter Property="Padding" Value="0"/>
+   <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+  </Style>
+  <Style x:Key="PageSlide" TargetType="FrameworkElement">
+   <Setter Property="RenderTransform"><Setter.Value><TranslateTransform/></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="IsVisible" Value="True"><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.22"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="46" To="0" Duration="0:0:0.34"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions></Trigger></Style.Triggers>
+  </Style>
+  <Style x:Key="FadeIn" TargetType="FrameworkElement">
+   <Style.Triggers><Trigger Property="IsVisible" Value="True"><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.2"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions></Trigger></Style.Triggers>
+  </Style>
+  <Style x:Key="CardPop" TargetType="FrameworkElement">
+   <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/><Setter Property="RenderTransform"><Setter.Value><ScaleTransform/></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="IsVisible" Value="True"><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.16"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.9" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation><DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.9" To="1" Duration="0:0:0.3"><DoubleAnimation.EasingFunction><BackEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions></Trigger></Style.Triggers>
+  </Style>
+  <Style x:Key="Wipe" TargetType="FrameworkElement">
+   <Setter Property="RenderTransform"><Setter.Value><TranslateTransform/></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="IsVisible" Value="True"><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="0" To="1500" Duration="0:0:0.55"><DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut"/></DoubleAnimation.EasingFunction></DoubleAnimation></Storyboard></BeginStoryboard></Trigger.EnterActions></Trigger></Style.Triggers>
+  </Style>
  </Window.Resources>
  <Grid Margin="14,12,14,16" Name="Shell">
-  <Border Background="White" CornerRadius="15"><Border.Effect><DropShadowEffect Color="#21162B" Opacity=".32" ShadowDepth="3" BlurRadius="18"/></Border.Effect></Border>
+  <Border Background="White" CornerRadius="15"><Border.Effect><DropShadowEffect Color="#7A1642" Opacity=".32" ShadowDepth="3" BlurRadius="18"/></Border.Effect></Border>
   <Grid Name="ContentPanel">
    <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="232"/><RowDefinition Height="*"/><RowDefinition Height="104"/></Grid.RowDefinitions>
    <Grid Name="Bar" Background="Transparent">
+    <Border Background="#3B0B23" CornerRadius="15,15,0,0"/>
+    <Canvas IsHitTestVisible="False"><Polygon Points="226,0 262,0 232,46 196,46" Fill="#F0447A"/><Polygon Points="270,0 278,0 248,46 240,46" Fill="#FF9DBB"/></Canvas>
     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="22,0,0,0">
      <Image Name="Mark" Width="23" Height="23"/>
-     <TextBlock Name="AppName" Text="哈姆子mod启动器" FontFamily="Microsoft YaHei UI" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="9,0,0,1"/>
+     <TextBlock Name="AppName" Foreground="White" Text="哈姆子mod启动器" FontFamily="Microsoft YaHei UI" FontWeight="Bold" FontSize="15" VerticalAlignment="Center" Margin="9,0,0,1"/>
     </StackPanel>
     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,12,0">
-     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;" Foreground="#C52557" FontSize="15" VerticalAlignment="Center" Margin="0,1,6,0"/>
+     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;" Foreground="#FF9DBB" FontSize="15" VerticalAlignment="Center" Margin="0,1,6,0"/>
      <Grid VerticalAlignment="Center" Margin="0,0,5,0">
       <ComboBox Name="LanguagePicker" FontFamily="Segoe UI, Microsoft YaHei UI, Yu Gothic UI" Style="{StaticResource OptionChoice}" Width="113" MinHeight="29" Height="29" FontSize="13" Cursor="Hand" ToolTip="切换启动器语言" AutomationProperties.Name="语言"/>
      </Grid>
-     <Button Name="ModOptions" ToolTip="自定义 MOD 外观、语音、音乐和其他功能" Padding="9,3" Height="32" VerticalAlignment="Center">
+     <Button Name="ModOptions" Style="{StaticResource BarButton}" ToolTip="自定义 MOD 外观、语音、音乐和其他功能" Padding="9,3" Height="32" VerticalAlignment="Center">
       <StackPanel Orientation="Horizontal">
-       <Path Data="M0,3 L4,3 M8,3 L16,3 M0,11 L9,11 M13,11 L16,11 M4,1 L8,1 8,5 4,5 Z M9,9 L13,9 13,13 9,13 Z" Stroke="#C52557" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,1,7,0"/>
+       <Path Data="M0,3 L4,3 M8,3 L16,3 M0,11 L9,11 M13,11 L16,11 M4,1 L8,1 8,5 4,5 Z M9,9 L13,9 13,13 9,13 Z" Stroke="#FF9DBB" StrokeThickness="1.4" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,1,7,0"/>
        <TextBlock Text="MOD 选项" FontSize="13" FontWeight="SemiBold"/>
       </StackPanel>
      </Button>
-     <Button Name="About" Padding="9,3" Height="32" VerticalAlignment="Center" ToolTip="关于哈姆子mod启动器与问题反馈" AutomationProperties.Name="关于">
+     <Button Name="About" Style="{StaticResource BarButton}" Padding="9,3" Height="32" VerticalAlignment="Center" ToolTip="关于哈姆子mod启动器与问题反馈" AutomationProperties.Name="关于">
       <StackPanel Orientation="Horizontal">
-       <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" Foreground="#C52557" FontSize="15" VerticalAlignment="Center" Margin="0,1,7,0"/>
+       <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" Foreground="#FF9DBB" FontSize="15" VerticalAlignment="Center" Margin="0,1,7,0"/>
        <TextBlock Text="关于" FontSize="13" FontWeight="SemiBold"/>
       </StackPanel>
      </Button>
-     <Button Name="Options" Style="{StaticResource Small}" Content="&#xE713;" ToolTip="设置与工具" AutomationProperties.Name="设置与工具"/>
-     <Rectangle Width="1" Height="16" Fill="#E6E2E9" Margin="9,0"/>
-     <Button Name="Min" Style="{StaticResource Small}" Content="&#xE921;" ToolTip="最小化" AutomationProperties.Name="最小化"/>
-     <Button Name="Exit" Style="{StaticResource Small}" Content="&#xE8BB;" ToolTip="关闭" AutomationProperties.Name="关闭"/>
+     <Button Name="Options" Style="{StaticResource BarSmall}" Content="&#xE713;" ToolTip="设置与工具" AutomationProperties.Name="设置与工具"/>
+     <Rectangle Width="1" Height="16" Fill="#7A1642" Margin="9,0"/>
+     <Button Name="Min" Style="{StaticResource BarSmall}" Content="&#xE921;" ToolTip="最小化" AutomationProperties.Name="最小化"/>
+     <Button Name="Exit" Style="{StaticResource BarSmall}" Content="&#xE8BB;" ToolTip="关闭" AutomationProperties.Name="关闭"/>
     </StackPanel>
    </Grid>
-   <Canvas Grid.Row="1" Background="#211B31" ClipToBounds="True" Name="Banner">
-    <Rectangle Width="832" Height="232"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,.25"><GradientStop Color="#B53363"/><GradientStop Offset=".53" Color="#341C39"/><GradientStop Offset="1" Color="#201A30"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+   <Canvas Grid.Row="1" Background="#2C0719" ClipToBounds="True" Name="Banner">
+    <Rectangle Width="832" Height="232"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,.25"><GradientStop Color="#F0447A"/><GradientStop Offset=".53" Color="#7A1642"/><GradientStop Offset="1" Color="#2C0719"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
     <Polygon Points="605,232 832,0 832,232" Fill="{StaticResource Dots}"/>
-    <Polygon Points="365,0 493,0 354,232 226,232" Fill="#EA336A"/>
-    <Polygon Points="0,0 464,0 323,232 0,232" Fill="#F9C9D5"/>
+    <Polygon Points="365,0 493,0 354,232 226,232" Fill="#F0447A"/>
+    <Polygon Points="0,0 464,0 323,232 0,232" Fill="#FFD1DE"/>
     <Image Name="Hero" Stretch="Fill" Width="861.25" Height="261.25" Canvas.Top="-4" RenderOptions.BitmapScalingMode="HighQuality">
      <Image.Clip><PathGeometry Figures="M0,0 L464,0 307,263 0,263 Z"/></Image.Clip>
     </Image>
     <Polygon Points="467,0 480,0 342,232 329,232" Fill="White"/>
-    <Polygon Points="494,0 501,0 363,232 356,232" Fill="#FA608C"/>
+    <Polygon Points="494,0 501,0 363,232 356,232" Fill="#FF7FA8"/>
     <Path Data="M 524,0 L385,232 M 755,232 L894,0" Stroke="#70FC7A9D" StrokeThickness="1"/>
     <Polygon Points="0,183 72,232 0,232" Fill="#F14778"/>
     <Path Fill="#F44D7F" Data="M 832,12 L 832,48 722,232 701,232 Z"/>
-    <Polygon Points="764,232 832,120 832,232" Fill="#EF316A"/>
+    <Polygon Points="764,232 832,120 832,232" Fill="#E5233D"/>
     <Polygon Points="748,232 832,92 832,105 756,232" Fill="#FFE9EF"/>
-    <TextBlock Name="HeroShadow" Canvas.Left="485" Canvas.Top="9" Text="哈姆子" Foreground="#E52B63" FontFamily="Microsoft YaHei UI" FontWeight="Bold" FontSize="89" TextOptions.TextFormattingMode="Ideal" RenderTransformOrigin="0.5,0.5"><TextBlock.RenderTransform><SkewTransform AngleX="-10"/></TextBlock.RenderTransform></TextBlock>
-    <TextBlock Name="HeroName" Canvas.Left="481" Canvas.Top="4" Text="哈姆子" Foreground="White" FontFamily="Microsoft YaHei UI" FontWeight="Bold" FontSize="89" TextOptions.TextFormattingMode="Ideal" RenderTransformOrigin="0.5,0.5"><TextBlock.RenderTransform><SkewTransform AngleX="-10"/></TextBlock.RenderTransform></TextBlock>
-    <Polygon Points="474,126 751,126 734,155 457,155" Fill="#ED326B"/>
+    <Ellipse Name="Ripple1" Canvas.Left="575.0" Canvas.Top="3.0" Width="150" Height="150" Stroke="#FF9DBB" StrokeThickness="1.2" Opacity=".16" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False"><Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform></Ellipse>
+    <Ellipse Name="Ripple2" Canvas.Left="535.0" Canvas.Top="-37.0" Width="230" Height="230" Stroke="#FF9DBB" StrokeThickness="1.2" Opacity=".16" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False"><Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform></Ellipse>
+    <Ellipse Name="Ripple3" Canvas.Left="490.0" Canvas.Top="-82.0" Width="320" Height="320" Stroke="#FF9DBB" StrokeThickness="1.2" Opacity=".16" RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False"><Ellipse.RenderTransform><ScaleTransform/></Ellipse.RenderTransform></Ellipse>
+    <Canvas Width="832" Height="232" IsHitTestVisible="False"><Canvas.Clip><PathGeometry Figures="M501,0 L832,0 832,232 363,232 Z"/></Canvas.Clip>
+     <Path Name="Wave1" Data="M -240,196 C -200,185 -160,207 -120,196 C -80,185 -40,207 0,196 C 40,185 80,207 120,196 C 160,185 200,207 240,196 C 280,185 320,207 360,196 C 400,185 440,207 480,196 C 520,185 560,207 600,196 C 640,185 680,207 720,196 C 760,185 800,207 840,196" Stroke="#66FF9DBB" StrokeThickness="1.4"><Path.RenderTransform><TranslateTransform/></Path.RenderTransform></Path>
+     <Path Name="Wave2" Data="M -240,210 C -200,199 -160,221 -120,210 C -80,199 -40,221 0,210 C 40,199 80,221 120,210 C 160,199 200,221 240,210 C 280,199 320,221 360,210 C 400,199 440,221 480,210 C 520,199 560,221 600,210 C 640,199 680,221 720,210 C 760,199 800,221 840,210" Stroke="#33FFFFFF" StrokeThickness="2"><Path.RenderTransform><TranslateTransform/></Path.RenderTransform></Path>
+    </Canvas>
+    <TextBlock Name="HeroShadow" Canvas.Left="485" Canvas.Top="9" Text="哈姆子" Foreground="#F0447A" FontFamily="Microsoft YaHei UI" FontWeight="Bold" FontSize="89" TextOptions.TextFormattingMode="Ideal" RenderTransformOrigin="0.5,0.5"><TextBlock.RenderTransform><TransformGroup><SkewTransform AngleX="-10"/><TranslateTransform/></TransformGroup></TextBlock.RenderTransform></TextBlock>
+    <TextBlock Name="HeroName" Canvas.Left="481" Canvas.Top="4" Text="哈姆子" Foreground="White" FontFamily="Microsoft YaHei UI" FontWeight="Bold" FontSize="89" TextOptions.TextFormattingMode="Ideal" RenderTransformOrigin="0.5,0.5"><TextBlock.RenderTransform><TransformGroup><SkewTransform AngleX="-10"/><TranslateTransform/></TransformGroup></TextBlock.RenderTransform></TextBlock>
+    <Polygon Name="Ribbon" Points="474,126 751,126 734,155 457,155" Fill="#F0447A" RenderTransformOrigin="0,0.5"><Polygon.RenderTransform><ScaleTransform/></Polygon.RenderTransform></Polygon>
     <TextBlock Text="FeMC   RELOADED   PROJECT" Canvas.Left="460" Width="290" TextAlignment="Center" Canvas.Top="131" FontFamily="Arial" FontWeight="Bold" FontStyle="Italic" FontSize="16.5" Foreground="White"/>
     <TextBlock Text="女神异闻录 3 Reload   /   女主角 MOD" Canvas.Left="431" Width="325" TextAlignment="Center" Canvas.Top="173" Foreground="#FFEAF1" FontSize="14.5" FontWeight="SemiBold"/>
     <Path Fill="White" Data="M774,15 L778,27 790,31 778,35 774,47 770,35 758,31 770,27 Z M787,42 L789,48 795,50 789,52 787,58 785,52 779,50 785,48 Z"/>
+       <Rectangle Name="Beat0" Canvas.Left="548" Canvas.Top="213" Width="5" Height="9" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat1" Canvas.Left="558" Canvas.Top="205" Width="5" Height="17" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat2" Canvas.Left="568" Canvas.Top="210" Width="5" Height="12" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat3" Canvas.Left="578" Canvas.Top="200" Width="5" Height="22" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat4" Canvas.Left="588" Canvas.Top="207" Width="5" Height="15" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat5" Canvas.Left="598" Canvas.Top="202" Width="5" Height="20" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat6" Canvas.Left="608" Canvas.Top="214" Width="5" Height="8" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat7" Canvas.Left="618" Canvas.Top="208" Width="5" Height="14" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Rectangle Name="Beat8" Canvas.Left="628" Canvas.Top="211" Width="5" Height="11" Fill="#FF9DBB" RenderTransformOrigin="0.5,1"><Rectangle.RenderTransform><ScaleTransform/></Rectangle.RenderTransform></Rectangle>
+    <Path Name="Gem0" Data="M 520,115 L 525,120 520,125 515,120 Z" Fill="#FFC2D4"><Path.RenderTransform><TranslateTransform/></Path.RenderTransform></Path>
+    <Path Name="Gem1" Data="M 790,93 L 797,100 790,107 783,100 Z" Fill="#FFC2D4"><Path.RenderTransform><TranslateTransform/></Path.RenderTransform></Path>
+    <Path Name="Gem2" Data="M 742,186 L 746,190 742,194 738,190 Z" Fill="#FFC2D4"><Path.RenderTransform><TranslateTransform/></Path.RenderTransform></Path>
+    <Path Name="Gem3" Data="M 548,20 L 552,24 548,28 544,24 Z" Fill="#FFC2D4"><Path.RenderTransform><TranslateTransform/></Path.RenderTransform></Path>
+    <Polygon Name="Sweep" Points="0,0 90,0 -50,232 -140,232" Fill="#55FFFFFF" IsHitTestVisible="False"><Polygon.RenderTransform><TranslateTransform X="1100"/></Polygon.RenderTransform></Polygon>
+    <Canvas.Triggers><EventTrigger RoutedEvent="FrameworkElement.Loaded"><BeginStoryboard><Storyboard><DoubleAnimationUsingKeyFrames Storyboard.TargetName="HeroName" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.X)"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="360"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.100" Value="360"/><EasingDoubleKeyFrame KeyTime="0:0:0.550" Value="0"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="HeroName" Storyboard.TargetProperty="Opacity"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.100" Value="0"/><EasingDoubleKeyFrame KeyTime="0:0:0.300" Value="1"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="HeroShadow" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.X)"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="420"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.170" Value="420"/><EasingDoubleKeyFrame KeyTime="0:0:0.620" Value="0"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="HeroShadow" Storyboard.TargetProperty="Opacity"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.170" Value="0"/><EasingDoubleKeyFrame KeyTime="0:0:0.370" Value="1"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="Ribbon" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.320" Value="0"/><EasingDoubleKeyFrame KeyTime="0:0:0.670" Value="1"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="Sweep" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="100"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.050" Value="100"/><EasingDoubleKeyFrame KeyTime="0:0:0.900" Value="1100"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="HomeRows" Storyboard.TargetProperty="Opacity"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.250" Value="0"/><EasingDoubleKeyFrame KeyTime="0:0:0.600" Value="1"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="HomeRows" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="16"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.250" Value="16"/><EasingDoubleKeyFrame KeyTime="0:0:0.650" Value="0"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="Dock" Storyboard.TargetProperty="Opacity"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="0"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.360" Value="0"/><EasingDoubleKeyFrame KeyTime="0:0:0.710" Value="1"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimationUsingKeyFrames Storyboard.TargetName="Dock" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"><DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="20"/><DiscreteDoubleKeyFrame KeyTime="0:0:0.360" Value="20"/><EasingDoubleKeyFrame KeyTime="0:0:0.760" Value="0"><EasingDoubleKeyFrame.EasingFunction><CubicEase EasingMode="EaseOut"/></EasingDoubleKeyFrame.EasingFunction></EasingDoubleKeyFrame></DoubleAnimationUsingKeyFrames><DoubleAnimation Storyboard.TargetName="Ripple1" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.94" To="1.08" Duration="0:0:3.2" BeginTime="0:0:0.0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Ripple1" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.94" To="1.08" Duration="0:0:3.2" BeginTime="0:0:0.0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Ripple2" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.94" To="1.08" Duration="0:0:3.2" BeginTime="0:0:0.45" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Ripple2" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.94" To="1.08" Duration="0:0:3.2" BeginTime="0:0:0.45" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Ripple3" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" From="0.94" To="1.08" Duration="0:0:3.2" BeginTime="0:0:0.9" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Ripple3" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.94" To="1.08" Duration="0:0:3.2" BeginTime="0:0:0.9" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Wave1" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="0" To="120" Duration="0:0:7" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="False" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Wave2" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="120" To="0" Duration="0:0:11" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="False" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat0" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.42" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat1" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.69" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat2" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.51" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat3" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.78" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat4" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.6" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat5" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.42" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat6" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.69" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat7" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.51" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Beat8" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" From="0.35" To="1" Duration="0:0:0.78" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Gem0" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-5" To="7" Duration="0:0:2.2" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Gem1" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-5" To="7" Duration="0:0:2.7" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Gem2" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-5" To="7" Duration="0:0:3.2" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/><DoubleAnimation Storyboard.TargetName="Gem3" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="-5" To="7" Duration="0:0:3.7" BeginTime="0:0:0" RepeatBehavior="Forever" AutoReverse="True" Timeline.DesiredFrameRate="30"/></Storyboard></BeginStoryboard></EventTrigger></Canvas.Triggers>
    </Canvas>
-   <Grid Grid.Row="2" Margin="32,4,32,4">
+   <Grid Name="HomeRows" Grid.Row="2" Margin="32,4,32,4">
+    <Grid.RenderTransform><TranslateTransform/></Grid.RenderTransform>
     <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="1"/><RowDefinition/></Grid.RowDefinitions>
     <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition Width="100"/><ColumnDefinition/><ColumnDefinition Width="237"/></Grid.ColumnDefinitions>
-    <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" Foreground="#C52557" FontSize="20" VerticalAlignment="Center"/>
+    <TextBlock Text="&#xE7FC;" FontFamily="Segoe MDL2 Assets" Foreground="#C81F5B" FontSize="20" VerticalAlignment="Center"/>
     <TextBlock Text="游戏位置" Grid.Column="1" FontFamily="Microsoft YaHei UI" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
     <StackPanel Grid.Column="2" Margin="0,0,14,0" VerticalAlignment="Center">
-     <TextBlock Name="PathText" Foreground="#40374C" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13.5" TextTrimming="CharacterEllipsis" ToolTipService.ShowDuration="20000"/>
+     <TextBlock Name="PathText" Foreground="#3A1224" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13.5" TextTrimming="CharacterEllipsis" ToolTipService.ShowDuration="20000"/>
      <TextBlock Name="PathHint" Margin="0,4,0,0" Foreground="{StaticResource Muted}" FontSize="12" TextTrimming="CharacterEllipsis"/>
     </StackPanel>
     <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right">
-     <Button Name="Detect" Style="{StaticResource Line}" Margin="0,0,10,0" Background="#FFF3F7" Foreground="#C42557" BorderBrush="#F8D7E3" ToolTip="重新查找本机 Steam 游戏库中的女神异闻录 3 Reload" AutomationProperties.Name="自动检测游戏位置">
+     <Button Name="Detect" Style="{StaticResource Line}" Margin="0,0,10,0" Background="#FFE3EC" Foreground="#C81F5B" BorderBrush="#F4CBD8" ToolTip="重新查找本机 Steam 游戏库中的女神异闻录 3 Reload" AutomationProperties.Name="自动检测游戏位置">
       <StackPanel Orientation="Horizontal">
        <Path Data="M7,1 A6,6 0 1 1 6.99,1 M11.4,11.4 L16,16" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.55" StrokeEndLineCap="Round" VerticalAlignment="Center" Margin="0,0,8,0"/>
        <TextBlock Name="DetectLabel" Text="自动检测"/>
       </StackPanel>
      </Button>
-     <Button Name="Browse" Style="{StaticResource Line}" ToolTip="手动选择游戏目录中的 P3R.exe"><StackPanel Orientation="Horizontal"><Path Data="M1,3 L6,3 8,5 15,5 15,14 1,14 Z M1,7 L15,7" Stroke="#483E51" StrokeLineJoin="Round" StrokeThickness="1.2" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="手动选择"/></StackPanel></Button>
+     <Button Name="Browse" Style="{StaticResource Line}" ToolTip="手动选择游戏目录中的 P3R.exe"><StackPanel Orientation="Horizontal"><Path Data="M1,3 L6,3 8,5 15,5 15,14 1,14 Z M1,7 L15,7" Stroke="#5A2A3D" StrokeLineJoin="Round" StrokeThickness="1.2" VerticalAlignment="Center" Margin="0,0,8,0"/><TextBlock Text="手动选择"/></StackPanel></Button>
     </StackPanel>
-    <Rectangle Grid.Row="1" Grid.ColumnSpan="4" Fill="#EEEAF1"/>
-    <TextBlock Text="&#xE7B8;" FontFamily="Segoe MDL2 Assets" Foreground="#C52557" FontSize="20" Grid.Row="2" VerticalAlignment="Center"/>
+    <Rectangle Grid.Row="1" Grid.ColumnSpan="4" Fill="#FADDE6"/>
+    <TextBlock Text="&#xE7B8;" FontFamily="Segoe MDL2 Assets" Foreground="#C81F5B" FontSize="20" Grid.Row="2" VerticalAlignment="Center"/>
     <TextBlock Text="MOD 版本" FontSize="15" Grid.Row="2" Grid.Column="1" FontWeight="Bold" VerticalAlignment="Center"/>
     <StackPanel Grid.Row="2" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
      <TextBlock Name="Version" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
-     <Border Margin="12,0,0,0" CornerRadius="5" Background="#F9E9EF" Padding="8,3"><TextBlock Name="Tag" Foreground="#BB2452" FontSize="12"/></Border>
+     <Border Margin="12,0,0,0" CornerRadius="5" Background="#FFE3EC" Padding="8,3"><TextBlock Name="Tag" Foreground="#C81F5B" FontSize="12"/></Border>
     </StackPanel>
     <Button Name="Check" Grid.Row="2" Grid.Column="3" Style="{StaticResource Line}" HorizontalAlignment="Right"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" Margin="0,2,8,0"/><TextBlock Name="CheckLabel" Text="检查更新"/></StackPanel></Button>
    </Grid>
-   <Border Grid.Row="3" Background="#F8F6F9" BorderBrush="#F0ECF1" BorderThickness="0,1,0,0" CornerRadius="0,0,15,15">
+   <Border Name="Dock" Grid.Row="3" Background="#FFE9F0" BorderBrush="#F0447A" BorderThickness="0,2,0,0" CornerRadius="0,0,15,15">
+    <Border.RenderTransform><TranslateTransform/></Border.RenderTransform>
     <Grid Margin="32,0">
      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="136"/><ColumnDefinition Width="14"/><ColumnDefinition Width="202"/></Grid.ColumnDefinitions>
      <StackPanel VerticalAlignment="Center" Margin="0,0,18,0">
@@ -202,7 +278,7 @@
       <TextBlock Name="Sub" Margin="21,6,0,0" Foreground="{StaticResource Muted}" FontSize="13" TextTrimming="CharacterEllipsis"/>
       <ProgressBar Name="Progress" Visibility="Collapsed" Background="#E5DFEA" BorderThickness="0" Height="4" Foreground="{StaticResource Pink}" Margin="21,12,0,0"/>
      </StackPanel>
-     <Button Name="Original" Padding="7,5" Grid.Column="1" Height="56" Background="White" BorderBrush="#DAD4DF" FontSize="16"
+     <Button Name="Original" Padding="7,5" Grid.Column="1" Height="56" Background="White" BorderBrush="#F4CBD8" FontSize="16"
              ToolTip="通过 Steam 启动游戏，跳过 FeMC。自行安装的其他 MOD 仍可能生效。" AutomationProperties.Name="启动 Steam 原版">
       <StackPanel Orientation="Horizontal">
        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7FC;" VerticalAlignment="Center" FontSize="19" Margin="0,1,9,0"/>
@@ -210,12 +286,14 @@
       </StackPanel>
      </Button>
      <Button Name="Play" Grid.Column="3" Height="56" Style="{StaticResource Hot}" FontSize="19" IsDefault="True">
-      <StackPanel Orientation="Horizontal"><Path Name="Arrow" Data="M 2,1 L 17,10 2,19 Z" Fill="White" VerticalAlignment="Center" Margin="0,0,12,0"/><TextBlock Name="PlayLabel" Text="启动 FeMC"/></StackPanel>
+      <StackPanel Orientation="Horizontal"><Path Name="Arrow" Data="M 2,1 L 17,10 2,19 Z" Fill="White" VerticalAlignment="Center" Margin="0,0,12,0"><Path.RenderTransform><TranslateTransform/></Path.RenderTransform>
+       <Path.Triggers><EventTrigger RoutedEvent="FrameworkElement.Loaded"><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" From="0" To="4" Duration="0:0:0.6" AutoReverse="True" RepeatBehavior="Forever" Timeline.DesiredFrameRate="30"/></Storyboard></BeginStoryboard></EventTrigger></Path.Triggers>
+      </Path><TextBlock Name="PlayLabel" Text="启动 FeMC"/></StackPanel>
      </Button>
     </Grid>
    </Border>
   </Grid>
-  <Border Name="ModPanel" Background="White" Visibility="Collapsed" CornerRadius="15">
+  <Border Name="ModPanel" Style="{StaticResource PageSlide}" Background="White" Visibility="Collapsed" CornerRadius="15">
    <Border.Resources>
     <DataTemplate x:Key="ArtItem">
      <StackPanel Orientation="Horizontal">
@@ -230,11 +308,11 @@
      <Setter Property="Template">
       <Setter.Value>
        <ControlTemplate TargetType="CheckBox">
-        <Border Name="Track" Background="#C6C0CE" Width="42" Height="23" CornerRadius="12" Padding="3">
-         <Ellipse Name="Dot" Fill="White" Width="17" Height="17" HorizontalAlignment="Left"/>
+        <Border Name="Track" Background="#DCC0CA" Width="42" Height="23" CornerRadius="12" Padding="3">
+         <Ellipse Name="Dot" Fill="White" Width="17" Height="17" HorizontalAlignment="Left"><Ellipse.RenderTransform><TranslateTransform/></Ellipse.RenderTransform></Ellipse>
         </Border>
         <ControlTemplate.Triggers>
-         <Trigger Property="IsChecked" Value="True"><Setter TargetName="Dot" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="Track" Property="Background" Value="#E82E65"/></Trigger>
+         <Trigger Property="IsChecked" Value="True"><Setter TargetName="Track" Property="Background" Value="#F0447A"/><Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="19" Duration="0:0:0.16"/></Storyboard></BeginStoryboard></Trigger.EnterActions><Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Dot" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.X)" To="0" Duration="0:0:0.16"/></Storyboard></BeginStoryboard></Trigger.ExitActions></Trigger>
          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Track" Property="Opacity" Value=".8"/></Trigger>
         </ControlTemplate.Triggers>
        </ControlTemplate>
@@ -242,19 +320,19 @@
      </Setter>
     </Style>
    </Border.Resources>
-   <Grid>
+   <Grid ClipToBounds="True">
     <Grid.RowDefinitions><RowDefinition Height="62"/><RowDefinition/><RowDefinition Height="66"/></Grid.RowDefinitions>
-    <Border BorderThickness="0,0,0,1" BorderBrush="#F0ECF1" CornerRadius="15,15,0,0">
+    <Border BorderThickness="0,0,0,1" BorderBrush="#FADDE6" CornerRadius="15,15,0,0">
      <Grid Name="ModHeader" Background="Transparent" Margin="14,0">
       <StackPanel Orientation="Horizontal">
        <Button Name="ModBack" Style="{StaticResource Small}" ToolTip="返回启动器" Content="&#xE72B;" AutomationProperties.Name="返回启动器"/>
        <TextBlock Text="MOD 选项" FontSize="19" FontWeight="Bold" VerticalAlignment="Center" Margin="8,0"/>
       </StackPanel>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-       <Border Width="280" Height="35" Background="#F7F5F9" CornerRadius="8" Margin="0,0,13,0">
+       <Border Width="280" Height="35" Background="#FFF4F7" CornerRadius="8" Margin="0,0,13,0">
         <Grid>
-         <TextBlock Text="&#xE721;" Foreground="#796E88" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="12,0,0,0"/>
-         <TextBlock Name="SearchHint" Text="搜索 MOD、选项或作者" FontSize="13" Margin="36,0,30,0" VerticalAlignment="Center" Foreground="#82778D" IsHitTestVisible="False"/>
+         <TextBlock Text="&#xE721;" Foreground="#8A5A6C" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="12,0,0,0"/>
+         <TextBlock Name="SearchHint" Text="搜索 MOD、选项或作者" FontSize="13" Margin="36,0,30,0" VerticalAlignment="Center" Foreground="#8A5A6C" IsHitTestVisible="False"/>
          <TextBox Name="ModSearch" FontSize="13" Padding="0" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" Margin="34,1,33,1" MaxLength="110" AutomationProperties.Name="搜索 MOD 选项"/>
          <Button Name="ClearSearch" Style="{StaticResource Small}" HorizontalAlignment="Right" Visibility="Collapsed" FontSize="11" Content="&#xE8BB;" ToolTip="清空搜索"/>
         </Grid>
@@ -266,21 +344,28 @@
     </Border>
     <Grid Grid.Row="1">
      <Grid.ColumnDefinitions><ColumnDefinition Width="214"/><ColumnDefinition/></Grid.ColumnDefinitions>
-     <Border Background="#FAF8FB" BorderThickness="0,0,1,0" BorderBrush="#F0ECF1" Padding="10,0,0,0">
+     <Border Background="#FFF4F7" BorderThickness="0,0,1,0" BorderBrush="#FADDE6" Padding="10,0,0,0">
       <DockPanel>
-       <TextBlock Name="ModCount" DockPanel.Dock="Top" Foreground="#776C81" FontSize="12" Margin="12,16,0,10"/>
+       <TextBlock Name="ModCount" DockPanel.Dock="Top" Foreground="#8A5A6C" FontSize="12" Margin="12,16,0,10"/>
        <ListBox Name="ModList" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch">
         <ListBox.ItemContainerStyle>
          <Style TargetType="ListBoxItem">
           <Setter Property="Template">
            <Setter.Value>
             <ControlTemplate TargetType="ListBoxItem">
-             <Border Name="Tab" CornerRadius="7" Margin="0,1,6,1" Padding="10,0" Height="37" Background="Transparent" Cursor="Hand">
-              <ContentPresenter VerticalAlignment="Center"/>
-             </Border>
+             <Grid Margin="0,1,6,1" Height="37" Background="Transparent" Cursor="Hand">
+              <Border Name="Tab" CornerRadius="3" Background="Transparent"/>
+              <Rectangle Name="Mark2" Width="5" Margin="1,6,0,6" HorizontalAlignment="Left" Fill="#F0447A" Opacity="0">
+               <Rectangle.RenderTransform><TransformGroup><SkewTransform AngleX="-14"/><TranslateTransform X="-8"/></TransformGroup></Rectangle.RenderTransform>
+              </Rectangle>
+              <ContentPresenter Margin="12,0,10,0" VerticalAlignment="Center"/>
+             </Grid>
              <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="#F1EDF5"/></Trigger>
-              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Tab" Property="Background" Value="#FCE3ED"/><Setter Property="Foreground" Value="#B31C50"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="#FFE6EE"/></Trigger>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Tab" Property="Background" Value="#FFD3E0"/><Setter Property="Foreground" Value="#B81650"/><Setter Property="FontWeight" Value="SemiBold"/>
+               <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Mark2" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12"/><DoubleAnimation Storyboard.TargetName="Mark2" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[1].(TranslateTransform.X)" From="-8" To="2" Duration="0:0:0.22"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+               <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Mark2" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.1"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+              </Trigger>
              </ControlTemplate.Triggers>
             </ControlTemplate>
            </Setter.Value>
@@ -292,11 +377,11 @@
      </Border>
      <Grid Grid.Column="1" Margin="22,0,10,0">
       <Grid.RowDefinitions><RowDefinition Height="75"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-      <Border BorderBrush="#EEEAF1" BorderThickness="0,0,0,1" Margin="0,0,12,0">
+      <Border BorderBrush="#FADDE6" BorderThickness="0,0,0,1" Margin="0,0,12,0">
        <Grid>
         <StackPanel VerticalAlignment="Center" Margin="0,0,217,0">
          <TextBlock Name="CurrentMod" FontSize="18" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
-         <TextBlock Name="CurrentDesc" FontSize="12" Foreground="#7D7388" Margin="0,5,0,0" TextTrimming="CharacterEllipsis"/>
+         <TextBlock Name="CurrentDesc" FontSize="12" Foreground="#8A5A6C" Margin="0,5,0,0" TextTrimming="CharacterEllipsis"/>
         </StackPanel>
         <ComboBox Name="ModGroup" Style="{StaticResource OptionChoice}" HorizontalAlignment="Right" Width="211" VerticalAlignment="Center" AutomationProperties.Name="选项分类"/>
        </Grid>
@@ -306,45 +391,50 @@
       </ScrollViewer>
       <StackPanel Name="NoOptions" Grid.Row="1" VerticalAlignment="Center" Margin="35,0,35,20">
        <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="27" HorizontalAlignment="Center" Foreground="#BB7195"/>
-       <TextBlock Name="EmptyReason" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#65596F" Margin="0,15,0,0" LineHeight="24"/>
+       <TextBlock Name="EmptyReason" TextAlignment="Center" TextWrapping="Wrap" FontSize="14" Foreground="#8A5A6C" Margin="0,15,0,0" LineHeight="24"/>
       </StackPanel>
       <StackPanel Name="Pages" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,2">
        <Button Name="PagePrev" Content="上一页" Padding="10,3" FontSize="12"/>
-       <TextBlock Name="PageNumber" FontSize="12" VerticalAlignment="Center" Margin="8,0" Foreground="#796E85"/>
+       <TextBlock Name="PageNumber" FontSize="12" VerticalAlignment="Center" Margin="8,0" Foreground="#8A5A6C"/>
        <Button Name="PageNext" Content="下一页" Padding="10,3" FontSize="12"/>
       </StackPanel>
      </Grid>
     </Grid>
-    <Border Grid.Row="2" BorderBrush="#F0ECF1" BorderThickness="0,1,0,0" Padding="19,0">
+    <Border Grid.Row="2" BorderBrush="#FADDE6" BorderThickness="0,1,0,0" Padding="19,0">
      <Grid>
       <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
-       <Button Name="ResetGroup" Content="恢复本组默认" ToolTip="仅重置当前分类中的选项，点击保存后生效" FontSize="13" Height="36" BorderBrush="#E4DFE7"/>
-       <Button Name="UndoAll" Content="撤销更改" Foreground="#695D73" Height="36" FontSize="13" Margin="5,0,0,0"/>
+       <Button Name="ResetGroup" Content="恢复本组默认" ToolTip="仅重置当前分类中的选项，点击保存后生效" FontSize="13" Height="36" BorderBrush="#F4CBD8"/>
+       <Button Name="UndoAll" Content="撤销更改" Foreground="#8A5A6C" Height="36" FontSize="13" Margin="5,0,0,0"/>
       </StackPanel>
-      <TextBlock Name="ModHint" TextTrimming="CharacterEllipsis" FontSize="12.5" Foreground="#766B80" TextAlignment="Right" VerticalAlignment="Center" Margin="224,0,154,0"/>
+      <TextBlock Name="ModHint" TextTrimming="CharacterEllipsis" FontSize="12.5" Foreground="#8A5A6C" TextAlignment="Right" VerticalAlignment="Center" Margin="224,0,154,0"/>
       <Button Name="SaveOptions" Content="保存设置" Style="{StaticResource Hot}" HorizontalAlignment="Right" Width="134" Height="40"/>
      </Grid>
     </Border>
+   <Canvas Grid.RowSpan="3" IsHitTestVisible="False" Style="{StaticResource Wipe}">
+     <Polygon Points="-420,0 -80,0 -260,548 -600,548" Fill="#F0447A"/>
+     <Polygon Points="-70,0 -24,0 -204,548 -250,548" Fill="#FF9DBB"/>
+     <Polygon Points="-500,0 -440,0 -620,548 -680,548" Fill="#3B0B23"/>
+    </Canvas>
    </Grid>
   </Border>
-  <Border Name="GalleryPanel" Background="#9F20162D" Visibility="Collapsed" CornerRadius="15">
+  <Border Name="GalleryPanel" Style="{StaticResource FadeIn}" Background="#A6370A1F" Visibility="Collapsed" CornerRadius="15">
    <Border Background="White" Width="782" Height="492" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="16" Padding="23,15,23,17" KeyboardNavigation.TabNavigation="Cycle">
     <Grid>
      <Grid.RowDefinitions><RowDefinition Height="51"/><RowDefinition/><RowDefinition Height="62"/></Grid.RowDefinitions>
      <Grid.ColumnDefinitions><ColumnDefinition Width="343"/><ColumnDefinition Width="20"/><ColumnDefinition/></Grid.ColumnDefinitions>
      <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="1,0,0,10">
       <TextBlock Name="GalleryTitle" FontSize="20" VerticalAlignment="Center" FontWeight="Bold"/>
-      <Border Background="#FBE7EE" Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center" CornerRadius="6">
-       <TextBlock Name="GalleryCount" FontSize="12" Foreground="#C72056"/>
+      <Border Background="#FFE3EC" Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center" CornerRadius="6">
+       <TextBlock Name="GalleryCount" FontSize="12" Foreground="#C81F5B"/>
       </Border>
      </StackPanel>
      <Grid Grid.Column="2" Margin="0,0,0,10">
-      <Button Name="GalleryAlternate" HorizontalAlignment="Left" Foreground="#C72056" Height="32" Padding="6,0" FontSize="13" Visibility="Collapsed"/>
+      <Button Name="GalleryAlternate" HorizontalAlignment="Left" Foreground="#C81F5B" Height="32" Padding="6,0" FontSize="13" Visibility="Collapsed"/>
       <Button Name="GalleryClose" Style="{StaticResource Small}" HorizontalAlignment="Right" Content="&#xE8BB;" ToolTip="取消预览" AutomationProperties.Name="取消预览"/>
-      <Border Name="GalleryFind" Background="#F6F4F8" Width="192" Height="32" CornerRadius="7" HorizontalAlignment="Right" Margin="0,0,48,0">
+      <Border Name="GalleryFind" Background="#FFF4F7" Width="192" Height="32" CornerRadius="7" HorizontalAlignment="Right" Margin="0,0,48,0">
        <Grid>
-        <TextBlock Text="&#xE721;" VerticalAlignment="Center" Margin="10,0" FontSize="13" Foreground="#786F82" FontFamily="Segoe MDL2 Assets"/>
-        <TextBlock Name="GallerySearchHint" Text="搜索作者或名称" IsHitTestVisible="False" FontSize="12.5" VerticalAlignment="Center" Foreground="#82778D" Margin="31,0,18,0"/>
+        <TextBlock Text="&#xE721;" VerticalAlignment="Center" Margin="10,0" FontSize="13" Foreground="#8A5A6C" FontFamily="Segoe MDL2 Assets"/>
+        <TextBlock Name="GallerySearchHint" Text="搜索作者或名称" IsHitTestVisible="False" FontSize="12.5" VerticalAlignment="Center" Foreground="#8A5A6C" Margin="31,0,18,0"/>
         <TextBox Name="GallerySearch" Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center" Margin="29,0,28,0" MaxLength="60" FontSize="13" AutomationProperties.Name="搜索画廊"/>
         <Button Name="GalleryClear" Style="{StaticResource Small}" Width="29" FontSize="10" Content="&#xE8BB;" HorizontalAlignment="Right" Visibility="Collapsed" ToolTip="清空"/>
        </Grid>
@@ -354,8 +444,8 @@
       <Grid>
        <Border Name="ArtPattern" CornerRadius="12" Background="{StaticResource Dots}" Opacity=".38"/>
        <Image Name="ArtFull" Stretch="Uniform" Margin="9" RenderOptions.BitmapScalingMode="HighQuality"/>
-       <Button Name="ZoomIn" Style="{StaticResource Small}" Content="&#xE8A3;" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="28" Height="27" Margin="7" Foreground="#A4214B" Background="#EFFFFFFF" FontSize="13" ToolTip="查看大图" AutomationProperties.Name="查看大图"/>
-       <TextBlock Name="ArtFallback" Visibility="Collapsed" Foreground="#806E85" Text="暂时没有这款的预览图" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+       <Button Name="ZoomIn" Style="{StaticResource Small}" Content="&#xE8A3;" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="28" Height="27" Margin="7" Foreground="#B81650" Background="#EFFFFFFF" FontSize="13" ToolTip="查看大图" AutomationProperties.Name="查看大图"/>
+       <TextBlock Name="ArtFallback" Visibility="Collapsed" Foreground="#8A5A6C" Text="暂时没有这款的预览图" HorizontalAlignment="Center" VerticalAlignment="Center"/>
       </Grid>
      </Border>
      <Grid Grid.Row="1" Grid.Column="2">
@@ -365,48 +455,48 @@
       <StackPanel Name="SoloDetails" Visibility="Collapsed" VerticalAlignment="Center" Margin="18,0,28,20">
        <TextBlock Text="Adrien" FontSize="24" FontWeight="Bold"/>
        <TextBlock Name="SoloStatus" Margin="0,9,0,20" FontSize="13"/>
-       <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="24" Foreground="#635B70" Text="启用后，望月绫时的正面对话会使用这张立绘。原版立绘未随 MOD 提供。"/>
-       <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Margin="0,14,0,0" Foreground="#7A6F84" Text="可在人物外观列表中随时关闭此选项。"/>
+       <TextBlock TextWrapping="Wrap" FontSize="14" LineHeight="24" Foreground="#8A5A6C" Text="启用后，望月绫时的正面对话会使用这张立绘。原版立绘未随 MOD 提供。"/>
+       <TextBlock TextWrapping="Wrap" FontSize="13" LineHeight="22" Margin="0,14,0,0" Foreground="#8A5A6C" Text="可在人物外观列表中随时关闭此选项。"/>
       </StackPanel>
-      <TextBlock Name="GalleryEmpty" Visibility="Collapsed" Text="没有匹配的款式，换个关键词试试。" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#756979"/>
+      <TextBlock Name="GalleryEmpty" Visibility="Collapsed" Text="没有匹配的款式，换个关键词试试。" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#8A5A6C"/>
      </Grid>
      <Grid Grid.Row="2" Margin="0,13,0,0">
-      <Button Name="GalleryPrev" Style="{StaticResource Small}" Content="&#xE76B;" HorizontalAlignment="Left" AutomationProperties.Name="上一款" ToolTip="上一款（←）" BorderBrush="#ECE5ED"/>
-      <Button Name="GalleryNext" Style="{StaticResource Small}" Content="&#xE76C;" HorizontalAlignment="Right" AutomationProperties.Name="下一款" ToolTip="下一款（→）" BorderBrush="#ECE5ED"/>
+      <Button Name="GalleryPrev" Style="{StaticResource Small}" Content="&#xE76B;" HorizontalAlignment="Left" AutomationProperties.Name="上一款" ToolTip="上一款（←）" BorderBrush="#F4CBD8"/>
+      <Button Name="GalleryNext" Style="{StaticResource Small}" Content="&#xE76C;" HorizontalAlignment="Right" AutomationProperties.Name="下一款" ToolTip="下一款（→）" BorderBrush="#F4CBD8"/>
       <StackPanel Margin="40,0" VerticalAlignment="Center">
        <TextBlock Name="GalleryCaption" TextAlignment="Center" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-       <TextBlock Name="GalleryPosition" TextAlignment="Center" Foreground="#796D84" Margin="0,3,0,0" FontSize="12"/>
+       <TextBlock Name="GalleryPosition" TextAlignment="Center" Foreground="#8A5A6C" Margin="0,3,0,0" FontSize="12"/>
       </StackPanel>
      </Grid>
      <Grid Grid.Column="2" Grid.Row="2" Margin="5,13,5,0">
-      <TextBlock Name="GalleryNote" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" LineHeight="18" Foreground="#74697D" Margin="0,0,141,0" Text="选用后，点击「保存设置」生效。"/>
+      <TextBlock Name="GalleryNote" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" LineHeight="18" Foreground="#8A5A6C" Margin="0,0,141,0" Text="选用后，点击「保存设置」生效。"/>
       <Button Name="GalleryChoose" Style="{StaticResource Hot}" Width="125" Height="41" Content="选用这款" HorizontalAlignment="Right"/>
      </Grid>
     </Grid>
    </Border>
   </Border>
-  <Border Name="ArtZoom" Background="#D923182B" Visibility="Collapsed" CornerRadius="15">
+  <Border Name="ArtZoom" Style="{StaticResource FadeIn}" Background="#E62C0719" Visibility="Collapsed" CornerRadius="15">
    <Border Name="ZoomBackdrop" CornerRadius="14" Margin="14,12" Cursor="Hand" ToolTip="点击返回画廊" KeyboardNavigation.TabNavigation="Cycle">
     <Grid>
      <Image Name="ZoomPicture" Margin="10,8,10,41" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
      <Button Name="ZoomClose" Style="{StaticResource Small}" Content="&#xE8BB;" VerticalAlignment="Top" HorizontalAlignment="Right" Background="#F5FFFFFF" Margin="13" ToolTip="返回画廊" AutomationProperties.Name="返回画廊"/>
-     <Border Background="#D426182D" VerticalAlignment="Bottom" Padding="12,6" CornerRadius="8" HorizontalAlignment="Center" Margin="0,0,0,7">
+     <Border Background="#D43B0B23" VerticalAlignment="Bottom" Padding="12,6" CornerRadius="8" HorizontalAlignment="Center" Margin="0,0,0,7">
       <TextBlock Foreground="White" Name="ZoomLabel" FontSize="13" TextTrimming="CharacterEllipsis"/>
      </Border>
     </Grid>
    </Border>
   </Border>
-  <Border Name="Shade" Visibility="Collapsed" Background="#91221730" CornerRadius="15">
-   <Border Name="Card" Background="White" HorizontalAlignment="Center" VerticalAlignment="Center" Width="486" Padding="27,24" CornerRadius="16">
+  <Border Name="Shade" Style="{StaticResource FadeIn}" Visibility="Collapsed" Background="#99370A1F" CornerRadius="15">
+   <Border Name="Card" Style="{StaticResource CardPop}" Background="White" HorizontalAlignment="Center" VerticalAlignment="Center" Width="486" Padding="27,24" CornerRadius="16">
     <StackPanel>
      <Grid>
       <TextBlock Name="Heading" FontSize="21" FontWeight="Bold" VerticalAlignment="Center"/>
       <Button Name="Dismiss" Style="{StaticResource Small}" HorizontalAlignment="Right" Content="&#xE8BB;" ToolTip="关闭"/>
      </Grid>
-     <TextBlock Name="Summary" TextWrapping="Wrap" FontSize="14" Foreground="#C8295A" Margin="0,13,0,12"/>
-     <Border Name="NoteBox" Background="#F9F7FA" CornerRadius="8" Padding="14,12">
+     <TextBlock Name="Summary" TextWrapping="Wrap" FontSize="14" Foreground="#C81F5B" Margin="0,13,0,12"/>
+     <Border Name="NoteBox" Background="#FFF4F7" CornerRadius="8" Padding="14,12">
       <ScrollViewer Name="Scroller" MaxHeight="175" VerticalScrollBarVisibility="Auto">
-       <TextBlock Name="Note" Foreground="#50485A" TextWrapping="Wrap" FontSize="14" LineHeight="22"/>
+       <TextBlock Name="Note" Foreground="#5A2A3D" TextWrapping="Wrap" FontSize="14" LineHeight="22"/>
       </ScrollViewer>
      </Border>
      <StackPanel Name="AboutPanel" Visibility="Collapsed" Margin="0,16,0,0">
@@ -414,24 +504,24 @@
        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
         <Image Source="{Binding Source, ElementName=Mark}" Width="32" Height="32" RenderOptions.BitmapScalingMode="HighQuality"/>
         <TextBlock Text="{Binding Text, ElementName=AppName}" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,10,0"/>
-        <TextBlock Name="AboutVersion" FontSize="13" Foreground="#756E80" VerticalAlignment="Center"/>
+        <TextBlock Name="AboutVersion" FontSize="13" Foreground="#8A5A6C" VerticalAlignment="Center"/>
        </StackPanel>
        <Border Background="#E2F7EF" CornerRadius="6" Padding="10,4" HorizontalAlignment="Right" VerticalAlignment="Center">
         <TextBlock Name="FreeLabel" Text="免费资源" Foreground="#10765A" FontWeight="SemiBold" FontSize="13"/>
        </Border>
       </Grid>
-      <Border Background="#FFF0F4" CornerRadius="10" Margin="0,18,0,14" Padding="0,17">
-       <TextBlock Name="NoResale" Text="禁止倒卖！禁止倒卖！禁止倒卖！" Foreground="#C51D51" FontSize="23" FontWeight="Bold" FontFamily="Microsoft YaHei UI" HorizontalAlignment="Center"/>
+      <Border Background="#FFE3EC" CornerRadius="10" Margin="0,18,0,14" Padding="0,17">
+       <TextBlock Name="NoResale" Text="禁止倒卖！禁止倒卖！禁止倒卖！" Foreground="#B81650" FontSize="23" FontWeight="Bold" FontFamily="Microsoft YaHei UI" HorizontalAlignment="Center"/>
       </Border>
       <TextBlock Name="Creator" Text="启动器制作：铃晰" FontSize="15" Margin="3,6,0,12"/>
       <Grid>
        <TextBlock Name="Contact" FontSize="15" Margin="3,0,0,0" VerticalAlignment="Center"/>
-       <Button Name="CopyMail" HorizontalAlignment="Right" Height="34" MinWidth="90" Content="复制邮箱" FontSize="13" Foreground="#BC2453" BorderBrush="#F0CFDB" ToolTip="复制反馈邮箱地址"/>
+       <Button Name="CopyMail" HorizontalAlignment="Right" Height="34" MinWidth="90" Content="复制邮箱" FontSize="13" Foreground="#C81F5B" BorderBrush="#F4CBD8" ToolTip="复制反馈邮箱地址"/>
       </Grid>
      </StackPanel>
      <StackPanel Name="UpdatePanel" Visibility="Collapsed">
-      <Border Background="#F8F5F8" Padding="10,7,27,7" CornerRadius="6">
-       <Grid TextBlock.FontSize="12" TextBlock.Foreground="#776D81">
+      <Border Background="#FFF4F7" Padding="10,7,27,7" CornerRadius="6">
+       <Grid TextBlock.FontSize="12" TextBlock.Foreground="#8A5A6C">
         <Grid.ColumnDefinitions>
          <ColumnDefinition/><ColumnDefinition Width="94"/><ColumnDefinition Width="85"/><ColumnDefinition Width="83"/><ColumnDefinition Width="83"/>
         </Grid.ColumnDefinitions>
@@ -446,13 +536,13 @@
        <ItemsControl Name="UpdateList" HorizontalContentAlignment="Stretch" Focusable="False">
         <ItemsControl.ItemTemplate>
          <DataTemplate>
-          <Border Padding="10,0" BorderThickness="0,0,0,1" BorderBrush="#F1EDF2" Height="40" ToolTip="{Binding Hint}" ToolTipService.InitialShowDelay="250">
+          <Border Padding="10,0" BorderThickness="0,0,0,1" BorderBrush="#FADDE6" Height="40" ToolTip="{Binding Hint}" ToolTipService.InitialShowDelay="250">
            <Grid>
             <Grid.ColumnDefinitions>
              <ColumnDefinition/><ColumnDefinition Width="94"/><ColumnDefinition Width="85"/><ColumnDefinition Width="83"/><ColumnDefinition Width="83"/>
             </Grid.ColumnDefinitions>
             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
-            <TextBlock Grid.Column="1" Text="{Binding Local}" Foreground="#645B6F" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            <TextBlock Grid.Column="1" Text="{Binding Local}" Foreground="#8A5A6C" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             <TextBlock Grid.Column="2" Text="{Binding Latest}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
             <Border Grid.Column="3" Background="{Binding Tint}" Padding="8,3" CornerRadius="5" HorizontalAlignment="Center" VerticalAlignment="Center">
              <TextBlock Text="{Binding Status}" Foreground="{Binding Ink}" FontSize="12"/>
@@ -464,28 +554,28 @@
         </ItemsControl.ItemTemplate>
        </ItemsControl>
       </ScrollViewer>
-      <TextBlock Name="UpdateTip" Foreground="#716679" FontSize="12" TextWrapping="Wrap" Margin="3,12,0,0"/>
+      <TextBlock Name="UpdateTip" Foreground="#8A5A6C" FontSize="12" TextWrapping="Wrap" Margin="3,12,0,0"/>
      </StackPanel>
      <StackPanel Name="Tools" Visibility="Collapsed" Margin="0,2,0,0">
       <UniformGrid Rows="2" Columns="2">
-       <Button Name="Repair" Margin="3" BorderBrush="#E8E2EB" Content="重新安装当前版本" Height="42"/>
-       <Button Name="Rollback" Margin="3" BorderBrush="#E8E2EB" Height="42" Content="回到上一版"/>
-       <Button Name="OpenDir" Margin="3" BorderBrush="#E8E2EB" Content="打开数据目录" Height="42"/>
-       <Button Name="Logs" Margin="3" BorderBrush="#E8E2EB" Content="查看启动日志" Height="42"/>
+       <Button Name="Repair" Margin="3" BorderBrush="#F4CBD8" Content="重新安装当前版本" Height="42"/>
+       <Button Name="Rollback" Margin="3" BorderBrush="#F4CBD8" Height="42" Content="回到上一版"/>
+       <Button Name="OpenDir" Margin="3" BorderBrush="#F4CBD8" Content="打开数据目录" Height="42"/>
+       <Button Name="Logs" Margin="3" BorderBrush="#F4CBD8" Content="查看启动日志" Height="42"/>
       </UniformGrid>
       <UniformGrid Rows="1" Columns="2">
-       <Button Name="Components" Margin="3" BorderBrush="#E8E2EB" Content="更新中心" Height="38"/>
-       <Button Name="GameLogs" Margin="3" BorderBrush="#E8E2EB" Content="查看游戏日志" Height="38"/>
+       <Button Name="Components" Margin="3" BorderBrush="#F4CBD8" Content="更新中心" Height="38"/>
+       <Button Name="GameLogs" Margin="3" BorderBrush="#F4CBD8" Content="查看游戏日志" Height="38"/>
       </UniformGrid>
       <DockPanel Margin="4,13,3,2">
-       <Button Name="ToolsAbout" DockPanel.Dock="Right" Content="关于" FontSize="13" Foreground="#BC2453" BorderBrush="#E8E2EB" Width="76" Height="34" VerticalAlignment="Center"/>
-       <TextBlock TextWrapping="Wrap" Foreground="#756E80" FontSize="12" Text="哈姆子mod启动器 2.5.0  ·  非官方作品&#x0a;MOD 与横幅来自 Femc Reloaded Team&#x0a;© ATLUS  © SEGA     /     CC BY-NC-SA 4.0"/>
+       <Button Name="ToolsAbout" DockPanel.Dock="Right" Content="关于" FontSize="13" Foreground="#C81F5B" BorderBrush="#F4CBD8" Width="76" Height="34" VerticalAlignment="Center"/>
+       <TextBlock TextWrapping="Wrap" Foreground="#8A5A6C" FontSize="12" Text="哈姆子mod启动器 2.6.0  ·  非官方作品&#x0a;MOD 与横幅来自 Femc Reloaded Team&#x0a;© ATLUS  © SEGA     /     CC BY-NC-SA 4.0"/>
       </DockPanel>
      </StackPanel>
      <DockPanel Margin="0,20,0,0">
       <Button DockPanel.Dock="Right" Name="Confirm" MinWidth="118" Height="40" Style="{StaticResource Hot}"/>
-      <CheckBox Name="AutoCheck" Visibility="Collapsed" DockPanel.Dock="Left" Content="启动时自动检查更新" Margin="3,0,0,0" FontSize="13" Foreground="#4C425B" VerticalContentAlignment="Center" VerticalAlignment="Center" Cursor="Hand" ToolTip="启动时在后台检查，组件结果缓存 1 小时。可随时重新检查。"/>
-      <Button Name="Source" HorizontalAlignment="Left" Content="项目发布页 ↗" Foreground="#6A5F74" Padding="0,5"/>
+      <CheckBox Name="AutoCheck" Visibility="Collapsed" DockPanel.Dock="Left" Content="启动时自动检查更新" Margin="3,0,0,0" FontSize="13" Foreground="#5A2A3D" VerticalContentAlignment="Center" VerticalAlignment="Center" Cursor="Hand" ToolTip="启动时在后台检查，组件结果缓存 1 小时。可随时重新检查。"/>
+      <Button Name="Source" HorizontalAlignment="Left" Content="项目发布页 ↗" Foreground="#8A5A6C" Padding="0,5"/>
      </DockPanel>
     </StackPanel>
    </Border>

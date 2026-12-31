@@ -68,7 +68,7 @@ namespace Femc {
             if(key=="KyotoEventTrue")brush.AlignmentX=AlignmentX.Left;
             brush.Freeze();
             return new Art{Id=id,Name=name,Value=value,Illustration=brush,
-                Backdrop=Paint(key=="AOAText"?"#AC224E":key=="LevelUpTrue"?"#FFC0CF":"#F9EAF1")};
+                Backdrop=Paint(key=="AOAText"?"#B81650":key=="LevelUpTrue"?"#FFC0CF":"#FFE3EC")};
         }
         Art[] ArtChoices(ModSetting f){
             if(f.Def.key=="CustomBustups")return new[]{MakeArt(f,"true","Adrien")};
@@ -98,7 +98,7 @@ namespace Femc {
             var container=new Grid();container.Children.Add(frame);
             if(off)frame.Opacity=.48;
             var marker=new Border{VerticalAlignment=VerticalAlignment.Bottom,HorizontalAlignment=HorizontalAlignment.Right,
-                Background=Paint("#AD33243F"),CornerRadius=new CornerRadius(5,0,6,0),Padding=new Thickness(4,3,4,3)};
+                Background=Paint("#AD4A0F2A"),CornerRadius=new CornerRadius(5,0,6,0),Padding=new Thickness(4,3,4,3)};
             marker.Child=new TextBlock{FontFamily=new FontFamily(off?(I18n.Code=="ja-JP"?"Yu Gothic UI":"Microsoft YaHei UI"):"Segoe MDL2 Assets"),
                 Text=off?I18n.T("已关闭"):"\uE8A3",FontSize=10,Foreground=Brushes.White};
             container.Children.Add(marker);button.Content=container;
@@ -207,9 +207,9 @@ namespace Femc {
             Btn("GalleryAlternate").Content=I18n.F("切换画面  {0} / 2",g.Alt?2:1);
             foreach(var kv in g.Buttons){
                 bool on=kv.Key==g.Index;
-                kv.Value.BorderBrush=on?Paint("#E82E65"):Brushes.Transparent;
-                kv.Value.Background=on?Paint("#FFF1F6"):Brushes.Transparent;
-                kv.Value.Foreground=on?Paint("#B91E51"):Paint("#4D425A");
+                kv.Value.BorderBrush=on?Paint("#F0447A"):Brushes.Transparent;
+                kv.Value.Background=on?Paint("#FFE3EC"):Brushes.Transparent;
+                kv.Value.Foreground=on?Paint("#B81650"):Paint("#5A2A3D");
             }
             var img=UI<Image>("ArtFull");
             var stage=UI<Border>("ArtStage");
