@@ -13,12 +13,15 @@ using System.Web.Script.Serialization;
 
 namespace Femc {
     public sealed class Package {
-        public string id, version, sha256, url;
+        public string id, version, sha256, md5, url, ext;
         public long size;
         public string[] dependencies;
         public string notes,api;
         public long pos = -1;
         public string Name { get { return id == Catalog.Mod ? "FeMC " + version : id; } }
+        public bool HasChecksum { get { return !String.IsNullOrEmpty(sha256) || !String.IsNullOrEmpty(md5); } }
+        public string CacheKey { get { return !String.IsNullOrEmpty(sha256) ? sha256 : "md5-" + md5; } }
+        public string Extension { get { return !String.IsNullOrEmpty(ext) ? ext : (url != null && url.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) ? ".zip" : ".7z"); } }
     }
     public sealed class Release {
         public string tag_name, body;
@@ -42,6 +45,7 @@ namespace Femc {
             url=Page+"/download/2.8.1/Femc_Project2.8.1.7z",notes=""
         };
         internal static readonly Package[] Deps=Json<Package[]>(Resource("dependencies"));
+        public static Package Dependency(string id){return Deps.FirstOrDefault(p=>String.Equals(p.id,id,StringComparison.OrdinalIgnoreCase));}
         public static bool Packed {get;private set;}
         static Catalog(){
             using(var s=File.OpenRead(Assembly.Location)){
@@ -58,13 +62,21 @@ namespace Femc {
         public static T Json<T>(string data){return new JavaScriptSerializer{MaxJsonLength=8*1024*1024}.Deserialize<T>(data);}
         public static string Encode(object obj){return new JavaScriptSerializer{MaxJsonLength=8*1024*1024}.Serialize(obj);}
         public static string Hex(byte[] hash){return BitConverter.ToString(hash).Replace("-","").ToLowerInvariant();}
-        public static string Hash(string path,CancellationToken token) {
-            using(var s=File.OpenRead(path))using(var h=SHA256.Create()){
+        static string Digest(string path,HashAlgorithm h,CancellationToken token) {
+            using(var s=File.OpenRead(path))using(h){
                 byte[] b=new byte[1024*256]; int n;
                 while((n=s.Read(b,0,b.Length))>0){token.ThrowIfCancellationRequested();h.TransformBlock(b,0,n,b,0);}
                 h.TransformFinalBlock(new byte[0],0,0);
                 return Hex(h.Hash);
             }
+        }
+        public static string Hash(string path,CancellationToken token) {return Digest(path,SHA256.Create(),token);}
+        public static string HashMd5(string path,CancellationToken token) {return Digest(path,MD5.Create(),token);}
+        public static bool Verified(Package p,string path,CancellationToken token) {
+            if(p==null)return false;
+            if(!String.IsNullOrEmpty(p.sha256))return String.Equals(Hash(path,token),p.sha256,StringComparison.OrdinalIgnoreCase);
+            if(!String.IsNullOrEmpty(p.md5))return String.Equals(HashMd5(path,token),p.md5,StringComparison.OrdinalIgnoreCase);
+            return false;
         }
         public static bool ValidVersion(string v){return v!=null && Regex.IsMatch(v,@"^\d{1,5}\.\d{1,5}\.\d{1,5}(\.\d{1,5})?$");}
         public static Package Parse(Release data) {
@@ -202,9 +214,10 @@ namespace Femc {
             throw new IOException(I18n.F("{0} 下载失败。请检查网络后重试。",label),last);
         }
         public void Get(Package p,string dest) {
+            if(!p.HasChecksum)throw new InvalidDataException(I18n.F("{0} 缺少校验信息，已停止下载。",p.Name));
             var part=dest+".part";
             if(File.Exists(dest)){
-                if(new FileInfo(dest).Length==p.size && Catalog.Hash(dest,token)==p.sha256)return;
+                if(new FileInfo(dest).Length==p.size && Catalog.Verified(p,dest,token))return;
                 File.Delete(dest);
             }
             if(p.pos>=0){
@@ -220,12 +233,17 @@ namespace Femc {
                     }
                 }
                 show(I18n.F("正在校验 {0}",p.Name),-1);
-                if(Catalog.Hash(dest,token)==p.sha256)return;
+                if(Catalog.Verified(p,dest,token))return;
                 File.Delete(dest);
             }
             Download(p.url,part,p.Name,p.size,p.api);
             show(I18n.F("正在校验 {0}",p.Name),-1);
-            if(Catalog.Hash(part,token)!=p.sha256){File.Delete(part);throw new InvalidDataException(I18n.F("{0} 的 SHA-256 不匹配，已丢弃下载文件。",p.Name));}
+            if(!Catalog.Verified(p,part,token)){
+                File.Delete(part);
+                throw new InvalidDataException(!String.IsNullOrEmpty(p.sha256)?
+                    I18n.F("{0} 的 SHA-256 不匹配，已丢弃下载文件。",p.Name):
+                    I18n.F("{0} 的 MD5 不匹配，已丢弃下载文件。",p.Name));
+            }
             File.Move(part,dest);
         }
     }

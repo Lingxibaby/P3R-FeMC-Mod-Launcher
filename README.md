@@ -10,7 +10,7 @@ A free, unofficial launcher for the [FeMC Reloaded Project](https://github.com/M
 
 ## English
 
-**[New in v2.6.0](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.0)** · The launcher now pairs a burgundy header with rose-pink accents. The title slides in, a highlight sweeps across **Launch FeMC** on hover, and the gallery fades into view.
+**[New in v2.6.1](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.1)** · Fixed an issue that prevented you from updating mod dependencies in the launcher.
 
 ### First launch
 
@@ -23,7 +23,7 @@ A free, unofficial launcher for the [FeMC Reloaded Project](https://github.com/M
 ### Make it yours
 
 - In **Mod settings → Appearance**, click a thumbnail to browse art and compare alternatives. Select **Use style**, then **Save**. Your choices apply on the next FeMC launch.
-- **Updates** checks FeMC, 22 dependencies and the loader. You can confirm and install a supported FeMC update in the app. Dependency and loader updates are shown for reference so the tested versions stay in place.
+- **Updates** checks FeMC, 22 dependencies and the loader. You can confirm, install and roll back supported FeMC and dependency updates in the app. Loader updates are shown for reference so the bundled core stays in place.
 - **Settings & tools** offers repair, rollback when a backup exists, and access to the logs and data folder. **Base game** starts through Steam without FeMC. Other mods installed separately may still load.
 
 ![Appearance options and artwork](docs/en-US-gallery.png)
@@ -44,7 +44,7 @@ Settings, downloads and logs live in `%LOCALAPPDATA%\FeMCLauncher`. While playin
 
 ## 简体中文
 
-**[v2.6.0 更新](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.0)** · 启动器换上酒红色顶栏和玫粉色按钮。首页标题滑入，鼠标悬停在「启动 FeMC」上时会有一道亮光扫过，打开立绘画廊时画面渐显。
+**[v2.6.1 更新](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.1)** · 修复了无法在启动器内更新 MOD 依赖的问题。
 
 ### 开始使用
 
@@ -59,7 +59,7 @@ Settings, downloads and logs live in `%LOCALAPPDATA%\FeMCLauncher`. While playin
 ### 常用功能
 
 - 打开「MOD 选项」中的「人物外观」，点击缩略图即可比较立绘。点「选用这款」后再点「保存设置」，下次启动 FeMC 时生效。
-- 「检查更新」会核对 FeMC、22 个依赖和加载核心。主 MOD 支持确认后在应用内更新。依赖和核心会提示新版本，保留已验证的兼容版本。
+- 「检查更新」会核对 FeMC、22 个依赖和加载核心。主 MOD 和依赖均支持在更新中心确认后更新，并保留备份以供回退；加载核心仅提示新版本，保留内置兼容版本。
 - 「设置与工具」可以重新安装、在有备份时回退版本、查看日志或打开数据目录。「启动原版」会跳过 FeMC，另行安装的其他 MOD 仍可能生效。
 
 ![人物外观与选项](docs/zh-CN-mods.png)

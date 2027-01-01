@@ -34,11 +34,54 @@ namespace Femc {
             var match=SteamLocator.Detect(SteamLocator.Saved(app),false);
             return match==null?null:match.Exe;
         }
+        internal static List<string> ResolveOrder(Installer app,string overrideId=null,string[] overrideDeps=null){
+            var baseOrder=Catalog.Deps.Select(d=>d.id).Where(id=>id!="p3rpc.essentials").ToList();
+            baseOrder.Insert(baseOrder.IndexOf("UnrealEssentials")+1,"p3rpc.essentials");
+            var canonical=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+            foreach(var id in baseOrder)canonical[id]=id;
+            var depsMap=new Dictionary<string,List<string>>(StringComparer.Ordinal);
+            foreach(var id in baseOrder){
+                string[] raw=null;
+                if(overrideId!=null&&String.Equals(id,overrideId,StringComparison.OrdinalIgnoreCase))raw=overrideDeps??new string[0];
+                else{
+                    try{
+                        string cfg=Path.Combine(app.Mods,id,"ModConfig.json");
+                        if(File.Exists(cfg)){
+                            var m=Catalog.Json<Manifest>(File.ReadAllText(cfg));
+                            if(String.Equals(m.ModId,id,StringComparison.OrdinalIgnoreCase))raw=m.ModDependencies??new string[0];
+                        }
+                    }catch{}
+                    if(raw==null)raw=Catalog.Dependency(id).dependencies??new string[0];
+                }
+                var list=new List<string>();
+                foreach(var d in raw){
+                    string mapped;
+                    if(String.IsNullOrEmpty(d)||!canonical.TryGetValue(d,out mapped)||mapped==id)
+                        throw new InvalidDataException(I18n.F("新版需要尚未收录的组件 {0}，已保留现有版本。",d??""));
+                    if(!list.Contains(mapped))list.Add(mapped);
+                }
+                depsMap[id]=list;
+            }
+            var pending=new List<string>(baseOrder);
+            var order=new List<string>(baseOrder.Count+1);
+            var placed=new HashSet<string>(StringComparer.Ordinal);
+            while(pending.Count>0){
+                int pick=-1;
+                for(int i=0;i<pending.Count;i++){
+                    if(depsMap[pending[i]].All(placed.Contains)){pick=i;break;}
+                }
+                if(pick<0)throw new InvalidDataException(I18n.T("组件依赖顺序冲突，已保留现有版本。"));
+                string next=pending[pick];
+                pending.RemoveAt(pick);
+                order.Add(next);
+                placed.Add(next);
+            }
+            order.Add(Catalog.Mod);
+            return order;
+        }
         public static void Configure(Installer app,string game){
             if(!Valid(game))throw new InvalidDataException(I18n.T("请选择 P3R 游戏目录下 Binaries\\Win64 中的 P3R.exe。"));
-            var order=Catalog.Deps.Select(d=>d.id).Where(id=>id!="p3rpc.essentials").ToList();
-            order.Insert(order.IndexOf("UnrealEssentials")+1,"p3rpc.essentials");
-            order.Add(Catalog.Mod);
+            var order=ResolveOrder(app);
             Installer.Write(app.AppConfig,Catalog.Encode(new{
                 AppId="p3r.exe",AppName="Persona 3 Reload",AppLocation=game,AppArguments="",WorkingDirectory=Path.GetDirectoryName(game),
                 EnabledMods=order,SortedMods=order,AutoInject=false,DontInject=false,IsMsStore=false

@@ -523,7 +523,7 @@
       <Border Background="#FFF4F7" Padding="10,7,27,7" CornerRadius="6">
        <Grid TextBlock.FontSize="12" TextBlock.Foreground="#8A5A6C">
         <Grid.ColumnDefinitions>
-         <ColumnDefinition/><ColumnDefinition Width="94"/><ColumnDefinition Width="85"/><ColumnDefinition Width="83"/><ColumnDefinition Width="83"/>
+         <ColumnDefinition/><ColumnDefinition Width="94"/><ColumnDefinition Width="85"/><ColumnDefinition Width="83"/><ColumnDefinition Width="90"/>
         </Grid.ColumnDefinitions>
         <TextBlock Text="组件名称"/>
         <TextBlock Grid.Column="1" Text="本机 / 内置" HorizontalAlignment="Center"/>
@@ -539,7 +539,7 @@
           <Border Padding="10,0" BorderThickness="0,0,0,1" BorderBrush="#FADDE6" Height="40" ToolTip="{Binding Hint}" ToolTipService.InitialShowDelay="250">
            <Grid>
             <Grid.ColumnDefinitions>
-             <ColumnDefinition/><ColumnDefinition Width="94"/><ColumnDefinition Width="85"/><ColumnDefinition Width="83"/><ColumnDefinition Width="83"/>
+             <ColumnDefinition/><ColumnDefinition Width="94"/><ColumnDefinition Width="85"/><ColumnDefinition Width="83"/><ColumnDefinition Width="90"/>
             </Grid.ColumnDefinitions>
             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
             <TextBlock Grid.Column="1" Text="{Binding Local}" Foreground="#8A5A6C" FontSize="13" VerticalAlignment="Center" HorizontalAlignment="Center"/>
@@ -569,11 +569,12 @@
       </UniformGrid>
       <DockPanel Margin="4,13,3,2">
        <Button Name="ToolsAbout" DockPanel.Dock="Right" Content="关于" FontSize="13" Foreground="#C81F5B" BorderBrush="#F4CBD8" Width="76" Height="34" VerticalAlignment="Center"/>
-       <TextBlock TextWrapping="Wrap" Foreground="#8A5A6C" FontSize="12" Text="哈姆子mod启动器 2.6.0  ·  非官方作品&#x0a;MOD 与横幅来自 Femc Reloaded Team&#x0a;© ATLUS  © SEGA     /     CC BY-NC-SA 4.0"/>
+       <TextBlock TextWrapping="Wrap" Foreground="#8A5A6C" FontSize="12" Text="哈姆子mod启动器 2.6.1  ·  非官方作品&#x0a;MOD 与横幅来自 Femc Reloaded Team&#x0a;© ATLUS  © SEGA     /     CC BY-NC-SA 4.0"/>
       </DockPanel>
      </StackPanel>
      <DockPanel Margin="0,20,0,0">
       <Button DockPanel.Dock="Right" Name="Confirm" MinWidth="118" Height="40" Style="{StaticResource Hot}"/>
+      <Button DockPanel.Dock="Right" Name="UpdateDeps" Visibility="Collapsed" Margin="0,0,10,0" MinWidth="118" Height="40" Padding="14,6" Background="#FFE3EC" Foreground="#C81F5B" BorderBrush="#F4CBD8" FontWeight="SemiBold"/>
       <CheckBox Name="AutoCheck" Visibility="Collapsed" DockPanel.Dock="Left" Content="启动时自动检查更新" Margin="3,0,0,0" FontSize="13" Foreground="#5A2A3D" VerticalContentAlignment="Center" VerticalAlignment="Center" Cursor="Hand" ToolTip="启动时在后台检查，组件结果缓存 1 小时。可随时重新检查。"/>
       <Button Name="Source" HorizontalAlignment="Left" Content="项目发布页 ↗" Foreground="#8A5A6C" Padding="0,5"/>
      </DockPanel>

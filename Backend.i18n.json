@@ -112,5 +112,11 @@
   "、": [", ", "、"],
   "{0} 的版本或配置已经变化，请重新打开选项。": ["The version or settings for {0} have changed. Reopen Mod Options.", "{0} のバージョンまたは設定が変更されました。MOD 設定を開き直してください。"],
   "{0} 的配置已变化，请重新打开选项。": ["The settings for {0} have changed. Reopen Mod Options.", "{0} の設定が変更されました。MOD 設定を開き直してください。"],
-  "未能恢复全部配置，请查看数据目录中的 OptionsBackup。": ["Some settings could not be restored. See OptionsBackup in the data folder.", "一部の設定を復元できませんでした。データフォルダーの OptionsBackup を確認してください。"]
+  "未能恢复全部配置，请查看数据目录中的 OptionsBackup。": ["Some settings could not be restored. See OptionsBackup in the data folder.", "一部の設定を復元できませんでした。データフォルダーの OptionsBackup を確認してください。"],
+  "组件依赖顺序冲突，已保留现有版本。": ["Dependency load order conflict. Your current version has been kept.", "依存 MOD の読み込み順序が競合しています。現在のバージョンを維持しました。"],
+  "未知的依赖组件 · {0}": ["Unknown dependency · {0}", "不明な依存 MOD · {0}"],
+  "正在准备更新依赖": ["Preparing dependency updates", "依存 MOD の更新を準備中"],
+  "正在解压 {0} {1}": ["Extracting {0} {1}", "{0} {1} を展開中"],
+  "{0} 的 MD5 不匹配，已丢弃下载文件。": ["MD5 mismatch for {0}. The downloaded file was discarded.", "{0} の MD5 が一致しないため、ダウンロードしたファイルを削除しました。"],
+  "{0} 缺少校验信息，已停止下载。": ["No checksum is available for {0}. Download stopped.", "{0} のチェックサム情報がないため、ダウンロードを中止しました。"]
 }

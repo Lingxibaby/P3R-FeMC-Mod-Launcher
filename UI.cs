@@ -18,9 +18,9 @@ using Path=System.IO.Path;
 using Button=System.Windows.Controls.Button;
 
 [assembly:AssemblyTitle("哈姆子mod启动器")]
-[assembly:AssemblyVersion("2.6.0.0")]
-[assembly:AssemblyFileVersion("2.6.0.0")]
-[assembly:AssemblyInformationalVersion("2.6.0")]
+[assembly:AssemblyVersion("2.6.1.0")]
+[assembly:AssemblyFileVersion("2.6.1.0")]
+[assembly:AssemblyInformationalVersion("2.6.1")]
 [assembly:AssemblyProduct("哈姆子mod启动器")]
 [assembly:AssemblyDescription("哈姆子mod启动器 · 女神异闻录 3 Reload")]
 namespace Femc {
@@ -65,6 +65,9 @@ namespace Femc {
         CancellationTokenSource cancel;
         bool active,closing;
         Package update;
+        string sourceUrl=Catalog.Page;
+        Package[] pendingDeps;
+        string pendingRollbackId,pendingRollbackName;
         T UI<T>(string name) where T:class{return (T)Win.FindName(name);}
         Button Btn(string name){return UI<Button>(name);}
         TextBlock Txt(string name){return UI<TextBlock>(name);}
@@ -107,14 +110,14 @@ namespace Femc {
             Bind("Dismiss",Hide);
             Bind("Confirm",()=>{if(centerOpen){StartScan(false);return;}var then=confirm;Hide();if(then!=null)then();});
             Bind("OpenDir",()=>Open(app.Root));
-            Bind("Logs",()=>{var log=Path.Combine(app.Root,"launcher.log");if(!File.Exists(log))app.Log("哈姆子mod启动器 2.6.0");Open(log);});
+            Bind("Logs",()=>{var log=Path.Combine(app.Root,"launcher.log");if(!File.Exists(log))app.Log("哈姆子mod启动器 2.6.1");Open(log);});
             Bind("GameLogs",()=>{
                 string folder=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),@"Reloaded-Mod-Loader-II\Logs");
                 string latest=Directory.Exists(folder)?Directory.GetFiles(folder,"*~ P3R.txt").OrderByDescending(File.GetLastWriteTimeUtc).FirstOrDefault():null;
                 if(latest==null)Dialog(I18n.T("游戏日志"),I18n.T("暂无 P3R 加载日志。"),I18n.T("首次通过 FeMC 加载游戏后，日志会保存在系统的应用数据目录。"),I18n.T("返回设置"),Options);
                 else Open(latest);
             });
-            Bind("Source",()=>Open(Catalog.Page));
+            Bind("Source",()=>Open(sourceUrl??Catalog.Page));
             Bind("Components",ShowCenter);
             Bind("Repair",()=>Dialog(I18n.T("重新安装"),I18n.F("FeMC {0}   /   加载核心和 {1} 个依赖",app.VersionNow,Catalog.Deps.Length),
                 I18n.T("将重新解压启动器管理的文件，保留独立的用户设置。手动放入这些组件目录的文件会被覆盖。请先退出游戏。"),I18n.T("确认重装"),()=>Run("repair")));
@@ -164,9 +167,11 @@ namespace Femc {
         void Hide(){centerOpen=false;UI<Grid>("ContentPanel").IsEnabled=true;Visible("Shade",false);confirm=null;Btn("Play").Focus();}
         void Dialog(string heading,string summary,string msg,string label,Action onConfirm){
             centerOpen=false;
+            sourceUrl=Catalog.Page;
+            Btn("Source").Content=I18n.T("项目发布页 ↗");
             Visible("AboutPanel",false);Visible("Summary",true);
             UI<Border>("Card").Width=486;
-            Visible("Source",true);Visible("AutoCheck",false);Visible("UpdatePanel",false);Btn("Confirm").IsEnabled=true;
+            Visible("Source",true);Visible("AutoCheck",false);Visible("UpdatePanel",false);Visible("UpdateDeps",false);Btn("Confirm").IsEnabled=true;
             Txt("Heading").Text=heading;Txt("Summary").Text=summary;Txt("Note").Text=msg;
             Visible("NoteBox",!String.IsNullOrWhiteSpace(msg));Visible("Tools",false);
             Btn("Confirm").Content=label;confirm=onConfirm;
@@ -210,6 +215,8 @@ namespace Femc {
                 notes+"\n\n"+I18n.T("下载后自动校验 SHA-256。")+(app.Installed?I18n.T("可在设置中回退。"):Catalog.Packed?I18n.T("内置版本仍保留在启动器中。"):""),
                 I18n.T("下载并安装"),()=>Run("update"));
         }
+        void RunDependencies(Package[] deps){pendingDeps=deps;Run("deps");}
+        void RunDependencyRollback(Component c){pendingRollbackId=c.Id;pendingRollbackName=c.Name;Run("dep-restore");}
         void Fail(Exception ex){
             app.Log(ex.ToString());
             Info(I18n.T("操作未完成"),I18n.T("可在设置中查看启动日志"),"#E33564");
@@ -229,6 +236,9 @@ namespace Femc {
         }
         async void Run(string mode){
             if(cancel!=null)return;
+            var deps=pendingDeps;
+            var depId=pendingRollbackId;
+            var depName=pendingRollbackName;
             active=false;
             cancel=new CancellationTokenSource();var token=cancel.Token;
             foreach(string b in new[]{"Options","About","ModOptions","Browse","Detect","Check","Original"})Btn(b).IsEnabled=false;
@@ -240,6 +250,8 @@ namespace Femc {
             try{
                 await Task.Run(()=>{
                     if(mode=="restore"){work.Restore();return;}
+                    if(mode=="dep-restore"){work.RestoreDependency(game,depId);return;}
+                    if(mode=="deps"){work.UpdateDependencies(game,deps);return;}
                     if(mode=="original"){Game.PlayOriginal(work,game,token,Report);return;}
                     work.Prepare(game,mode=="update"?update:null,mode=="repair");
                     if(mode=="play")Game.Play(work,game,token,Report);
@@ -260,7 +272,16 @@ namespace Femc {
             SyncVersions();
             if(error!=null){Fail(error);return;}
             if(stopped){Info(I18n.T("操作已取消"),I18n.T("可以随时重试"),"#DE9047");return;}
-            if(!launched)Info(mode=="update"?I18n.T("更新完成"):mode=="restore"?I18n.T("已切换版本"):I18n.T("重新安装完成"),"FeMC "+app.VersionNow+I18n.T("   ·   下次启动即生效"),"#1CAD83");
+            if(!launched){
+                if(mode=="deps"){
+                    Component single=deps.Length==1?items.FirstOrDefault(x=>x.Id==deps[0].id):null;
+                    string detail=deps.Length==1?((single==null?deps[0].id:single.Name)+" "+deps[0].version):I18n.F("{0} 个依赖已更新",deps.Length);
+                    Info(I18n.T("更新完成"),detail+I18n.T("   ·   下次启动即生效"),"#1CAD83");
+                }else if(mode=="dep-restore"){
+                    string ver=Installer.VersionAt(Path.Combine(app.Mods,depId),depId)??"";
+                    Info(I18n.T("已切换版本"),depName+" "+ver+I18n.T("   ·   下次启动即生效"),"#1CAD83");
+                }else Info(mode=="update"?I18n.T("更新完成"):mode=="restore"?I18n.T("已切换版本"):I18n.T("重新安装完成"),"FeMC "+app.VersionNow+I18n.T("   ·   下次启动即生效"),"#1CAD83");
+            }
         }
 #if PREVIEW
         public void Render(string dir){

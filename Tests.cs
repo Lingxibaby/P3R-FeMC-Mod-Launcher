@@ -17,7 +17,9 @@ namespace Femc {
                 if(args[0]=="options")return OptionTests.Run(app);
                 if(args[0]=="inventory"){
                     foreach(var p in Catalog.Deps){
-                        Assert(app.Check(Path.Combine(app.Mods,p.id),p.id,p.version),"valid "+p.id);
+                        string dir=Path.Combine(app.Mods,p.id);
+                        string ver=Installer.VersionAt(dir,p.id)??p.version;
+                        Assert(Finding.Number(ver).CompareTo(Finding.Number(p.version))>=0&&app.Check(dir,p.id,ver),"valid "+p.id);
                     }
                     Assert(app.Check(app.Current,Catalog.Mod,app.VersionNow),"valid FeMC");
                     return 0;

@@ -106,5 +106,20 @@
   "检查中…": ["Checking…","確認中…"],
   "部分请求超时，请稍后重试": ["Some requests timed out. Try again later.","一部がタイムアウトしました。後で再試行してください"],
   "联网检查未完成，请稍后重试": ["Online check incomplete. Try again later.","オンライン確認が完了しませんでした。後で再試行してください"],
-  "未收到发布信息。": ["No release data received.","配布情報を受信できませんでした。"]
+  "未收到发布信息。": ["No release data received.","配布情報を受信できませんでした。"],
+  "FeMC 和依赖可在更新中心更新，加载核心保留内置兼容版本。": ["FeMC and dependencies can be updated here. The bundled loader stays in use.","FeMC と依存 MOD は更新センターで更新できます。ローダーは互換性のある同梱版を使用します。"],
+  "下载后自动校验 MD5。": ["MD5 is checked after download. ","ダウンロード後に MD5 を自動照合します。"],
+  "下载后自动校验文件完整性，并保留各依赖的上一版备份。": ["Checksums are verified after download, and a backup of each previous dependency version is kept.","ダウンロード後に整合性を自動照合し、各依存 MOD の前の版をバックアップします。"],
+  "下载并安装全部 {0} 个可更新的 MOD 依赖": ["Download and install all {0} available dependency updates","更新可能な依存 MOD {0} 件をすべてダウンロードして導入"],
+  "共 {0} 个依赖可更新      /      {1}": ["{0} dependency updates      /      {1}","更新可能な依存 MOD {0} 件      /      {1}"],
+  "回退版本": ["Rollback","元に戻す"],
+  "将从本地备份切换此依赖版本。当前版本会成为新的备份，之后可以再切换回来。": ["Restore this dependency from its local backup. Your current version will be backed up so you can switch back later.","この依存 MOD をローカルのバックアップに切り替えます。現在の版も保存されるので、あとで戻せます。"],
+  "将直接安装新版本，启动时自动保留此版本。": ["The new version will be installed directly and kept on launch.","新版を直接導入し、起動時もこのバージョンを維持します。"],
+  "提示：新版暂未收录独立选项表，你在「MOD 选项」中的已有配置会原样保留。": ["Note: This version does not yet have an options schema here. Your existing settings in Mod settings will be preserved.","注意：このバージョン用の設定項目はまだ未収録です。「MOD 設定」の既存の設定はそのまま保持されます。"],
+  "更新 MOD 依赖": ["Update dependencies","依存 MOD の更新"],
+  "更新依赖 ({0})": ["Update deps ({0})","依存を更新 ({0})"],
+  "更新前会备份当前版本，可在更新中心回退。": ["Your current version is backed up so you can roll back in the Update center.","更新前に現在の版をバックアップするため、更新センターから元に戻せます。"],
+  "本地保留上一版备份 {0}，可随时回退。": ["Previous version {0} is backed up locally for rollback.","前の版 {0} のローカルバックアップがあり、いつでも元に戻せます。"],
+  "该版本未提供下载校验信息，请查看发布页。": ["No download checksum is available for this release. Check the release page.","このリリースにはダウンロード検証情報がありません。配布ページを確認してください。"],
+  "部分更新的校验信息暂不可用，请稍后重新检查": ["Checksums for some updates are unavailable. Check again later.","一部の更新の検証情報がありません。後で再確認してください"]
 }

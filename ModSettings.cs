@@ -158,6 +158,12 @@ namespace Femc {
             }
             Pages=result.ToArray();
         }
+        internal static bool HasSchema(string id,string version){
+            return I18n.Definitions().Any(d=>String.Equals(d.id,id,StringComparison.OrdinalIgnoreCase)&&d.version==version);
+        }
+        internal static bool HasFields(string id){
+            return I18n.Definitions().Any(d=>String.Equals(d.id,id,StringComparison.OrdinalIgnoreCase)&&d.fields!=null&&d.fields.Length>0);
+        }
         // Older builds can reject enum names introduced by a newer FeMC build.
         internal static void CheckSwitch(Installer app,string version){
             if(app.VersionNow==version)return;

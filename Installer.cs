@@ -17,7 +17,7 @@ namespace Femc {
 
     internal sealed class Installer {
         [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]static extern int GetShortPathName(string path,StringBuilder buf,int max);
-        public readonly string Root,Tool,Home,Data,Config,Mods,Current,Previous,Cache;
+        public readonly string Root,Tool,Home,Data,Config,Mods,Current,Previous,Cache,DepBackups,DepSwap;
         public string Host {get{return Path.Combine(Home,"FeMC.Host.dll");}}
         public string AppConfig {get{return Path.Combine(Config,@"Apps\p3r.exe\AppConfig.json");}}
         public string VersionNow {get{return VersionAt(Current)??Catalog.BaseVersion;}}
@@ -40,6 +40,8 @@ namespace Femc {
             Mods=Path.Combine(Data,"Mods");
             Current=Path.Combine(Mods,Catalog.Mod);
             Previous=Path.Combine(Root,"Previous");
+            DepBackups=Path.Combine(Root,"DepBackups");
+            DepSwap=Path.Combine(Root,"DepSwap");
             Cache=Path.Combine(Root,"Packages");
             Tool=Path.Combine(Root,"7za.exe");
             show=report;ct=token;
@@ -54,11 +56,25 @@ namespace Femc {
         public void Log(string message){
             try {File.AppendAllText(Path.Combine(Root,"launcher.log"),DateTime.Now.ToString("s")+" "+message+Environment.NewLine,Utf8);} catch{}
         }
-        public static string VersionAt(string dir) {
+        public static string VersionAt(string dir,string id) {
             try {
                 var m=Catalog.Json<Manifest>(File.ReadAllText(Path.Combine(dir,"ModConfig.json")));
-                if(m.ModId==Catalog.Mod&&Catalog.ValidVersion(m.ModVersion))return m.ModVersion;
+                if(Same(m.ModId,id)&&Catalog.ValidVersion(m.ModVersion))return m.ModVersion;
             } catch{}return null;
+        }
+        public static string VersionAt(string dir) {return VersionAt(dir,Catalog.Mod);}
+        public string DependencyBackup(string id){
+            var dep=Catalog.Dependency(id);
+            if(dep==null)throw new InvalidDataException(I18n.F("未知的依赖组件 · {0}",id??""));
+            return Path.Combine(DepBackups,dep.id);
+        }
+        public string DependencyBackupVersion(string id){
+            var dep=Catalog.Dependency(id);
+            if(dep==null)return null;
+            string bver=VersionAt(Path.Combine(DepBackups,dep.id),dep.id);
+            string cur=VersionAt(Path.Combine(Mods,dep.id),dep.id);
+            if(bver==null||cur==null||bver==cur)return null;
+            return bver;
         }
         internal void Tools(){
             using(var input=Catalog.Open("7za"))using(var output=File.Create(Tool))input.CopyTo(output);
@@ -86,7 +102,7 @@ namespace Femc {
                 name.Split('\\','/').Any(p=>String.IsNullOrEmpty(p)||p==".."||p=="."||p.EndsWith(" ")||p.EndsWith(".")))
                 throw new InvalidDataException(I18n.T("包内路径不合法。"));
             var full=Path.GetFullPath(Path.Combine(dir,name));
-            if(!full.StartsWith(Path.GetFullPath(dir)+"\\",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException(I18n.T("包内路径超出目录。"));
+            if(!full.StartsWith(Path.GetFullPath(dir)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException(I18n.T("包内路径超出目录。"));
             return full;
         }
         static void Space(string path,long needed){
@@ -111,7 +127,7 @@ namespace Femc {
         }
         void RemovePrivate(string path){
             var full=Path.GetFullPath(path);
-            if(!full.StartsWith(Path.GetFullPath(Root)+"\\",StringComparison.OrdinalIgnoreCase))throw new IOException(I18n.T("拒绝清理工作目录之外的文件。"));
+            if(!full.StartsWith(Path.GetFullPath(Root)+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new IOException(I18n.T("拒绝清理工作目录之外的文件。"));
             if(Directory.Exists(full))Directory.Delete(full,true);
         }
         public sealed class CoreFile {public string path{get;set;} public string sha256{get;set;} }
@@ -140,7 +156,7 @@ namespace Femc {
                 Path.Combine(Data,@"User\Misc"),Mods})Directory.CreateDirectory(dir);
         }
         static bool Same(string a,string b){return String.Equals(a,b,StringComparison.OrdinalIgnoreCase);}
-        static void VerifyMod(string dir,string id,string v){
+        static Manifest VerifyMod(string dir,string id,string v){
             var m=Catalog.Json<Manifest>(File.ReadAllText(Path.Combine(dir,"ModConfig.json")));
             if(!Same(m.ModId,id)||m.ModVersion!=v ||
               !new[]{m.ModDll,m.ModR2RManagedDll64}.Any(d=>!String.IsNullOrWhiteSpace(d)&&File.Exists(Inside(dir,d))))
@@ -148,7 +164,8 @@ namespace Femc {
             if(id==Catalog.Mod&&(m.SupportedAppId==null||!m.SupportedAppId.Any(a=>Same(a,"p3r.exe"))||!File.Exists(Path.Combine(dir,"p3rpc.femc.dll"))))
                 throw new InvalidDataException(I18n.T("此 MOD 不支持当前的 P3R.exe。"));
             foreach(var d in m.ModDependencies??new string[0])
-                if(!Catalog.Deps.Any(p=>Same(p.id,d)))throw new InvalidDataException(I18n.F("新版需要尚未收录的组件 {0}，已保留现有版本。",d));
+                if(!Catalog.Deps.Any(p=>p.id==d)||Same(d,id))throw new InvalidDataException(I18n.F("新版需要尚未收录的组件 {0}，已保留现有版本。",d));
+            return m;
         }
         // Keep the inventory with the package, so rolling back also restores its integrity checks.
         static void Inventory(string dir){
@@ -184,24 +201,32 @@ namespace Femc {
             if(Game.Alive("Reloaded-II")||Game.Alive("Reloaded-II32"))throw new InvalidOperationException(I18n.T("请先关闭 Reloaded-II，避免同时改写配置。"));
         }
         internal void Install(Package pkg,string target,bool retain,int index) {
+            Install(pkg,target,retain,index,Catalog.Deps.Length);
+        }
+        internal void Install(Package pkg,string target,bool retain,int index,int total) {
             ct.ThrowIfCancellationRequested();
             if(pkg.id==Catalog.Mod)ModBook.CheckSwitch(this,pkg.version);
             string stage=Path.Combine(Root,"Unpack");
-            string path=Path.Combine(Cache,pkg.sha256+(pkg.url.EndsWith(".zip")?".zip":".7z"));
+            Directory.CreateDirectory(Cache);
+            string path=Path.Combine(Cache,pkg.CacheKey+pkg.Extension);
             if(!File.Exists(path)&&!File.Exists(path+".part"))Space(Cache,pkg.size);
             Network.Get(pkg,path);
             show(pkg.id==Catalog.Mod?I18n.F("正在解压 FeMC {0} · 约需一两分钟",pkg.version):
-                I18n.F("安装依赖 {0} / {1} · {2}",index,Catalog.Deps.Length,pkg.id), index==0?-1:(double)index/Catalog.Deps.Length);
+                total<=1?I18n.F("正在解压 {0} {1}",pkg.id,pkg.version):
+                I18n.F("安装依赖 {0} / {1} · {2}",index,total,pkg.id), index<=0||total<=1?-1:(double)index/total);
             try{
                 RemovePrivate(stage);
                 Unpack(path,stage,pkg);
-                VerifyMod(stage,pkg.id,pkg.version);
+                var m=VerifyMod(stage,pkg.id,pkg.version);
+                if(pkg.id!=Catalog.Mod)Game.ResolveOrder(this,pkg.id,m.ModDependencies);
                 Inventory(stage);ct.ThrowIfCancellationRequested();
                 RequireIdle();
                 {
-                    var old=retain?Previous:Path.Combine(Root,"Retired");
+                    var old=!retain?Path.Combine(Root,"Retired"):(pkg.id==Catalog.Mod?Previous:DependencyBackup(pkg.id));
                     if(Directory.Exists(target)){
-                        RemovePrivate(old);Directory.Move(target,old);
+                        RemovePrivate(old);
+                        Directory.CreateDirectory(Path.GetDirectoryName(old));
+                        Directory.Move(target,old);
                         try{Directory.Move(stage,target);}catch{Directory.Move(old,target);throw;}
                         if(!retain)RemovePrivate(old);
                     } else Directory.Move(stage,target);
@@ -220,15 +245,73 @@ namespace Femc {
             Directory.Move(temp,Previous);
             Log("Switched to "+VersionNow);
         }
+        public void RestoreDependency(string game,string id){
+            RequireIdle();Recover();
+            var dep=Catalog.Dependency(id);
+            if(dep==null)throw new InvalidDataException(I18n.F("未知的依赖组件 · {0}",id??""));
+            string target=Path.Combine(Mods,dep.id);
+            string backup=DependencyBackup(dep.id);
+            string ver=VersionAt(backup,dep.id);
+            if(ver==null||!Check(backup,dep.id,ver))throw new InvalidDataException(I18n.T("没有可用的完整备份。"));
+            var m=VerifyMod(backup,dep.id,ver);
+            Game.ResolveOrder(this,dep.id,m.ModDependencies);
+            if(!Directory.Exists(target)){
+                Directory.CreateDirectory(Mods);
+                Directory.Move(backup,target);
+            }else{
+                string swap=Path.Combine(DepSwap,dep.id);
+                RemovePrivate(swap);
+                Directory.CreateDirectory(DepSwap);
+                Directory.Move(target,swap);
+                try{Directory.Move(backup,target);}catch{Directory.Move(swap,target);throw;}
+                Directory.Move(swap,backup);
+            }
+            if(Game.Valid(game)&&File.Exists(AppConfig))Game.Configure(this,game);
+            Log("Switched "+dep.id+" to "+ver);
+        }
         public void Recover() {
             string swap=Path.Combine(Root,"Swap");
             if(!Directory.Exists(Current)&&Directory.Exists(Previous)){Directory.CreateDirectory(Mods);Directory.Move(Previous,Current);}
             if(!Directory.Exists(Previous)&&Directory.Exists(swap))Directory.Move(swap,Previous);
+            foreach(var p in Catalog.Deps){
+                string target=Path.Combine(Mods,p.id),backup=Path.Combine(DepBackups,p.id),depSwap=Path.Combine(DepSwap,p.id);
+                if(!Directory.Exists(target)&&Directory.Exists(backup)){Directory.CreateDirectory(Mods);Directory.Move(backup,target);}
+                if(!Directory.Exists(backup)&&Directory.Exists(depSwap)){Directory.CreateDirectory(DepBackups);Directory.Move(depSwap,backup);}
+            }
             Game.RestoreShared(this);
         }
         public void EnsureDependency(Package p,int index,bool repair){
             string dir=Path.Combine(Mods,p.id);
-            if(repair||!Check(dir,p.id,p.version))Install(p,dir,false,index);
+            if(!repair){
+                string installed=VersionAt(dir,p.id);
+                if(installed!=null&&Finding.Number(installed).CompareTo(Finding.Number(p.version))>=0&&Check(dir,p.id,installed))return;
+            }else RemovePrivate(DependencyBackup(p.id));
+            Install(p,dir,false,index);
+        }
+        public void UpdateDependencies(string game,Package[] updates){
+            if(updates==null||updates.Length==0)return;
+            RequireIdle();Recover();ct.ThrowIfCancellationRequested();
+            show(I18n.T("正在准备更新依赖"),-1);
+            Tools();Directory.CreateDirectory(Cache);Directory.CreateDirectory(Mods);
+            if(Path.GetFileName(Data)=="Profile")Write(Path.Combine(Data,"profile-v2.flag"),"2");
+            int index=0,applied=0;
+            foreach(var pkg in updates){
+                ct.ThrowIfCancellationRequested();
+                index++;
+                var dep=Catalog.Dependency(pkg==null?null:pkg.id);
+                if(dep==null||!Catalog.ValidVersion(pkg.version))throw new InvalidDataException(I18n.F("未知的依赖组件 · {0}",pkg==null?"":pkg.id??""));
+                string dir=Path.Combine(Mods,dep.id);
+                string current=VersionAt(dir,dep.id);
+                if(current!=null&&Finding.Number(pkg.version).CompareTo(Finding.Number(current))<=0){
+                    if(updates.Length==1)throw new InvalidOperationException(I18n.T("已安装相同或更高版本。"));
+                    continue;
+                }
+                bool intact=current!=null&&Check(dir,dep.id,current);
+                Install(pkg,dir,intact,index,updates.Length);
+                applied++;
+            }
+            if(Game.Valid(game)&&File.Exists(AppConfig))Game.Configure(this,game);
+            Log("Updated "+applied+" dependencies");
         }
         public void Prepare(string game,Package update,bool repair){
             RequireIdle();Recover();ct.ThrowIfCancellationRequested();

@@ -14,6 +14,7 @@ namespace Femc {
         internal const string Banana="593280", Fix="p3rpc.skins.universalskeletonfix";
         internal string Id, Repo, Prefix, Local, Bundled;
         internal bool IsBundled;
+        internal bool IsDependency {get{return Id!=Catalog.Mod&&Id!=Loader;}}
         internal string Name {
             get {
                 if(Id==Catalog.Mod)return I18n.T("FeMC 主模组");
@@ -89,7 +90,13 @@ namespace Femc {
         public sealed class Stamp {public string id,repo,version;public long utc;}
         public sealed class Listing {
             public Entry[] _aFiles {get;set;}
-            public sealed class Entry {public string _sFile {get;set;} public string _sDownloadUrl {get;set;} public bool? _bIsArchived {get;set;}}
+            public sealed class Entry {
+                public string _sFile {get;set;}
+                public string _sDownloadUrl {get;set;}
+                public bool? _bIsArchived {get;set;}
+                public long? _nFilesize {get;set;}
+                public string _sMd5Checksum {get;set;}
+            }
         }
         public Scanner(Installer app,CancellationToken ct,Func<string,string> read=null){
             this.ct=ct;this.app=app;
@@ -109,9 +116,26 @@ namespace Femc {
             var f=new Finding{Item=c,Utc=DateTime.UtcNow.Ticks};
             if(c.Repo==Component.Banana){
                 if(files==null||files._aFiles==null)throw new InvalidDataException(I18n.T("未找到可用的发布清单。"));
-                f.Latest=Highest(files._aFiles.Where(a=>a!=null&&a._bIsArchived==false&&
-                     Regex.IsMatch(a._sDownloadUrl??"",@"^https://gamebanana\.com/dl/[0-9]+$")).Select(a=>a._sFile),
-                     @"^universal_skeleton_fix(?:__modders_little_helpers)?_?v?(?<ver>\d{1,5}(?:[._]\d{1,5}){2})(?:_[0-9a-f]{5})?\.(?:7z|zip)$");
+                var regex=new Regex(@"^universal_skeleton_fix(?:__modders_little_helpers)?_?v?(?<ver>\d{1,5}(?:[._]\d{1,5}){2})(?:_[0-9a-f]{5})?\.(?<ext>7z|zip)$",
+                    RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+                var best=files._aFiles
+                    .Where(a=>a!=null&&a._bIsArchived==false&&
+                        Regex.IsMatch(a._sDownloadUrl??"",@"^https://gamebanana\.com/dl/[0-9]+$"))
+                    .Select(a=>new{Entry=a,Match=regex.Match(a._sFile??"")})
+                    .Where(x=>x.Match.Success)
+                    .Select(x=>new{x.Entry,Version=x.Match.Groups["ver"].Value.Replace('_','.'),Ext="."+x.Match.Groups["ext"].Value.ToLowerInvariant()})
+                    .Where(x=>Catalog.ValidVersion(x.Version))
+                    .OrderByDescending(x=>Finding.Number(x.Version))
+                    .FirstOrDefault();
+                if(best==null)throw new InvalidDataException(I18n.T("没找到对应的完整发布包，请查看发布页。"));
+                f.Latest=best.Version;
+                long size=best.Entry._nFilesize??0;
+                if(size>0&&size<=4500000000L&&Regex.IsMatch(best.Entry._sMd5Checksum??"","^[0-9a-fA-F]{32}$")){
+                    f.Mod=new Package{
+                        id=c.Id,version=best.Version,size=size,url=best.Entry._sDownloadUrl,
+                        md5=best.Entry._sMd5Checksum.ToLowerInvariant(),ext=best.Ext,notes=""
+                    };
+                }
                 return f;
             }
             if(r==null||r.draft||r.prerelease||r.assets==null)throw new InvalidDataException(I18n.T("没有找到正式发布包。"));
@@ -121,9 +145,32 @@ namespace Femc {
                 return f;
             }
             string path=c.Page+"/download/"+r.tag_name+"/";
-            var names=r.assets.Where(a=>a!=null&&a.size>0&&String.Equals(a.browser_download_url,path+a.name,
-                                  StringComparison.OrdinalIgnoreCase)).Select(a=>a.name).ToArray();
-            f.Latest=VersionFromNames(c,r.tag_name,names);
+            var validAssets=r.assets.Where(a=>a!=null&&a.size>0&&String.Equals(a.browser_download_url,path+a.name,
+                                  StringComparison.OrdinalIgnoreCase)).ToArray();
+            if(c.Id==Component.Loader){
+                f.Latest=VersionFromNames(c,r.tag_name,validAssets.Select(a=>a.name).ToArray());
+                return f;
+            }
+            var depRegex=new Regex("^"+Regex.Escape(c.Prefix)+@"[._-]?v?(?<ver>\d{1,5}(?:\.\d{1,5}){2,3})\.(?<ext>7z|zip)$",
+                RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+            var chosen=validAssets
+                .Select(a=>new{Asset=a,Match=depRegex.Match(a.name??"")})
+                .Where(x=>x.Match.Success)
+                .Select(x=>new{x.Asset,Version=x.Match.Groups["ver"].Value,Ext="."+x.Match.Groups["ext"].Value.ToLowerInvariant()})
+                .Where(x=>Catalog.ValidVersion(x.Version))
+                .OrderByDescending(x=>Finding.Number(x.Version))
+                .ThenByDescending(x=>Regex.IsMatch(x.Asset.digest??"","^sha256:[0-9a-fA-F]{64}$"))
+                .FirstOrDefault();
+            if(chosen==null)throw new InvalidDataException(I18n.T("没找到对应的完整发布包，请查看发布页。"));
+            f.Latest=chosen.Version;
+            var asset=chosen.Asset;
+            if(asset.size<=4500000000L&&Regex.IsMatch(asset.digest??"","^sha256:[0-9a-fA-F]{64}$")){
+                string alt=Regex.IsMatch(asset.url??"","^https://api[.]github[.]com/repos/"+Regex.Escape(c.Repo)+"/releases/assets/[0-9]+$")?asset.url:null;
+                f.Mod=new Package{
+                    id=c.Id,version=chosen.Version,size=asset.size,url=asset.browser_download_url,api=alt,
+                    sha256=asset.digest.Substring(7).ToLowerInvariant(),ext=chosen.Ext,notes=r.body??""
+                };
+            }
             return f;
         }
         static string VersionFromNames(Component c,string releaseTag,string[] names){
@@ -233,8 +280,14 @@ namespace Femc {
             var needed=new List<Component>();
             foreach(var c in list){
                 Stamp s;
-                if(saved.TryGetValue(c.Id,out s)&&c.Repo==s.repo)done(new Finding{Item=c,Latest=s.version,Utc=s.utc,Cached=true});
-                else needed.Add(c);
+                if(saved.TryGetValue(c.Id,out s)&&c.Repo==s.repo){
+                    bool newerCached=c.IsDependency&&c.Local!=null&&Finding.Number(s.version).CompareTo(Finding.Number(c.Local))>0;
+                    if(!newerCached){
+                        done(new Finding{Item=c,Latest=s.version,Utc=s.utc,Cached=true});
+                        continue;
+                    }
+                }
+                needed.Add(c);
             }
             Parallel.ForEach(needed.GroupBy(c=>c.Repo),new ParallelOptions{MaxDegreeOfParallelism=5,CancellationToken=ct},group=>{
                 Release r=null;Listing files=null;Exception error=null;
