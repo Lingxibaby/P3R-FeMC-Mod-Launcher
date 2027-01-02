@@ -1,4 +1,4 @@
-# P3R-FeMC Mod Launcher 2.6.1 · 编译与测试
+# P3R-FeMC Mod Launcher 2.6.2 · 编译与测试
 
 语言选择位于首页顶栏，偏好保存在 %LOCALAPPDATA%\FeMCLauncher\language.txt。首次启动时根据 Windows 显示语言选择简体中文、日文或英文。其余语言默认使用英文。只翻译显示名称、分类和帮助文字，配置键和枚举值保留原文。
 
@@ -11,10 +11,11 @@ Windows x64，Steam 版 Persona 3 Reload（2161700）。启动器用 .NET Framew
 在 Windows PowerShell 或 PowerShell 7 中进入源码目录，使用系统的 Framework64 csc.exe 构建。发布源码已包含 Core.zip 及其逐文件校验清单。程序无需另装 Reloaded-II。
 
 - 执行 `.\Build.ps1 -Online` 生成小型联网版本。首次使用时按固定的 HTTPS 地址和 SHA-256 获取 FeMC 及依赖。
-- 单文件完整版需要用户的 Femc_Project2.7.0.7z 以及 deps.json 中的 22 个原始依赖包。依赖文件按 ModId + .7z 命名，脚本逐一校验后再写入。示例命令如下。
+- 联网版首次安装下载官方 FeMC 2.8.1 完整包和 22 个依赖。源码包不包含这些资源。
+- 可选的整合版构建需要另备本地重新打包的 FeMC 2.8.1 文件（902,975,778 字节，SHA-256 为 `40e3db52cbe284d105513b5e3918ab19f3e73bae3f3f33dc073c61da20fde24b`）和 deps.json 记录的 22 个依赖包。官方 2.8.1 下载包为 907,336,687 字节，两者校验值不同。依赖文件按 ModId + .7z 命名。
 
 ```powershell
-.\Build.ps1 -Mod 'C:\Packages\Femc_Project2.7.0.7z' -Deps 'C:\Packages\deps'
+.\Build.ps1 -Mod 'C:\Packages\Femc_Project2.8.1-local.7z' -Deps 'C:\Packages\deps'
 ```
 
 默认输出为 out\哈姆子mod启动器.exe。传入 -OutputDir 可修改输出目录。7za.exe 取自 https://github.com/ip7z/7zip/releases/download/26.06/7z2606-extra.7z 的 x64 版。
@@ -49,7 +50,13 @@ Windows x64，Steam 版 Persona 3 Reload（2161700）。启动器用 .NET Framew
 
 ## 更新中心
 
-Updates.cs 枚举 FeMC、22 个依赖和 x64 加载核心。本地版本来自每个 ModConfig.json 和 Reloaded.Mod.Loader.dll 产品版本。全新安装时显示内置基线。依赖按内置清单映射到 19 个 GitHub 仓库及 GameBanana 593280。一个仓库只查一次，逐项匹配完整包文件名，排除差分包和其他组件，核心要求正式版 Release.zip。GitHub 依赖在正式接口提供 SHA-256 校验值时支持在更新中心单独或批量更新，GameBanana 依赖通过接口提供的文件大小和 MD5 校验后更新；更新前校验包内结构、依赖关系和加载顺序，并将原版本备份到 DepBackups 以供在更新中心回退，启动游戏时自动保留已验证的高版本依赖（重新安装会恢复内置基线）。GitHub 接口限流时可从同项目正式发布页核对完整包名称，仅凭文件名不能安装。内置了 FeMC 2.8.1 的官方包地址、长度和 SHA-256，若接口限流，仅在正式标签、文件名和发布页所载校验值均符合内置记录时才提供该版安装选项。加载核心仅读取版本，不下载执行远程组件。FeMC 和依赖下载均需用户确认和完整包散列校验。
+Updates.cs 枚举 FeMC、22 个依赖和 x64 加载核心。本地版本来自每个 ModConfig.json 和 Reloaded.Mod.Loader.dll 产品版本。全新安装时显示内置基线。依赖按内置清单映射到 19 个 GitHub 仓库及 GameBanana 593280。一个仓库只查一次，逐项匹配完整包文件名，排除差分包和其他组件，核心要求正式版 Release.zip。GitHub 依赖在正式接口提供 SHA-256 校验值时支持在更新中心单独或批量更新，GameBanana 依赖通过接口提供的文件大小和 MD5 校验后更新；更新前校验包内结构、依赖关系和加载顺序，并将原版本备份到 DepBackups 以供在更新中心回退，启动游戏时自动保留已验证的高版本依赖（重新安装会恢复内置基线）。GitHub 接口限流时可从同项目正式发布页核对完整包名称，仅凭文件名不能安装。内置了 FeMC 2.8.1 的官方包地址、长度和 SHA-256，若接口限流，仅在正式标签、文件名和发布页所载校验值均符合内置记录时才提供该版安装选项。加载核心和依赖均可单独或批量更新。用户确认后，先校验完整包，再分组件安装。个别组件失败时继续处理其他组件并报告失败清单。GitHub 接口受限时读取同一官方标签的附件区，只匹配同一行的完整包及校验值。未知文件无可靠校验值时不会安装。
+
+### 核心升级与回退
+
+CoreUpdate.cs 使用 CoreFiles.json 中的 43 项作为文件范围。FeMC.Host.dll 来自启动器，运行时配置必须兼容，不启动第三方安装器。1.32.1 的更新文件来自官方 Release.zip（SHA-256 为 2f285607c44b7e7b05bdaf4e6799ff95b26358ea8e5492b428b59e23e81546c4）。在根目录运行 `./tools/BuildCorePatch.ps1 -Release <1.32.1 的 Release.zip>` 可重新生成 Core-1.32.1.zip 和 CoreFiles-1.32.1.json。修改 Host.cs 后先重建基线，再重建补丁。其他版本需要经过发布源、完整包散列、运行时、文件和产品版本校验。
+
+更新在 CorePending 中准备，通过后切换到 Core 并保留 CorePrevious。中断时通过 CoreSwap 恢复。启动时优先检查当前版本清单。旧版启动器不识别此清单，更新后请持续使用 2.6.2 或更高版本。
 
 默认在打开启动器时异步查询，可从更新中心关闭。非主模组的成功查询以 ID、来源、版本和 UTC 时间缓存 1 小时，不从缓存解析下载链接；若缓存记录显示某依赖存在新版，则会跳过该依赖缓存实时拉取校验信息。手动重新检查会跳过缓存。请求失败按组件显示，最多并行访问 5 个来源，每轮后台检查限时 50 秒，游戏启动不等待它结束。
 

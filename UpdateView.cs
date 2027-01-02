@@ -31,6 +31,7 @@ namespace Femc {
         }
         void SetupChecks(){
             items=Component.All(app);
+            AddBundledPatch();CheckBadge();
             var auto=UI<CheckBox>("AutoCheck");
             string manual=Path.Combine(app.Root,"manual-check.flag");
             auto.IsChecked=!File.Exists(manual);
@@ -44,7 +45,8 @@ namespace Femc {
             };
             Bind("UpdateDeps",()=>{
                 var list=UpdatableDependencies();
-                if(list.Length>0)OfferDependencies(list);
+                if(list.Length==1)OfferDependency(list[0].Item,list[0].Mod);
+                else if(list.Length>1)OfferDependencies(list);
             });
             UI<ItemsControl>("UpdateList").AddHandler(ButtonBase.ClickEvent,new RoutedEventHandler((s,e)=>{
                 var btn=e.OriginalSource as Button;
@@ -56,11 +58,12 @@ namespace Femc {
                     bool newer=f!=null&&f.Compare>0;
                     if(newer&&f.Mod!=null){
                         if(c.Id==Catalog.Mod)Offer(f.Mod);
-                        else if(c.IsDependency)OfferDependency(c,f.Mod);
-                        else Open(c.Page);
-                    }else if(!pending&&!newer&&c.IsDependency&&app.DependencyBackupVersion(c.Id)!=null){
+                        else OfferDependency(c,f.Mod);
+                    }else if(!pending&&!newer&&c.Id!=Catalog.Mod&&app.DependencyBackupVersion(c.Id)!=null){
                         OfferDependencyRollback(c);
-                    }else Open(c.Page);
+                    }else if(newer||f!=null&&f.Error!=null){
+                        if(checking==null)StartScan(false);
+                    }else if(!pending)Open(c.Page);
                 }catch(Exception ex){Fail(ex);}
             }));
 #if !PREVIEW
@@ -74,13 +77,22 @@ namespace Femc {
             var list=new List<Finding>();
             foreach(var c in items){
                 Finding f;
-                if(c.IsDependency&&findings.TryGetValue(c.Id,out f)&&f.Compare>0&&f.Mod!=null)list.Add(f);
+                if(c.Id!=Catalog.Mod&&findings.TryGetValue(c.Id,out f)&&f.Compare>0&&f.Mod!=null)list.Add(f);
             }
             return list.ToArray();
         }
         void OfferDependency(Component c,Package remote){
             if(c.Local!=null&&Finding.Number(remote.version).CompareTo(Finding.Number(c.Local))<=0){
                 Info(I18n.T("已是最新版本"),c.Name+" "+remote.version,"#1CAD83");return;
+            }
+            if(c.Id==Component.Loader){
+                bool local=Installer.HasLocalCore(remote);
+                Dialog(I18n.T("更新加载核心"),"Reloaded-II   "+c.Local+"   →   "+remote.version,
+                    I18n.T(local?"已内置此更新，无需下载。":"将从 Reloaded-II 官方发布页下载并校验完整包。")+"\n"+
+                    I18n.T("仅替换启动器使用的 64 位加载组件。请先关闭游戏和 Reloaded-II。当前核心将保留为回退备份。"),
+                    I18n.T(local?"安装更新":"下载并安装"),()=>RunDependencies(new[]{remote}));
+                sourceUrl=c.Page;Btn("Source").Content=I18n.T("发布页 ↗");
+                return;
             }
             string notes=(remote.notes??"").Replace("## ","").Replace("# ","").Trim();
             if(notes.Length>1200)notes=notes.Substring(0,1200)+"…";
@@ -95,12 +107,12 @@ namespace Femc {
             Btn("Source").Content=I18n.T("发布页 ↗");
         }
         void OfferDependencies(Finding[] list){
-            long total=list.Sum(f=>f.Mod.size);
-            var lines=list.Select(f=>"• "+f.Item.Name+"   "+(f.Item.Local??"")+"  →  "+f.Mod.version+"   ("+FormatSize(f.Mod.size)+")").ToList();
-            string footer=I18n.T("下载后自动校验文件完整性，并保留各依赖的上一版备份。");
+            long total=list.Where(f=>!Installer.HasLocalCore(f.Mod)).Sum(f=>f.Mod.size);
+            var lines=list.Select(f=>"• "+f.Item.Name+"   "+(f.Item.Local??"")+"  →  "+f.Mod.version+"   ("+(Installer.HasLocalCore(f.Mod)?I18n.T("内置版"):FormatSize(f.Mod.size))+")").ToList();
+            string footer=I18n.T("安装前校验文件，保留各组件的上一版备份。");
             if(list.Any(f=>ModBook.HasFields(f.Item.Id)&&!ModBook.HasSchema(f.Item.Id,f.Mod.version)))
                 footer+="\n"+I18n.T("提示：新版暂未收录独立选项表，你在「MOD 选项」中的已有配置会原样保留。");
-            Dialog(I18n.T("更新 MOD 依赖"),I18n.F("共 {0} 个依赖可更新      /      {1}",list.Length,FormatSize(total)),
+            Dialog(I18n.T("更新组件"),I18n.F("共 {0} 项更新   /   需下载 {1}",list.Length,FormatSize(total)),
                 String.Join("\n",lines)+"\n\n"+footer,I18n.T("下载并安装"),()=>RunDependencies(list.Select(f=>f.Mod).ToArray()));
             Visible("Source",false);
         }
@@ -113,8 +125,18 @@ namespace Femc {
             sourceUrl=c.Page;
             Btn("Source").Content=I18n.T("发布页 ↗");
         }
+        void AddBundledPatch(){
+            var core=items.Single(c=>c.Id==Component.Loader);
+            Finding existing;
+            if(core.Local==null||Finding.Number(core.Local)>=Finding.Number(Installer.PatchVersion))return;
+            if(findings.TryGetValue(core.Id,out existing)&&existing.Latest!=null&&
+               Finding.Number(existing.Latest)>=Finding.Number(Installer.PatchVersion)&&existing.Mod!=null)return;
+            var patch=Scanner.LocalUpdate(core);
+            findings[core.Id]=new Finding{Item=core,Mod=patch,Latest=patch.version,Utc=DateTime.UtcNow.Ticks};
+        }
         void SyncVersions(){
             foreach(var c in items)c.ReadLocal(app);
+            AddBundledPatch();
             CheckBadge();
         }
         void ShowCenter(){
@@ -143,8 +165,8 @@ namespace Femc {
             bool pending=f==null&&checking!=null;
             bool failed=!pending&&(f==null||f.Error!=null||c.Local==null);
             bool newer=f!=null&&f.Compare>0;
-            bool canUpdate=newer&&f.Mod!=null&&(c.Id==Catalog.Mod||c.IsDependency);
-            string backup=c.IsDependency?app.DependencyBackupVersion(c.Id):null;
+            bool canUpdate=newer&&f.Mod!=null;
+            string backup=c.Id!=Catalog.Mod?app.DependencyBackupVersion(c.Id):null;
             bool canRollback=!pending&&!newer&&backup!=null;
             var row=new ViewRow{
                 Id=c.Id,Name=c.Name,Local=c.Local==null?I18n.T("未知"):c.Local+(c.IsBundled?"  *":""),
@@ -152,14 +174,15 @@ namespace Femc {
                 Status=f==null?(pending?I18n.T("检查中"):I18n.T("未确认")):f.Status,
                 Hint=c.Id+"    /    "+(c.Repo==Component.Banana?"GameBanana":"GitHub · "+c.Repo),
                 Rank=c.Id==Catalog.Mod?0:c.Id==Component.Loader?1:newer?2:failed?3:backup!=null?4:5,
-                Action=canUpdate?I18n.T("查看更新"):canRollback?I18n.T("回退版本"):I18n.T("发布页 ↗"),
+                Action=canUpdate?I18n.T("查看更新"):canRollback?I18n.T("回退版本"):pending?I18n.T("检查中"):newer||failed?I18n.T("重新检查"):I18n.T("发布页 ↗"),
                 Ink=pending?"#8A5A6C":failed?"#A35A10":newer?"#B81650":"#13775E",
                 Tint=pending?"#FFF4F7":failed?"#FFF3DF":newer?"#FFE3EC":"#E4F6EF",
                 Link=newer?"#C81F5B":"#8A5A6C"
             };
             if(f!=null){
-                if(f.PageOnly)row.Hint+="\n"+I18n.T("已从项目发布页确认版本。")+(c.Id!=Component.Loader&&f.Mod==null?I18n.T("下载校验信息暂不可用，请稍后重新检查。"):"");
-                else if(newer&&c.IsDependency&&f.Mod==null)row.Hint+="\n"+I18n.T("该版本未提供下载校验信息，请查看发布页。");
+                if(Installer.HasLocalCore(f.Mod)&&newer)row.Hint+="\n"+I18n.T("已内置此更新，无需下载。");
+                else if(f.PageOnly)row.Hint+="\n"+I18n.T("已从项目发布页确认版本。")+(newer&&f.Mod==null?I18n.T("下载校验信息暂不可用，请稍后重新检查。"):"");
+                else if(newer&&f.Mod==null)row.Hint+="\n"+I18n.T("该版本未提供下载校验信息，请查看发布页。");
                 if(f.Error!=null)row.Hint+="\n"+I18n.Retranslate(f.Error);
                 else row.Hint+="\n"+(f.Cached?I18n.T("上次核对"):I18n.T("联网核对"))+"  "+new DateTime(f.Utc,DateTimeKind.Utc).ToLocalTime().ToString("MM-dd HH:mm");
             }
@@ -183,16 +206,17 @@ namespace Femc {
             var old=findings.Values.Where(f=>f.Cached).OrderBy(f=>f.Utc).FirstOrDefault();
             string note=checkProblem!=null?I18n.Retranslate(checkProblem):(old!=null?I18n.F("部分结果缓存于 {0}",new DateTime(old.Utc,DateTimeKind.Utc).ToLocalTime().ToString("HH:mm")):
                         checking!=null?I18n.T("关闭面板后继续检查"):err==items.Length?I18n.T("请检查网络或稍后重试"):I18n.F("{0} 已检查",lastScan.ToLocalTime().ToString("HH:mm")));
-            var pageNoDigest=findings.Values.Where(f=>f.PageOnly&&f.Item.Id!=Component.Loader&&f.Mod==null&&f.Compare>0).ToArray();
+            var pageNoDigest=findings.Values.Where(f=>f.Mod==null&&f.Compare>0).ToArray();
             if(pageNoDigest.Length>0)note=pageNoDigest.All(f=>f.Item.Id==Catalog.Mod)?I18n.T("FeMC 校验信息暂不可用，请稍后重新检查"):I18n.T("部分更新的校验信息暂不可用，请稍后重新检查");
             if(items.Any(c=>c.IsBundled))note+="    ·    "+I18n.T("* 表示内置版本");
-            Txt("UpdateTip").Text=note+"    ·    "+I18n.T("FeMC 和依赖可在更新中心更新，加载核心保留内置兼容版本。");
+            Txt("UpdateTip").Text=note+"    ·    "+I18n.T("可在此更新加载核心和依赖，更新后可回退。");
             var depUpdates=UpdatableDependencies();
-            Visible("UpdateDeps",checking==null&&depUpdates.Length>0);
+            Visible("UpdateDeps",depUpdates.Length>0&&(checking==null||depUpdates.Length==1&&Installer.HasLocalCore(depUpdates[0].Mod)));
             if(depUpdates.Length>0){
-                Btn("UpdateDeps").IsEnabled=checking==null;
-                Btn("UpdateDeps").Content=I18n.F("更新依赖 ({0})",depUpdates.Length);
-                Btn("UpdateDeps").ToolTip=I18n.F("下载并安装全部 {0} 个可更新的 MOD 依赖",depUpdates.Length);
+                Btn("UpdateDeps").IsEnabled=checking==null||depUpdates.Length==1&&Installer.HasLocalCore(depUpdates[0].Mod);
+                bool onlyCore=depUpdates.Length==1&&depUpdates[0].Item.Id==Component.Loader;
+                Btn("UpdateDeps").Content=onlyCore?I18n.T("更新加载核心"):I18n.F(depUpdates.Any(f=>f.Item.Id==Component.Loader)?"更新组件 ({0})":"更新依赖 ({0})",depUpdates.Length);
+                Btn("UpdateDeps").ToolTip=I18n.F("安装 {0} 项已验证的更新",depUpdates.Length);
             }
             Btn("Confirm").IsEnabled=checking==null;
             Btn("Confirm").Content=checking==null?I18n.T("重新检查"):I18n.T("检查中…");
@@ -212,6 +236,7 @@ namespace Femc {
                         Win.Dispatcher.InvokeAsync(()=>{
                             if(checking!=source||source.IsCancellationRequested)return;
                             findings[f.Item.Id]=f;
+                            if(f.Item.Id==Component.Loader)AddBundledPatch();
                             if(f.Item.Id==Catalog.Mod&&f.Mod!=null)update=f.Mod;
                             CheckBadge();DrawCenter();
                         });
@@ -224,11 +249,12 @@ namespace Femc {
                         lastScan=DateTime.UtcNow;
                         foreach(var f in received){
                             findings[f.Item.Id]=f;
+                            if(f.Item.Id==Component.Loader)AddBundledPatch();
                             if(f.Item.Id==Catalog.Mod&&f.Mod!=null)update=f.Mod;
                         }
                         foreach(var c in items.Where(c=>!findings.ContainsKey(c.Id)))
                             findings[c.Id]=new Finding{Item=c,Error=checkProblem??I18n.T("未收到发布信息。")};
-                        CheckBadge();DrawCenter();
+                        AddBundledPatch();CheckBadge();DrawCenter();
                     }
                     source.Dispose();
                 }

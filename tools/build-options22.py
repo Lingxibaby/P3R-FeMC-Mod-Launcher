@@ -88,7 +88,13 @@ for mod in mods:
         if k=='GuiConsoleFontScaling':f.update(min=0.01)
     mod['fields'].sort(key=lambda x:x['key']=='LogLevel')
 catalog=[main(v) for v in ['2.8.1','2.7.0']]+mods
-assert len(catalog)==24 and len(set(x['id'] for x in catalog))==23
+# Preserve the old pages for rollback. The two existing EventFramework
+# settings keep their names, types and enum values in 1.3.1.
+for mod_id, previous, current in [('p3rpc.eventframework','1.3.0','1.3.1'),
+                                   ('reloaded.sharedlib.hooks','1.16.3','1.16.4')]:
+    original=next(m for m in mods if m['id']==mod_id and m['version']==previous)
+    catalog.append(dict(original,version=current))
+assert len(catalog)==26 and len(set(x['id'] for x in catalog))==23
 for mod in catalog:
     fields=mod['fields']
     assert len(fields)==len({f['key'] for f in fields})

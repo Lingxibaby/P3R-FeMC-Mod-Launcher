@@ -8,7 +8,7 @@ $output = (Resolve-Path -LiteralPath $OutputDir).Path
 $file = Join-Path $output '哈姆子mod启动器.exe'
 $params = @('/nologo','/utf8output','/codepage:65001','/platform:x64','/optimize+', '/r:System.Web.Extensions.dll','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/resource:mod-options.json,mod-settings', '/r:System.Xaml.dll', '/r:System.Core.dll',
 "/r:$wpf\PresentationFramework.dll","/r:$wpf\PresentationCore.dll","/r:$wpf\WindowsBase.dll",
-'/r:System.IO.Compression.dll','/resource:Core.zip,engine','/resource:CoreFiles.json,engine-list','/resource:7za.exe,7za','/resource:7-Zip-License.txt,license','/resource:deps.json,dependencies','/resource:Credits.txt,credits','/resource:hero.png,hero',
+'/r:System.IO.Compression.dll','/resource:Core.zip,engine','/resource:Core-1.32.1.zip,core-patch','/resource:CoreFiles-1.32.1.json,patch-list','/resource:CoreFiles.json,engine-list','/resource:7za.exe,7za','/resource:7-Zip-License.txt,license','/resource:deps.json,dependencies','/resource:Credits.txt,credits','/resource:hero.png,hero',
 '/resource:UI.i18n.json,ui-i18n','/resource:Options.i18n.json,options-i18n',
 '/resource:Panels.i18n.json,panels-i18n','/resource:Backend.i18n.json,backend-i18n')
 if($Test){
@@ -18,7 +18,7 @@ if($Test){
     $params += '/target:winexe','/main:Femc.Program','/win32icon:icon.ico','/win32manifest:app.manifest','/resource:Main.xaml,layout','/resource:icon.ico,icon','UI.cs','LanguageView.cs','LocationView.cs','UpdateView.cs','ModOptions.cs','Gallery.cs','/resource:Portraits.zip,portraits'
 }
 if($Preview){$params+="/define:PREVIEW"}
-& "$framework\csc.exe" "/out:$file" @params 'I18n.cs' 'Packages.cs' 'Updates.cs' 'ModSettings.cs' 'Installer.cs' 'Runtimes.cs' 'Game.cs' 'SteamLocator.cs'
+& "$framework\csc.exe" "/out:$file" @params 'I18n.cs' 'Packages.cs' 'Updates.cs' 'ModSettings.cs' 'Installer.cs' 'CoreUpdate.cs' 'Runtimes.cs' 'Game.cs' 'SteamLocator.cs'
 if ($LASTEXITCODE) {throw 'Compilation failed'}
 if(!$Online) {
     function Add-VerifiedPayload([string]$Path,[string]$Sha) {
@@ -36,7 +36,7 @@ if(!$Online) {
         foreach($entry in (Get-Content -LiteralPath 'deps.json' -Encoding UTF8 -Raw | ConvertFrom-Json)) {
             Add-VerifiedPayload (Join-Path $Deps ($entry.id+'.7z')) $entry.sha256
         }
-        Add-VerifiedPayload $Mod '4586515bbcc851c05cefb4067da40213fd87cfeabd45838454af066c1c7024ac'
+        Add-VerifiedPayload $Mod '40e3db52cbe284d105513b5e3918ab19f3e73bae3f3f33dc073c61da20fde24b'
         $outputFile.Write([Text.Encoding]::ASCII.GetBytes('FEMCPK02'),0,8)
     }finally{$outputFile.Dispose()}
 }

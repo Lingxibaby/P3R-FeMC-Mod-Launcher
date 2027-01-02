@@ -49,13 +49,20 @@ namespace Femc {
             Invalid(()=>Scanner.PageInfo.Tag(Catalog.Repo,new Uri("https://example.org/other/releases/tag/2.9.1")),"unexpected final page");
             Invalid(()=>new Scanner.PageInfo(Catalog.Repo,new Uri(Catalog.Page+"/tag/2.8.1"),"<a href=\"/other/repo/releases/download/2.8.1/Femc_Project2.8.1.7z\">").Check(rows[0]),"wrong release page asset");
             Assert(data.All(f=>f.Item.IsBundled&&f.Item.Local==f.Item.Bundled),"clean install uses bundled versions");
-            Assert(data.Count(f=>f.Compare>0)==1&&data.Single(f=>f.Compare>0).Mod.version=="2.8.1","only FeMC is newer in fixtures");
-            Assert(data.Where(f=>f.Item.Id!=Catalog.Mod).All(f=>f.Latest==f.Item.Bundled),"all 23 versions match packages, including untagged/digestless assets");
-            Assert(data.Single(f=>f.Item.Id==Component.Loader).Mod==null,"loader stays bundled only");
+            var main=data.Single(f=>f.Item.Id==Catalog.Mod);
+            Assert(main.Item.Local=="2.8.1"&&main.Compare==0&&data.All(f=>f.Compare<=0),"no false update for a fresh 2.8.1 install");
+            main.Item.Local="2.7.0";
+            Assert(data.Count(f=>f.Compare>0)==1&&main.Compare>0&&main.Mod.version=="2.8.1","FeMC upgrade from 2.7.0");
+            main.Item.Local=main.Item.Bundled;
+            var hooks=data.Single(f=>f.Item.Id=="reloaded.sharedlib.hooks");
             var ef=data.Single(f=>f.Item.Id=="p3rpc.eventframework");
+            Assert(hooks.Item.Local=="1.16.4"&&hooks.Latest=="1.16.3"&&hooks.Compare<0&&
+                   ef.Item.Local=="1.3.1"&&ef.Latest=="1.3.0"&&ef.Compare<0,"older dependency snapshots cannot trigger downgrades");
+            Assert(data.Where(f=>f!=hooks&&f!=ef).All(f=>f.Latest==f.Item.Bundled),"all other versions match packages, including untagged/digestless assets");
+            Assert(data.Single(f=>f.Item.Id==Component.Loader).Mod.sha256.Length==64,"verified loader archive");
             Assert(ef.Mod!=null&&ef.Mod.sha256!=null&&ef.Mod.sha256.Length==64&&ef.Mod.url.EndsWith("/p3rpc.eventframework1.3.0.7z"),"GitHub dependency resolves verified package");
             Assert(data.Count(f=>f.Item.IsDependency&&f.Mod!=null)==19,"18 GitHub SHA-256 deps + 1 GameBanana MD5 dep resolved");
-            Assert(data.Single(f=>f.Item.Id=="reloaded.sharedlib.hooks").Mod==null,"digestless GitHub asset stays version-only");
+            Assert(hooks.Mod==null,"digestless GitHub asset stays version-only");
             var fixFinding=data.Single(f=>f.Item.Id==Component.Fix);
             Assert(fixFinding.Mod!=null&&fixFinding.Mod.md5=="b16bd14eda47c31b38123e02dc6ebaf3"&&fixFinding.Mod.ext==".7z"&&fixFinding.Mod.size==4606410,"GameBanana dependency resolves MD5 package");
             calls=0;data.Clear();scan.Check(rows,true,data.Add);
@@ -72,7 +79,14 @@ namespace Femc {
             var core=rel.assets.Single(a=>a.name=="Release.zip");
             core.browser_download_url=loader.Page+"/download/v1.33.0/Release.zip";
             var coreFinding=Scanner.Resolve(loader,rel,null);
-            Assert(coreFinding.Compare>0&&coreFinding.Mod==null,"new core detected without download package");
+            Assert(coreFinding.Compare>0&&coreFinding.Mod!=null&&coreFinding.Mod.id==Component.Loader&&coreFinding.Mod.Extension==".zip","new core has a verified installer");
+            core.digest=null;
+            Assert(Scanner.Resolve(loader,rel,null).Mod==null,"unknown core without digest is not installable");
+            var markup="<li><a href=\"/Reloaded-Project/Reloaded-II/releases/download/v1.33.0/Release.zip\">Release.zip</a></li>";
+            Func<string,Finding> parseCore=html=>new Scanner.PageInfo(Component.EngineRepo,
+                new Uri(loader.Page+"/tag/v1.33.0"),html).Check(loader,u=>20384779);
+            Assert(parseCore(markup+"<li>sha256:"+new string('b',64)+"</li>").Mod==null,"no digest from adjacent assets");
+            Assert(parseCore(markup.Replace("</li>"," sha256:"+new string('b',64)+"</li>")).Mod!=null,"bound SHA-256 and exact size from official release page");
             rel.prerelease=true;Invalid(()=>Scanner.Resolve(loader,rel,null),"skip pre-release");
             rel.prerelease=false;core.name="Release1.32.0_to_1.33.0.zip";
             Invalid(()=>Scanner.Resolve(loader,rel,null),"skip core delta");
@@ -104,6 +118,25 @@ namespace Femc {
             var cancelled=new CancellationTokenSource();cancelled.Cancel();
             try{new Scanner(temp,cancelled.Token,fixture).Check(rows,false,f=>{});throw new Exception("Ignored cancellation");}
             catch(OperationCanceledException){Assert(true,"cancellation");}
+            // Use the actual x64 core in a fresh, disposable test profile.
+            temp.EnsureCore(false);
+            var patch=Scanner.LocalUpdate(loader);
+            Assert(Installer.HasLocalCore(patch)&&temp.CoreVersionNow==Catalog.CoreVersion,"bundled core and verified patch");
+            var wrong=Catalog.Json<Package>(Catalog.Encode(patch));wrong.sha256=new string('f',64);
+            Invalid(()=>temp.UpdateCore(wrong),"refuse a changed loader digest");
+            Assert(temp.CoreVersionNow==Catalog.CoreVersion,"invalid upgrade preserved loader");
+            temp.UpdateDependencies(null,new[]{patch});
+            Assert(temp.CoreVersionNow==Installer.PatchVersion&&temp.CoreBackupVersion==Catalog.CoreVersion,"core update with rollback");
+            temp.EnsureCore(false);
+            Assert(temp.CoreVersionNow==Installer.PatchVersion,"keep upgraded core during launch preparation");
+            var dll=Path.Combine(temp.Home,"Loader","X64","Reloaded.Mod.Loader.dll");
+            File.WriteAllText(dll,"damaged test fixture");
+            temp.EnsureCore(false);
+            Assert(temp.CoreVersionNow==Installer.PatchVersion,"repair with current engine");
+            temp.RestoreDependency(null,Component.Loader);
+            Assert(temp.CoreVersionNow==Catalog.CoreVersion&&temp.CoreBackupVersion==Installer.PatchVersion,"restore previous core");
+            temp.RestoreCore();
+            Assert(temp.CoreVersionNow==Installer.PatchVersion,"reversible core rollback");
             // Verify topological ordering, cycle rejection, preservation of updated dependencies, and rollback.
             var defaultOrder=Game.ResolveOrder(temp);
             Assert(defaultOrder.Count==23&&defaultOrder.Last()==Catalog.Mod&&defaultOrder.IndexOf("p3rpc.essentials")==defaultOrder.IndexOf("UnrealEssentials")+1,"default load order preserved");
@@ -122,6 +155,7 @@ namespace Femc {
                 File.WriteAllLines(Path.Combine(dir,".femc-files"),entries,Installer.Utf8);
             };
             seed(modDir,"1.3.1");seed(backDir,"1.3.0");
+            temp.EnsureDependency(ef.Mod,11,false);
             temp.EnsureDependency(Catalog.Dependency("p3rpc.eventframework"),11,false);
             Assert(Installer.VersionAt(modDir,"p3rpc.eventframework")=="1.3.1"&&temp.DependencyBackupVersion("p3rpc.eventframework")=="1.3.0","EnsureDependency preserves newer intact dependency");
             temp.RestoreDependency(null,"p3rpc.eventframework");

@@ -15,7 +15,7 @@ namespace Femc {
         public string[] ModDependencies,SupportedAppId;
     }
 
-    internal sealed class Installer {
+    internal sealed partial class Installer {
         [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]static extern int GetShortPathName(string path,StringBuilder buf,int max);
         public readonly string Root,Tool,Home,Data,Config,Mods,Current,Previous,Cache,DepBackups,DepSwap;
         public string Host {get{return Path.Combine(Home,"FeMC.Host.dll");}}
@@ -69,6 +69,7 @@ namespace Femc {
             return Path.Combine(DepBackups,dep.id);
         }
         public string DependencyBackupVersion(string id){
+            if(id==Component.Loader)return CoreBackupVersion;
             var dep=Catalog.Dependency(id);
             if(dep==null)return null;
             string bver=VersionAt(Path.Combine(DepBackups,dep.id),dep.id);
@@ -132,6 +133,7 @@ namespace Femc {
         }
         public sealed class CoreFile {public string path{get;set;} public string sha256{get;set;} }
         internal void EnsureCore(bool repair) {
+            if(UseUpdatedCore(repair)){EnsureFolders();return;}
             var files=Catalog.Json<CoreFile[]>(Catalog.Resource("engine-list"));
             Directory.CreateDirectory(Home);
             if(File.Exists(Path.Combine(Home,"portable.txt")))throw new IOException(I18n.T("请移走 Core 目录中的 portable.txt，以使用独立的 MOD 配置。"));
@@ -152,6 +154,10 @@ namespace Femc {
                     }finally{if(File.Exists(tmp))File.Delete(tmp);}
                 }
             }
+            EnsureFolders();
+        }
+        void EnsureFolders(){
+            if(Path.GetFileName(Data)=="Profile")Write(Path.Combine(Data,"profile-v2.flag"),"2");
             foreach(var dir in new[]{Path.Combine(Config,"Apps"),Path.Combine(Config,"Plugins"),Path.Combine(Data,@"User\Mods"),
                 Path.Combine(Data,@"User\Misc"),Mods})Directory.CreateDirectory(dir);
         }
@@ -164,7 +170,7 @@ namespace Femc {
             if(id==Catalog.Mod&&(m.SupportedAppId==null||!m.SupportedAppId.Any(a=>Same(a,"p3r.exe"))||!File.Exists(Path.Combine(dir,"p3rpc.femc.dll"))))
                 throw new InvalidDataException(I18n.T("此 MOD 不支持当前的 P3R.exe。"));
             foreach(var d in m.ModDependencies??new string[0])
-                if(!Catalog.Deps.Any(p=>p.id==d)||Same(d,id))throw new InvalidDataException(I18n.F("新版需要尚未收录的组件 {0}，已保留现有版本。",d));
+                if(Catalog.Dependency(d)==null||Same(d,id))throw new InvalidDataException(I18n.F("新版需要尚未收录的组件 {0}，已保留现有版本。",d));
             return m;
         }
         // Keep the inventory with the package, so rolling back also restores its integrity checks.
@@ -246,6 +252,7 @@ namespace Femc {
             Log("Switched to "+VersionNow);
         }
         public void RestoreDependency(string game,string id){
+            if(id==Component.Loader){RestoreCore();return;}
             RequireIdle();Recover();
             var dep=Catalog.Dependency(id);
             if(dep==null)throw new InvalidDataException(I18n.F("未知的依赖组件 · {0}",id??""));
@@ -270,6 +277,7 @@ namespace Femc {
             Log("Switched "+dep.id+" to "+ver);
         }
         public void Recover() {
+            RecoverCore();
             string swap=Path.Combine(Root,"Swap");
             if(!Directory.Exists(Current)&&Directory.Exists(Previous)){Directory.CreateDirectory(Mods);Directory.Move(Previous,Current);}
             if(!Directory.Exists(Previous)&&Directory.Exists(swap))Directory.Move(swap,Previous);
@@ -292,26 +300,38 @@ namespace Femc {
             if(updates==null||updates.Length==0)return;
             RequireIdle();Recover();ct.ThrowIfCancellationRequested();
             show(I18n.T("正在准备更新依赖"),-1);
-            Tools();Directory.CreateDirectory(Cache);Directory.CreateDirectory(Mods);
-            if(Path.GetFileName(Data)=="Profile")Write(Path.Combine(Data,"profile-v2.flag"),"2");
+            if(updates.Any(p=>p!=null&&p.id!=Component.Loader)){
+                Tools();Directory.CreateDirectory(Cache);Directory.CreateDirectory(Mods);
+                if(Path.GetFileName(Data)=="Profile")Write(Path.Combine(Data,"profile-v2.flag"),"2");
+            }
             int index=0,applied=0;
-            foreach(var pkg in updates){
+            var failures=new List<string>();
+            foreach(var pkg in updates.OrderBy(x=>x!=null&&x.id==Component.Loader?1:0)){
                 ct.ThrowIfCancellationRequested();
                 index++;
-                var dep=Catalog.Dependency(pkg==null?null:pkg.id);
-                if(dep==null||!Catalog.ValidVersion(pkg.version))throw new InvalidDataException(I18n.F("未知的依赖组件 · {0}",pkg==null?"":pkg.id??""));
-                string dir=Path.Combine(Mods,dep.id);
-                string current=VersionAt(dir,dep.id);
-                if(current!=null&&Finding.Number(pkg.version).CompareTo(Finding.Number(current))<=0){
-                    if(updates.Length==1)throw new InvalidOperationException(I18n.T("已安装相同或更高版本。"));
-                    continue;
+                try{
+                    if(pkg!=null&&pkg.id==Component.Loader){UpdateCore(pkg);applied++;continue;}
+                    var dep=Catalog.Dependency(pkg==null?null:pkg.id);
+                    if(dep==null||!Catalog.ValidVersion(pkg.version))throw new InvalidDataException(I18n.F("未知的依赖组件 · {0}",pkg==null?"":pkg.id??""));
+                    string dir=Path.Combine(Mods,dep.id);
+                    string current=VersionAt(dir,dep.id);
+                    if(current!=null&&Finding.Number(pkg.version).CompareTo(Finding.Number(current))<=0){
+                        if(updates.Length==1)throw new InvalidOperationException(I18n.T("已安装相同或更高版本。"));
+                        continue;
+                    }
+                    bool intact=current!=null&&Check(dir,dep.id,current);
+                    Install(pkg,dir,intact,index,updates.Length);
+                    applied++;
+                }catch(OperationCanceledException){throw;}
+                catch(Exception ex){
+                    if(updates.Length==1)throw;
+                    failures.Add((pkg==null?"?":pkg.id)+" · "+ex.Message);
+                    Log("Update failed "+ex.ToString());
                 }
-                bool intact=current!=null&&Check(dir,dep.id,current);
-                Install(pkg,dir,intact,index,updates.Length);
-                applied++;
             }
-            if(Game.Valid(game)&&File.Exists(AppConfig))Game.Configure(this,game);
-            Log("Updated "+applied+" dependencies");
+            if(updates.Any(p=>p!=null&&p.id!=Component.Loader)&&Game.Valid(game)&&File.Exists(AppConfig))Game.Configure(this,game);
+            Log("Updated "+applied+" components");
+            if(failures.Count!=0)throw new IOException(I18n.F("已更新 {0} 项，以下组件未完成",applied)+"\n"+String.Join("\n",failures));
         }
         public void Prepare(string game,Package update,bool repair){
             RequireIdle();Recover();ct.ThrowIfCancellationRequested();

@@ -1,4 +1,4 @@
-哈姆子mod启动器   /   2.6.0   ·   Windows x64
+哈姆子mod启动器   /   2.6.2   ·   Windows x64
 
 禁止倒卖！禁止倒卖！禁止倒卖！
 免费资源
@@ -17,9 +17,10 @@ https://github.com/MadMax1960/Femc-Reloaded-Project
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 FeMC.Host 与启动器程序代码按 GPL-3.0 发布，源码见上方 GitHub 项目地址。
-Reloaded-II 1.32.0 加载库 © Reloaded-Project and contributors，许可详见 Core\LICENSE.txt。
+Reloaded-II 1.32.0 / 1.32.1 加载库 © Reloaded-Project and contributors，许可详见 Core\LICENSE.txt。
 https://github.com/Reloaded-Project/Reloaded-II/tree/1.32.0
 https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Release.zip
+https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.1/Release.zip
 7-Zip Extra 26.06 © 1999–2026 Igor Pavlov, GNU LGPL 2.1+ and BSD.
 详见同目录 7-Zip-License.txt。源代码 https://github.com/ip7z/7zip/tree/26.06
 第三方组件归各自作者所有，适用各自的许可。下附原始下载地址、版本和 SHA-256。

@@ -10,7 +10,7 @@ A free, unofficial launcher for the [FeMC Reloaded Project](https://github.com/M
 
 ## English
 
-**[New in v2.6.1](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.1)** · Fixed an issue that prevented you from updating mod dependencies in the launcher.
+**New in v2.6.2** · Install or roll back the Reloaded-II loader from the Update center. The 1.32.1 loader update works offline. Fresh installations download FeMC 2.8.1 and 22 dependencies, including Hooks 1.16.4 and EventFramework 1.3.1.
 
 ### First launch
 
@@ -23,14 +23,14 @@ A free, unofficial launcher for the [FeMC Reloaded Project](https://github.com/M
 ### Make it yours
 
 - In **Mod settings → Appearance**, click a thumbnail to browse art and compare alternatives. Select **Use style**, then **Save**. Your choices apply on the next FeMC launch.
-- **Updates** checks FeMC, 22 dependencies and the loader. You can confirm, install and roll back supported FeMC and dependency updates in the app. Loader updates are shown for reference so the bundled core stays in place.
+- **Updates** checks FeMC, 22 dependencies and the loader. Choose **View update** to install one component or use the batch button to update the loader and dependencies. The launcher verifies each package and keeps the previous installed version for rollback. If verification data is missing, try checking again later.
 - **Settings & tools** offers repair, rollback when a backup exists, and access to the logs and data folder. **Base game** starts through Steam without FeMC. Other mods installed separately may still load.
 
 ![Appearance options and artwork](docs/en-US-gallery.png)
 
 ### Requirements and data
 
-Windows x64 with .NET Framework 4.8 and a licensed Steam copy of the game. The launcher bundles the Reloaded-II 1.32.0 loading core. You do not need to install or open its manager. The game and the full FeMC archive are not in the release EXE.
+Windows x64 with .NET Framework 4.8 and a licensed Steam copy of the game. The launcher includes Reloaded-II 1.32.0 and the optional 1.32.1 loader update. You do not need to install or open its manager. The game and the full FeMC archive are not in the release EXE.
 
 Settings, downloads and logs live in `%LOCALAPPDATA%\FeMCLauncher`. While playing with FeMC, the launcher temporarily switches the shared Reloaded-II configuration and restores it when the game exits. Avoid running another Reloaded-II session at the same time. Automatic update checks can be turned off in **Updates**.
 
@@ -44,7 +44,7 @@ Settings, downloads and logs live in `%LOCALAPPDATA%\FeMCLauncher`. While playin
 
 ## 简体中文
 
-**[v2.6.1 更新](https://github.com/Lingxibaby/P3R-FeMC-Mod-Launcher/releases/tag/v2.6.1)** · 修复了无法在启动器内更新 MOD 依赖的问题。
+**v2.6.2 更新** · 可在更新中心安装和回退 Reloaded-II 加载核心。1.32.1 核心更新可离线安装。首次安装会下载 FeMC 2.8.1 和 22 个依赖，其中包括 Hooks 1.16.4 和 EventFramework 1.3.1。
 
 ### 开始使用
 
@@ -59,14 +59,14 @@ Settings, downloads and logs live in `%LOCALAPPDATA%\FeMCLauncher`. While playin
 ### 常用功能
 
 - 打开「MOD 选项」中的「人物外观」，点击缩略图即可比较立绘。点「选用这款」后再点「保存设置」，下次启动 FeMC 时生效。
-- 「检查更新」会核对 FeMC、22 个依赖和加载核心。主 MOD 和依赖均支持在更新中心确认后更新，并保留备份以供回退；加载核心仅提示新版本，保留内置兼容版本。
+- 「检查更新」会核对 FeMC、22 个依赖和加载核心。点「查看更新」可单独安装，底部按钮可批量更新依赖和核心。更新前会校验文件并保留原有版本，安装完成后可点「回退版本」。如果缺少校验信息，请稍后重新检查。
 - 「设置与工具」可以重新安装、在有备份时回退版本、查看日志或打开数据目录。「启动原版」会跳过 FeMC，另行安装的其他 MOD 仍可能生效。
 
 ![人物外观与选项](docs/zh-CN-mods.png)
 
 ### 环境与数据
 
-需要 Windows x64、.NET Framework 4.8 和已购买的 Steam 版游戏。启动器内置 Reloaded-II 1.32.0 加载核心，无需另装或打开管理器。GitHub 发行版为联网版，不含游戏本体和完整的 FeMC 压缩包。
+需要 Windows x64、.NET Framework 4.8 和已购买的 Steam 版游戏。启动器提供 Reloaded-II 1.32.0 加载核心和 1.32.1 离线更新，无需另装或打开管理器。GitHub 发行版为联网版，不含游戏本体和完整的 FeMC 压缩包。
 
 设置、下载和日志保存在 `%LOCALAPPDATA%\FeMCLauncher`。使用 FeMC 启动时会临时切换 Reloaded-II 的共享配置，游戏结束后还原。请避免同时运行另一个 Reloaded-II 实例。可在「更新中心」关闭启动时自动检查更新。
 

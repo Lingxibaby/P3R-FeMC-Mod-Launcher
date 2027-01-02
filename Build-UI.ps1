@@ -22,7 +22,7 @@ $out = Join-Path $PSScriptRoot 'out-ui\哈姆子mod启动器.exe'
 if ($OriginalExe) {
     Write-Host '[3/3] 从原版复制内置资源 ...'
     $deps = Get-Content -LiteralPath 'deps.json' -Encoding UTF8 -Raw | ConvertFrom-Json
-    [long]$length = 884564519 + 8
+    [long]$length = 902975778 + 8
     foreach ($d in $deps) { $length += [long]$d.size }
     $src = [IO.File]::OpenRead($OriginalExe)
     try {

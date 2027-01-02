@@ -32,27 +32,29 @@ namespace Femc {
     internal static class Catalog {
         internal const string Mod="p3rpc.femc", Repo="MadMax1960/Femc-Reloaded-Project";
         internal const string Page="https://github.com/"+Repo+"/releases";
-        internal const string BaseVersion="2.7.0", Marker="FEMCPK02";
+        internal const string BaseVersion="2.8.1", Marker="FEMCPK02";
         internal static readonly Assembly Assembly=Assembly.GetExecutingAssembly();
         internal const string CoreVersion="1.32.0";
-        internal static readonly Package Base=new Package {
-            id=Mod,version=BaseVersion,size=884564519,sha256="4586515bbcc851c05cefb4067da40213fd87cfeabd45838454af066c1c7024ac",
-            url=Page+"/download/2.7.0/Femc_Project2.7.0.7z",api="https://api.github.com/repos/"+Repo+"/releases/assets/651269458"
-        };
-        // Metadata only. The archive is fetched only after the user confirms the offer.
+        // The two editions share their installer. Local repacking changes the SHA-256
+        // and length, so keep the official download separate from the EXE payload.
         internal static readonly Package KnownUpdate=new Package {
-            id=Mod,version="2.8.1",size=907336687,sha256="c90f1d941e22782978feee3f5e6e3e6c9fa9760c2c500f21df413b6481a39e20",
-            url=Page+"/download/2.8.1/Femc_Project2.8.1.7z",notes=""
+            id=Mod,version=BaseVersion,size=907336687,sha256="c90f1d941e22782978feee3f5e6e3e6c9fa9760c2c500f21df413b6481a39e20",
+            url=Page+"/download/2.8.1/Femc_Project2.8.1.7z",api="https://api.github.com/repos/"+Repo+"/releases/assets/912659581",notes=""
         };
+        internal static readonly Package Base=KnownUpdate;
         internal static readonly Package[] Deps=Json<Package[]>(Resource("dependencies"));
         public static Package Dependency(string id){return Deps.FirstOrDefault(p=>String.Equals(p.id,id,StringComparison.OrdinalIgnoreCase));}
         public static bool Packed {get;private set;}
         static Catalog(){
             using(var s=File.OpenRead(Assembly.Location)){
                 var tail=new byte[8]; s.Position=s.Length-8; s.Read(tail,0,8);
-                var all=Deps.Concat(new[]{Base}).ToList();
+                if(Encoding.ASCII.GetString(tail)!=Marker)return;
+                var local=new Package { id=Mod,version=BaseVersion, size=902975778, sha256="40e3db52cbe284d105513b5e3918ab19f3e73bae3f3f33dc073c61da20fde24b",
+                    url=KnownUpdate.url, api=KnownUpdate.api };
+                var all=Deps.Concat(new[]{local}).ToList();
                 long at=s.Length-8-all.Sum(p=>p.size);
-                if(at<0 || Encoding.ASCII.GetString(tail)!=Marker) return;
+                if(at<0)return;
+                Base=local;
                 Packed=true;
                 foreach(var p in all){p.pos=at;at+=p.size;}
             }
@@ -105,7 +107,7 @@ namespace Femc {
             Uri uri=new Uri(url);
             if(uri.Scheme!=Uri.UriSchemeHttps)throw new InvalidDataException(I18n.T("下载地址必须使用 HTTPS。"));
             var req=(HttpWebRequest)WebRequest.Create(uri);
-            req.AllowAutoRedirect=false; req.UserAgent="P3R-FeMC-Mod-Launcher/2.6";
+            req.AllowAutoRedirect=false; req.UserAgent="P3R-FeMC-Mod-Launcher/2.6.2";
             req.Timeout=small?10500:24000; req.ReadWriteTimeout=small?12000:38000;
             req.KeepAlive=false;
             if(small)req.ServicePoint.ConnectionLimit=6;
@@ -116,10 +118,16 @@ namespace Femc {
             if(Uri.TryCreate(proxy,UriKind.Absolute,out p)&&p.Scheme=="http") req.Proxy=new WebProxy(p);
             return req;
         }
-        void StreamUrl(string url,bool small,long offset,Action<HttpWebResponse> read) {
+        static bool AssetHost(Uri uri){
+            return uri.IsDefaultPort&&uri.Scheme==Uri.UriSchemeHttps&&String.IsNullOrEmpty(uri.UserInfo)&&
+                (uri.Host=="github.com"||uri.Host=="release-assets.githubusercontent.com"||uri.Host=="objects.githubusercontent.com");
+        }
+        void StreamUrl(string url,bool small,long offset,Action<HttpWebResponse> read,bool assetHead=false) {
             for(int redirect=0;redirect<9;redirect++){
                 token.ThrowIfCancellationRequested();
+                if(assetHead&&!AssetHost(new Uri(url)))throw new InvalidDataException(I18n.T("无法确认正式版附件页。"));
                 var req=Request(url,small);
+                if(assetHead){req.Method="HEAD";req.AutomaticDecompression=DecompressionMethods.None;req.Accept="application/octet-stream";}
                 if(offset>0)req.AddRange(offset);
                 using(token.Register(req.Abort))
                 using(var resp=(HttpWebResponse)req.GetResponse()){
@@ -133,6 +141,21 @@ namespace Femc {
                 }
             }
             throw new IOException(I18n.T("服务器重定向次数过多。"));
+        }
+        // GitHub's expanded-assets view rounds sizes. Ask only about a selected,
+        // newer full archive; never infer a byte count from the displayed KB/MB.
+        internal long AssetSize(string url){
+            long size=0;
+            try{
+                StreamUrl(url,true,0,resp=>{
+                    if(resp.StatusCode==HttpStatusCode.OK&&resp.ContentLength>0&&resp.ContentLength<=4500000000L)
+                        size=resp.ContentLength;
+                },true);
+            }catch(WebException ex){
+                if(ex.Response!=null)ex.Response.Close();
+                token.ThrowIfCancellationRequested();
+            }
+            return size;
         }
         public string ReadJson(string url){return ReadText(url,null);}
         public string ReadText(string url,Action<Uri> final) {
@@ -236,6 +259,7 @@ namespace Femc {
                 if(Catalog.Verified(p,dest,token))return;
                 File.Delete(dest);
             }
+            if(Catalog.Packed && Object.ReferenceEquals(p,Catalog.Base))p=Catalog.KnownUpdate;
             Download(p.url,part,p.Name,p.size,p.api);
             show(I18n.F("正在校验 {0}",p.Name),-1);
             if(!Catalog.Verified(p,part,token)){

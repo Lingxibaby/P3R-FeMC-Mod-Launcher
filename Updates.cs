@@ -83,6 +83,7 @@ namespace Femc {
         readonly CancellationToken ct;
         readonly Func<string,string> read;
         readonly Fetch network;
+        readonly bool live;
         volatile bool apiLimited;
         readonly Installer app;
         readonly string cache;
@@ -101,16 +102,75 @@ namespace Femc {
         public Scanner(Installer app,CancellationToken ct,Func<string,string> read=null){
             this.ct=ct;this.app=app;
             network=new Fetch(ct,(a,b)=>{});
+            live=read==null;
             this.read=read??network.ReadJson;
             cache=Path.Combine(app.Root,"version-check-v1.json");
         }
-        static string Highest(IEnumerable<string> names,string expression){
-            var regex=new Regex(expression,RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
-            var v=names.Select(n=>regex.Match(n??"")).Where(m=>m.Success)
-                .Select(m=>m.Groups["ver"].Value.Replace('_','.')).Where(Catalog.ValidVersion)
-                .OrderByDescending(Finding.Number).FirstOrDefault();
-            if(v==null)throw new InvalidDataException(I18n.T("没找到对应的完整发布包，请查看发布页。"));
-            return v;
+        // Exact official asset records. Some older GitHub releases predate SHA-256
+        // metadata. Only these exact version/URL pairs may use local integrity data.
+        static readonly Package[] known={
+            Catalog.KnownUpdate,
+            new Package{id=Component.Loader,version="1.32.0",size=25181273,
+                url="https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.0/Release.zip",
+                sha256="68a7018c142443a0ccbd925315742c09ea6f1ede709b333e96f5bffb3aab2da3"},
+            new Package{id=Component.Loader,version="1.32.1",size=20384779,
+                url="https://github.com/Reloaded-Project/Reloaded-II/releases/download/1.32.1/Release.zip",
+                sha256="2f285607c44b7e7b05bdaf4e6799ff95b26358ea8e5492b428b59e23e81546c4"},
+            new Package{id="reloaded.sharedlib.hooks",version="1.16.4",size=747590,
+                url="https://github.com/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/download/1.16.4/Reloaded.Hooks.ReloadedII1.16.4.7z",
+                sha256="3ddf6e76e9bbc263661c305c3b66702ddd4925c840a5103b173b8548d52f0fb0"},
+            new Package{id="p3rpc.eventframework",version="1.3.1",size=2346140,
+                url="https://github.com/rirurin/riri.eventframework/releases/download/1.3.1/p3rpc.eventframework1.3.1.7z",
+                sha256="04d28dece0c7007d430f156e3cdef41b360ae7503fad8f7aab6eaeca2ae08fc9"}
+        };
+        static Package Pinned(Component c,string version,string url){
+            return known.Concat(Catalog.Deps).FirstOrDefault(p=>p.id==c.Id&&p.version==version&&p.url==url);
+        }
+        static bool HasDigest(string value){
+            return Regex.IsMatch(value??"",@"\Asha256:[0-9a-fA-F]{64}\z");
+        }
+        static bool ValidTag(string value){
+            return Regex.IsMatch(value??"",@"\A[vV]?[0-9]{1,5}(?:\.[0-9]{1,5}){1,3}\z");
+        }
+        static string AssetVersion(Component c,string tag,string name){
+            if(!ValidTag(tag)||String.IsNullOrEmpty(name))return null;
+            string version=tag.TrimStart('v','V');
+            if(c.Id==Component.Loader)return c.Repo==Component.EngineRepo&&Catalog.ValidVersion(version)&&name=="Release.zip"?version:null;
+            if(c.Id==Catalog.Mod)return c.Repo==Catalog.Repo&&Catalog.ValidVersion(version)&&
+                Regex.IsMatch(name,@"\AFemc[_.-]?Project[_.-]?v?"+Regex.Escape(version)+@"\.(?:7z|zip)\z",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant)?version:null;
+            if(String.IsNullOrEmpty(c.Prefix))return null;
+            var m=Regex.Match(name,@"\A"+Regex.Escape(c.Prefix)+@"[._-]?v?(?<ver>[0-9]{1,5}(?:\.[0-9]{1,5}){2,3})\.(?:7z|zip)\z",
+                RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
+            return m.Success?m.Groups["ver"].Value:null;
+        }
+        // Match on the full asset name, not on the release tag of a multi-mod repository.
+        static Release.Asset Choose(Component c,string tag,IEnumerable<Release.Asset> assets,Finding f){
+            string path=c.Page+"/download/"+tag+"/";
+            var best=assets.Where(a=>a!=null&&a.browser_download_url==path+a.name)
+                .Select(a=>new{Asset=a,Version=AssetVersion(c,tag,a.name)})
+                .Where(x=>x.Version!=null).OrderByDescending(x=>Finding.Number(x.Version))
+                .ThenByDescending(x=>HasDigest(x.Asset.digest)).FirstOrDefault();
+            if(best==null)throw new InvalidDataException(I18n.T("没找到对应的完整发布包，请查看发布页。"));
+            f.Latest=best.Version;
+            return best.Asset;
+        }
+        static Package VerifiedAsset(Finding f,Release.Asset a,string notes,Func<string,long> sizeFor){
+            var c=f.Item;
+            var pin=Pinned(c,f.Latest,a.browser_download_url);
+            long size=a.size;
+            string digest=a.digest;
+            if(pin!=null){
+                if(size!=0&&size!=pin.size)return null;
+                if(!String.IsNullOrEmpty(digest)&&!String.Equals(digest,"sha256:"+pin.sha256,StringComparison.OrdinalIgnoreCase))return null;
+                if(String.IsNullOrEmpty(digest)&&c.Id!=Catalog.Mod&&f.Compare>0)digest="sha256:"+pin.sha256;
+                size=pin.size;
+            }
+            if(!HasDigest(digest))return null;
+            if(size==0&&sizeFor!=null&&f.Compare>0)size=sizeFor(a.browser_download_url);
+            if(size<=0||size>4500000000L)return null;
+            string alt=Regex.IsMatch(a.url??"",@"\Ahttps://api[.]github[.]com/repos/"+Regex.Escape(c.Repo)+@"/releases/assets/[0-9]+\z")?a.url:null;
+            return new Package{id=c.Id,version=f.Latest,size=size,url=a.browser_download_url,api=alt,notes=notes??"",
+                sha256=digest.Substring(7).ToLowerInvariant(),ext=Path.GetExtension(a.name).ToLowerInvariant()};
         }
         internal static Finding Resolve(Component c,Release r,Listing files){
             var f=new Finding{Item=c,Utc=DateTime.UtcNow.Ticks};
@@ -139,80 +199,50 @@ namespace Femc {
                 return f;
             }
             if(r==null||r.draft||r.prerelease||r.assets==null)throw new InvalidDataException(I18n.T("没有找到正式发布包。"));
-            if(c.Id==Catalog.Mod){
-                f.Mod=Catalog.Parse(r);
-                f.Latest=f.Mod.version;
-                return f;
-            }
-            string path=c.Page+"/download/"+r.tag_name+"/";
-            var validAssets=r.assets.Where(a=>a!=null&&a.size>0&&String.Equals(a.browser_download_url,path+a.name,
-                                  StringComparison.OrdinalIgnoreCase)).ToArray();
-            if(c.Id==Component.Loader){
-                f.Latest=VersionFromNames(c,r.tag_name,validAssets.Select(a=>a.name).ToArray());
-                return f;
-            }
-            var depRegex=new Regex("^"+Regex.Escape(c.Prefix)+@"[._-]?v?(?<ver>\d{1,5}(?:\.\d{1,5}){2,3})\.(?<ext>7z|zip)$",
-                RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
-            var chosen=validAssets
-                .Select(a=>new{Asset=a,Match=depRegex.Match(a.name??"")})
-                .Where(x=>x.Match.Success)
-                .Select(x=>new{x.Asset,Version=x.Match.Groups["ver"].Value,Ext="."+x.Match.Groups["ext"].Value.ToLowerInvariant()})
-                .Where(x=>Catalog.ValidVersion(x.Version))
-                .OrderByDescending(x=>Finding.Number(x.Version))
-                .ThenByDescending(x=>Regex.IsMatch(x.Asset.digest??"","^sha256:[0-9a-fA-F]{64}$"))
-                .FirstOrDefault();
-            if(chosen==null)throw new InvalidDataException(I18n.T("没找到对应的完整发布包，请查看发布页。"));
-            f.Latest=chosen.Version;
-            var asset=chosen.Asset;
-            if(asset.size<=4500000000L&&Regex.IsMatch(asset.digest??"","^sha256:[0-9a-fA-F]{64}$")){
-                string alt=Regex.IsMatch(asset.url??"","^https://api[.]github[.]com/repos/"+Regex.Escape(c.Repo)+"/releases/assets/[0-9]+$")?asset.url:null;
-                f.Mod=new Package{
-                    id=c.Id,version=chosen.Version,size=asset.size,url=asset.browser_download_url,api=alt,
-                    sha256=asset.digest.Substring(7).ToLowerInvariant(),ext=chosen.Ext,notes=r.body??""
-                };
-            }
+            var asset=Choose(c,r.tag_name,r.assets.Where(a=>a!=null&&a.size>0),f);
+            f.Mod=VerifiedAsset(f,asset,r.body,null);
             return f;
         }
-        static string VersionFromNames(Component c,string releaseTag,string[] names){
-            if(c.Id==Catalog.Mod){
-                string v=(releaseTag??"").TrimStart('v','V');
-                if(!Catalog.ValidVersion(v)||!names.Any(n=>Regex.IsMatch(n,@"^Femc[_.-]?Project[_.-]?v?"+Regex.Escape(v)+@"\.(7z|zip)$",RegexOptions.IgnoreCase)))
-                    throw new InvalidDataException(I18n.T("未找到 FeMC 完整包。"));
-                return v;
-            }
-            if(c.Id==Component.Loader){
-                string tag=(releaseTag??"").TrimStart('v','V');
-                if(!Catalog.ValidVersion(tag)||!names.Contains("Release.zip",StringComparer.OrdinalIgnoreCase))
-                    throw new InvalidDataException(I18n.T("没有找到正式版加载核心的完整发布包。"));
-                return tag;
-            }
-            return Highest(names,"^"+Regex.Escape(c.Prefix)+@"[._-]?v?(?<ver>\d{1,5}(?:\.\d{1,5}){2,3})\.(?:7z|zip)$");
+        internal static Package LocalUpdate(Component c){
+            return known.FirstOrDefault(p=>p.id==c.Id && p.version==Installer.PatchVersion && p.id==Component.Loader);
         }
-        // Public release pages can confirm version numbers, never download locations or hashes.
         internal sealed class PageInfo {
             readonly string tag;
-            readonly string[] names;
-            readonly bool matchesKnown;
+            readonly Release.Asset[] assets;
             internal PageInfo(string repo,Uri final,string html){
                 tag=Tag(repo,final);
                 string prefix="/"+repo+"/releases/download/"+tag+"/";
-                names=Regex.Matches(html,@"\bhref\s*=\s*[""']"+Regex.Escape(prefix)+@"(?<file>[\w.-]{1,180})[""']",
-                    RegexOptions.IgnoreCase|RegexOptions.CultureInvariant).Cast<Match>().Select(m=>m.Groups["file"].Value).ToArray();
-                var p=Catalog.KnownUpdate;
-                matchesKnown=repo==Catalog.Repo&&tag==p.version&&names.Contains(Path.GetFileName(p.url))&&
-                    html.IndexOf("sha256:"+p.sha256,StringComparison.OrdinalIgnoreCase)>=0;
+                var files=new List<Release.Asset>();
+                // Bind a checksum only to the link in its own asset row. Never borrow
+                // a checksum from an adjacent delta, source archive or different mod.
+                foreach(string row in Regex.Split(html,@"</li\s*>",RegexOptions.IgnoreCase)){
+                    var links=Regex.Matches(row,@"\bhref\s*=\s*[""']"+Regex.Escape(prefix)+@"(?<file>[\w.-]{1,180})[""']",RegexOptions.IgnoreCase);
+                    foreach(Match link in links){
+                        string name=link.Groups["file"].Value;
+                        string digest=null;
+                        if(links.Count==1){
+                            var digests=Regex.Matches(row,@"\bsha256:[a-f0-9]{64}(?![a-z0-9])",RegexOptions.IgnoreCase)
+                                .Cast<Match>().Select(m=>m.Value.ToLowerInvariant()).Distinct().ToArray();
+                            if(digests.Length>1)continue;
+                            if(digests.Length==1)digest=digests[0];
+                        }
+                        files.Add(new Release.Asset{name=name,digest=digest,browser_download_url="https://github.com"+prefix+name});
+                    }
+                }
+                assets=files.ToArray();
             }
             internal static string Tag(string repo,Uri final){
                 string start="https://github.com/"+repo+"/releases/tag/";
                 if(final==null||!final.AbsoluteUri.StartsWith(start,StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException(I18n.T("无法确认最新正式版页面。"));
                 string tag=final.AbsoluteUri.Substring(start.Length);
-                if(!Regex.IsMatch(tag,@"^[vV]?\d+(?:\.\d+){1,3}$"))throw new InvalidDataException(I18n.T("无法确认正式版标签。"));
+                if(!ValidTag(tag))throw new InvalidDataException(I18n.T("无法确认正式版标签。"));
                 return tag;
             }
-            internal Finding Check(Component c){
-                var f=new Finding{Item=c,Utc=DateTime.UtcNow.Ticks,PageOnly=true,Latest=VersionFromNames(c,tag,names)};
-                if(c.Id==Catalog.Mod&&matchesKnown&&f.Latest==Catalog.KnownUpdate.version)f.Mod=Catalog.KnownUpdate;
+            internal Finding Check(Component c,Func<string,long> sizeFor=null){
+                var f=new Finding{Item=c,Utc=DateTime.UtcNow.Ticks,PageOnly=true};
+                var asset=Choose(c,tag,assets,f);
+                f.Mod=VerifiedAsset(f,asset,"",sizeFor);
                 return f;
             }
         }
@@ -272,6 +302,11 @@ namespace Femc {
             var results=new List<Stamp>();
             Action<Finding> done=f=>{
                 ct.ThrowIfCancellationRequested();
+                if(live&&f.Item.Id==Component.Loader&&f.Item.Local!=null&&
+                   Finding.Number(f.Item.Local)<Finding.Number(Installer.PatchVersion)&&
+                   (f.Error!=null||f.Latest==null||Finding.Number(f.Latest)<Finding.Number(Installer.PatchVersion))){
+                    f.Latest=Installer.PatchVersion; f.Mod=LocalUpdate(f.Item); f.Error=null; f.Utc=DateTime.UtcNow.Ticks;
+                }
                 lock(results){
                     if(f.Error==null&&f.Item.Id!=Catalog.Mod)results.Add(new Stamp{id=f.Item.Id,repo=f.Item.Repo,version=f.Latest,utc=f.Utc});
                     completed(f);
@@ -281,7 +316,7 @@ namespace Femc {
             foreach(var c in list){
                 Stamp s;
                 if(saved.TryGetValue(c.Id,out s)&&c.Repo==s.repo){
-                    bool newerCached=c.IsDependency&&c.Local!=null&&Finding.Number(s.version).CompareTo(Finding.Number(c.Local))>0;
+                    bool newerCached=c.Local!=null&&Finding.Number(s.version).CompareTo(Finding.Number(c.Local))>0;
                     if(!newerCached){
                         done(new Finding{Item=c,Latest=s.version,Utc=s.utc,Cached=true});
                         continue;
@@ -297,14 +332,23 @@ namespace Femc {
                     if(!github||!apiLimited){
                         try{Request(group.Key,out r,out files);}
                         catch(Throttled){if(!github)throw;apiLimited=true;}
+                        catch(WebException){if(!github||!live)throw;ct.ThrowIfCancellationRequested();page=Published(group.Key);}
                     }
-                    if(github&&r==null&&apiLimited)page=Published(group.Key);
+                    if(github&&page==null&&r==null&&apiLimited)page=Published(group.Key);
                 }catch(Exception e){ct.ThrowIfCancellationRequested();error=e;}
                 foreach(var c in group){
                     Finding f;
                     try{
                         if(error!=null)throw error;
-                        f=page==null?Resolve(c,r,files):page.Check(c);
+                        f=page==null?Resolve(c,r,files):page.Check(c,network.AssetSize);
+                        if(live&&page==null&&r!=null&&f.Compare>0&&f.Mod==null){
+                            try{
+                                if(r.assets.Any(a=>a!=null&&String.IsNullOrEmpty(a.digest)&&AssetVersion(c,r.tag_name,a.name)==f.Latest)){
+                                    var alternate=Published(c.Repo).Check(c,network.AssetSize);
+                                    if(alternate.Latest==f.Latest&&alternate.Mod!=null)f=alternate;
+                                }
+                            }catch(Exception){ct.ThrowIfCancellationRequested();}
+                        }
                     }catch(Exception ex){
                         ct.ThrowIfCancellationRequested();
                         f=new Finding{Item=c,Error=ex is InvalidDataException||ex is Throttled?ex.Message:I18n.T("未能获取发布信息，请检查网络后重试。")};

@@ -1,10 +1,10 @@
 [
   {
     "id": "reloaded.sharedlib.hooks",
-    "version": "1.16.3",
-    "url": "https://github.com/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/download/1.16.3/Reloaded.Hooks.ReloadedII1.16.3.7z",
-    "sha256": "2b7c2e6118a3f1eb00a2e1e9105397b0d17a118a84596308c3a6a9ff3cb14b1b",
-    "size": 741775,
+    "version": "1.16.4",
+    "url": "https://github.com/Sewer56/Reloaded.SharedLib.Hooks.ReloadedII/releases/download/1.16.4/Reloaded.Hooks.ReloadedII1.16.4.7z",
+    "sha256": "3ddf6e76e9bbc263661c305c3b66702ddd4925c840a5103b173b8548d52f0fb0",
+    "size": 747590,
     "dependencies": []
   },
   {
@@ -105,10 +105,10 @@
   },
   {
     "id": "p3rpc.eventframework",
-    "version": "1.3.0",
-    "url": "https://github.com/rirurin/riri.eventframework/releases/download/1.3.0/p3rpc.eventframework1.3.0.7z",
-    "sha256": "5c6b008306de9b1cac2a284c2dd682cfd109d3108e7f6d98887704e985c2f24c",
-    "size": 2340923,
+    "version": "1.3.1",
+    "url": "https://github.com/rirurin/riri.eventframework/releases/download/1.3.1/p3rpc.eventframework1.3.1.7z",
+    "sha256": "04d28dece0c7007d430f156e3cdef41b360ae7503fad8f7aab6eaeca2ae08fc9",
+    "size": 2346140,
     "dependencies": [
       "P3R.UEToolkit",
       "p3rpc.essentials",

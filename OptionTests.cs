@@ -20,13 +20,22 @@ namespace Femc {
                 throw new Exception("Requires fresh, isolated fixtures-only directory");
             var book=new ModBook(app);
             Assert(book.Pages.Length==23&&book.Pages.Count(p=>p.Fields.Length==0)==3,"23 MODs, three optionless libraries");
-            Assert(book.Pages[0].Version=="2.7.0"&&book.Pages.Sum(p=>p.Fields.Length)==864,"fresh 2.7.0 schema");
+            Assert(book.Pages[0].Version=="2.8.1"&&book.Pages.Sum(p=>p.Fields.Length)==865&&book.Pages.All(p=>p.Problem==null),"fresh 2.8.1 schema");
             Assert(!Directory.Exists(app.Data),"reading makes no configuration files");
+            Action<string,string> setVersion=(id,version)=>Installer.Write(Path.Combine(app.Mods,id,"ModConfig.json"),
+                Catalog.Encode(new{ModId=id,ModVersion=version}));
+            setVersion(Catalog.Mod,"2.7.0");
+            setVersion("reloaded.sharedlib.hooks","1.16.3");
+            setVersion("p3rpc.eventframework","1.3.0");
+            book=new ModBook(app);
+            Assert(book.Pages[0].Version=="2.7.0"&&book.Pages.Sum(p=>p.Fields.Length)==864&&book.Pages.All(p=>p.Problem==null),"legacy 2.7.0 schema and dependency options");
             foreach(var setting in book.Pages.SelectMany(p=>p.Fields))
                 if(setting.Validate()!=null)throw new Exception(setting.Def.key+" "+setting.Validate());
             var main=book.Pages[0];
             Assert(main.Fields.Single(x=>x.Def.key=="AOATrue").Def.choices.All(x=>x.key!="Lenard"),"2.7.0 choices");
-            Installer.Write(Path.Combine(app.Current,"ModConfig.json"),"{\"ModId\":\"p3rpc.femc\",\"ModVersion\":\"2.8.1\"}");
+            setVersion(Catalog.Mod,"2.8.1");
+            setVersion("reloaded.sharedlib.hooks","1.16.4");
+            setVersion("p3rpc.eventframework","1.3.1");
             book=new ModBook(app);
             Assert(book.Pages[0].Version=="2.8.1"&&book.Pages.Sum(p=>p.Fields.Length)==865,"upgraded 2.8.1 schema");
             Assert(book.Pages.All(p=>p.Problem==null),"all exact versions selected");

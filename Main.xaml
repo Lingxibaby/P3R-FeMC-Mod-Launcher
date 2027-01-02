@@ -569,7 +569,7 @@
       </UniformGrid>
       <DockPanel Margin="4,13,3,2">
        <Button Name="ToolsAbout" DockPanel.Dock="Right" Content="关于" FontSize="13" Foreground="#C81F5B" BorderBrush="#F4CBD8" Width="76" Height="34" VerticalAlignment="Center"/>
-       <TextBlock TextWrapping="Wrap" Foreground="#8A5A6C" FontSize="12" Text="哈姆子mod启动器 2.6.1  ·  非官方作品&#x0a;MOD 与横幅来自 Femc Reloaded Team&#x0a;© ATLUS  © SEGA     /     CC BY-NC-SA 4.0"/>
+       <TextBlock TextWrapping="Wrap" Foreground="#8A5A6C" FontSize="12" Text="哈姆子mod启动器 2.6.2  ·  非官方作品&#x0a;MOD 与横幅来自 Femc Reloaded Team&#x0a;© ATLUS  © SEGA     /     CC BY-NC-SA 4.0"/>
       </DockPanel>
      </StackPanel>
      <DockPanel Margin="0,20,0,0">

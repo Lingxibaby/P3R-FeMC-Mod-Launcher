@@ -3,3 +3,6 @@
 *.zip binary
 *.png binary
 *.ico binary
+# Preserve the exact bytes compiled into the release EXE.
+deps.json -text whitespace=cr-at-eol
+CoreFiles-1.32.1.json -text whitespace=cr-at-eol
